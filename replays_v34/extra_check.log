@@ -1,0 +1,5 @@
+EURUSD check: {'no_sweep': 8268, 'middle_broke': 6336, 'both_sides': 172, 'ok': 528, 'rr_too_small': 23, 'invalidated': 32, 'no_room': 56, 'no_trigger': 9}  -> 38396 rows
+USDCHF check: {'no_sweep': 8392, 'middle_broke': 6144, 'rr_too_small': 65, 'both_sides': 184, 'ok': 442, 'invalidated': 44, 'no_room': 56, 'flat': 24, 'no_trigger': 9}  -> 25500 rows
+GBPAUD check: {'no_sweep': 8404, 'middle_broke': 6160, 'both_sides': 200, 'ok': 449, 'invalidated': 36, 'no_room': 56, 'rr_too_small': 49, 'no_trigger': 6}  -> 29981 rows
+AUDJPY check: {'no_sweep': 8358, 'middle_broke': 6236, 'ok': 471, 'invalidated': 35, 'both_sides': 168, 'no_room': 56, 'rr_too_small': 38, 'no_trigger': 6}  -> 30437 rows
+wrote 124314 rows to backtest/out/trades_check_extra.csv in 37s

@@ -1,0 +1,5 @@
+EURUSD design: {'ok': 1023, 'middle_broke': 13500, 'no_sweep': 18284, 'invalidated': 93, 'both_sides': 384, 'rr_too_small': 38, 'no_room': 56, 'no_trigger': 14}  -> 82383 rows
+USDCHF design: {'no_sweep': 18024, 'ok': 951, 'middle_broke': 13356, 'rr_too_small': 121, 'both_sides': 440, 'invalidated': 86, 'no_room': 56, 'no_trigger': 14, 'flat': 16}  -> 56463 rows
+GBPAUD design: {'no_sweep': 17342, 'middle_broke': 13880, 'ok': 1175, 'both_sides': 376, 'rr_too_small': 122, 'invalidated': 104, 'no_trigger': 9, 'no_room': 56}  -> 80303 rows
+AUDJPY design: {'no_sweep': 17974, 'middle_broke': 13416, 'ok': 1078, 'invalidated': 78, 'both_sides': 328, 'rr_too_small': 86, 'no_trigger': 24, 'no_room': 56}  -> 71371 rows
+wrote 290520 rows to backtest/out/trades_design_extra.csv in 58s
