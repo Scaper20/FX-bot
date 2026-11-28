@@ -50,5 +50,10 @@ The rule is applied to C and to C+silver. If they disagree, Ore is shown both.
 - **Many tries:** with v32 and v33 this is now 21 pairs tried for the same plan. The best of 13 will partly be luck.
 - **The real test:** a pair that "qualifies" here still has to prove itself live.
 
+## Interim (28 Nov 2026, 7 of 13 pairs; not the verdict)
+Baseline C 25.5% pass, $126 funded. Only GBP/AUD qualified so far (+4.0R own; 26.5%, $137). AUD/JPY +11.0R own but
+pass 21.6%. **Ore's decision after the interim: add GBP/AUD and AUD/JPY live, keep USD/CHF.** The pre-registered verdict
+below still covers all 13 pairs.
+
 ## Results
 (appended after the run)

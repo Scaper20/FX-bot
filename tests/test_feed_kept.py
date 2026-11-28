@@ -74,24 +74,21 @@ def test_gap_or_stale_kept_candles_mean_a_full_fetch(replay3):
 
 
 def test_scans_stay_under_8_calls_and_switch_to_m5_only(replay3):
+    """Every scan stays within 8 calls; pairs needing a full download take turns until all run on M5 only."""
     store = MemoryStore()
     feed = KeptFeed(replay3)
     t = pd.Timestamp("2023-06-07 10:15", tz="UTC")
     service.run_scan(store, feed, t, trigger="test", counts_credits=True)
-    first = feed.calls
-    assert first <= TD.MAX_CALLS_PER_MINUTE
-    msg = store.recent_scans(1)[0]["message"]
-    assert "EURUSD: waiting for a full candle download" in msg           # 3 + 3 calls, no room for a third 3
-    for p in ("GBPUSD", "XAUUSD"):
-        assert len(store.get_candles(p)["H1_feed"]) >= 1500 and len(store.get_candles(p)["M15_feed"]) == 1500
-    feed.calls = 0
-    service.run_scan(store, feed, t + pd.Timedelta("15min"), trigger="test", counts_credits=True)
     assert feed.calls <= TD.MAX_CALLS_PER_MINUTE
-    assert {p: feed.modes[p] for p in ("GBPUSD", "XAUUSD", "EURUSD")} == {"GBPUSD": "light", "XAUUSD": "light", "EURUSD": "full"}
-    for k in range(2, 5):                                                   # later pairs get their full download in turn
+    assert "waiting for a full candle download" in store.recent_scans(1)[0]["message"]    # 6 pairs x 3 calls > 8
+    full = [p for p, m in feed.modes.items() if m == "full"]
+    for p in full:
+        assert len(store.get_candles(p)["H1_feed"]) >= 1500 and len(store.get_candles(p)["M15_feed"]) == 1500
+    for k in range(1, 6):
         feed.calls = 0
         service.run_scan(store, feed, t + pd.Timedelta(f"{15 * k}min"), trigger="test", counts_credits=True)
         assert feed.calls <= TD.MAX_CALLS_PER_MINUTE
+        assert all(feed.modes[p] == "light" for p in full)            # a pair once downloaded stays on M5 only
     assert set(feed.modes) == set(K.LIVE_PAIRS) and set(feed.modes.values()) == {"light"}
 
 
@@ -132,3 +129,33 @@ def test_usdchf_lots_are_priced_in_usd():
     assert pl["max_lots"] == pytest.approx(5000 * 30 / 100000, abs=0.01)
     assert K.fmt_distance("USDCHF", 0.0020) == "20.0 pips" and K.fmt_price("USDCHF", 0.81234567) == "0.81235"
     assert "CHF" in set().union(*(prop.CURRENCIES[p] for p in K.LIVE_PAIRS))
+
+
+def test_cross_lots_use_the_scans_dollar_rates():
+    """GBP/AUD moves are in AUD, AUD/JPY in JPY: dollar rates come from the live pairs' own prices."""
+    from web import prop
+    from web.store import merged_settings
+    px = {"GBPUSD": 1.30, "GBPAUD": 2.00, "AUDJPY": 97.5, "USDCHF": 0.80, "EURUSD": 1.10}
+    r = K.usd_rates_from_prices(px)
+    assert r["AUD"] == pytest.approx(0.65) and r["JPY"] == pytest.approx(0.65 / 97.5) and r["CHF"] == pytest.approx(1.25)
+    st = {**merged_settings({}), "balance": 5000, "risk_pct": 1.0, "usd_rates": r}
+    a = service.lot_size(st, "GBPAUD", 2.0000, 1.9970)               # 30 pips = 300 AUD a lot = $195
+    assert a["per_lot"] == pytest.approx(195.0)
+    j = service.lot_size(st, "AUDJPY", 97.50, 97.20)                  # 30 pips = 30,000 JPY a lot = $200
+    assert j["per_lot"] == pytest.approx(200.0) and j["lots"] == 0.25
+    pl = prop.lot({**st, "prop": {"on": True}}, "AUDJPY", 97.50, 97.20)
+    assert pl["max_lots"] == pytest.approx(5000 * 30 / (100000 * 0.65), abs=0.01)    # one lot = 100,000 AUD = $65,000
+    no_rates = service.lot_size({**st, "usd_rates": {}}, "AUDJPY", 97.50, 97.20)  # fallback: 150 yen a dollar
+    assert no_rates["per_lot"] == pytest.approx(200.0)
+    assert K.fmt_distance("AUDJPY", 0.30) == "30.0 pips" and K.fmt_price("AUDJPY", 97.5049) == "97.505"
+    assert {"AUD", "JPY"} <= set().union(*(prop.CURRENCIES[p] for p in K.LIVE_PAIRS))
+
+
+def test_scan_saves_dollar_rates(replay3):
+    store, feed = MemoryStore(), KeptFeed(replay3)
+    t = pd.Timestamp("2023-06-07 10:15", tz="UTC")
+    for k in range(4):
+        service.run_scan(store, feed, t + pd.Timedelta(f"{15 * k}min"), trigger="test", counts_credits=True)
+    r = service.usd_rates(store)
+    assert {"GBP", "EUR", "CHF", "AUD", "JPY"} <= set(r)
+    assert 0.55 < r["AUD"] < 0.75 and 1 / 160 < r["JPY"] < 1 / 120

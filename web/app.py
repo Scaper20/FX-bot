@@ -92,6 +92,11 @@ def create_app(store=None, feed=None, now_fn=None) -> Flask:
         st = settings()
         tz = "UTC" if g.get("public") else st.get("tz", "Africa/Lagos")
 
+        def st_r():                                   # settings + the scan's dollar rates, read once per request
+            if g.get("usd_rates") is None:
+                g.usd_rates = service.usd_rates(store())
+            return {**st, "usd_rates": g.usd_rates}
+
         def missing(x):
             return x is None or isinstance(x, Undefined)
 
@@ -116,8 +121,8 @@ def create_app(store=None, feed=None, now_fn=None) -> Flask:
                     dist=K.fmt_distance, is_metal=K.is_metal, rfmt=rfmt, csrf_token=csrf_token, settings=st,
                     labels=service.LABELS, reasons=service.REASONS, strategies=STRATEGIES, strategy_of=strategy_of, trigger_label=TRIGGER_LABEL,
                     engine_version=ENGINE_VERSION, clock=session_clock(now(), tz), nav=request.endpoint,
-                    lot_size=lambda pair, e, s: service.lot_size(st, pair, e, s), dev=app.config["DEV"],
-                    prop_plan=prop.plan(st), prop_lot=lambda pair, e, s: prop.lot(st, pair, e, s))
+                    lot_size=lambda pair, e, s: service.lot_size(st_r(), pair, e, s), dev=app.config["DEV"],
+                    prop_plan=prop.plan(st), prop_lot=lambda pair, e, s: prop.lot(st_r(), pair, e, s))
 
     # ------------------------------------------------------------ auth
     @app.route("/login", methods=["GET", "POST"])
