@@ -3,6 +3,7 @@
     python -m backtest.run --period design
     python -m backtest.run --period check
     python -m backtest.run --period final --i-understand-this-runs-once
+    python -m backtest.run --period design --pairs EURUSD,USDCHF   -> trades_design_extra.csv (live pairs' card history)
 
 Data after the period's end is never loaded, so nothing later can leak in.
 One row per (setup, entry, stop, management). Analysis is in backtest/stats.py.
@@ -32,8 +33,8 @@ def run_pair(pair: str, period: str, spread_mult: float = 1.0, m1: pd.DataFrame 
              verbose: bool = True) -> tuple[pd.DataFrame, dict]:
     start, end = (pd.Timestamp(x, tz="UTC") for x in K.PERIODS[period])
     if m1 is None:
-        m1, _ = clean(load_m1_csv(ROOT / K.PAIRS[pair]["file"]))
-    spread = K.PAIRS[pair]["spread"] * spread_mult
+        m1, _ = clean(load_m1_csv(ROOT / {**K.LIVE_PAIRS, **K.PAIRS}[pair]["file"]))
+    spread = {**K.LIVE_PAIRS, **K.PAIRS}[pair]["spread"] * spread_mult
     mkt = Market(m1, data_end=end)
     rows, reasons = [], {}
     for range_tf, entry_tfs in K.RANGE_TO_ENTRY.items():
@@ -88,7 +89,11 @@ def main() -> int:
     ap.add_argument("--period", required=True, choices=list(K.PERIODS))
     ap.add_argument("--spread-mult", type=float, default=1.0)
     ap.add_argument("--i-understand-this-runs-once", action="store_true")
+    ap.add_argument("--pairs", help="comma list of live pairs (default: the backtest pairs); writes trades_<period>_extra.csv")
     a = ap.parse_args()
+    if a.pairs and a.period == "final":
+        print("--pairs is for design/check card history only.")
+        return 2
     if a.period == "final":
         if not a.i_understand_this_runs_once:
             print("The final period runs once. Add --i-understand-this-runs-once.")
@@ -100,9 +105,10 @@ def main() -> int:
             f.write(json.dumps({"utc": dt.datetime.now(dt.timezone.utc).isoformat(), "spread_mult": a.spread_mult}) + "\n")
     OUT.mkdir(parents=True, exist_ok=True)
     t0 = time.time()
-    parts = [run_pair(p, a.period, a.spread_mult)[0] for p in K.PAIRS]
+    pairs = a.pairs.split(",") if a.pairs else list(K.PAIRS)
+    parts = [run_pair(p, a.period, a.spread_mult)[0] for p in pairs]
     df = pd.concat(parts, ignore_index=True)
-    tag = f"{a.period}" + ("" if a.spread_mult == 1 else f"_x{a.spread_mult:g}")
+    tag = f"{a.period}" + ("" if a.spread_mult == 1 else f"_x{a.spread_mult:g}") + ("_extra" if a.pairs else "")
     df.to_csv(OUT / f"trades_{tag}.csv", index=False)
     print(f"wrote {len(df)} rows to backtest/out/trades_{tag}.csv in {time.time() - t0:.0f}s")
     return 0

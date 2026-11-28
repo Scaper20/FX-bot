@@ -101,12 +101,24 @@ def actionable(op: dict, st: dict, now: pd.Timestamp) -> str | None:
     return None
 
 
+USD_RATES_KEY = "usd_rates"
+
+
+def usd_rates(store) -> dict:
+    """Latest dollar rates saved by the scan ({} when none yet: crosses then use config.FX_FALLBACK)."""
+    try:
+        return (store.get_cache(USD_RATES_KEY) or {}).get("rates") or {}
+    except Exception:
+        return {}
+
+
 def lot_size(settings: dict, pair: str, entry: float, stop: float) -> dict:
     risk_amt = float(settings["balance"]) * float(settings["risk_pct"]) / 100.0
-    per_lot = K.to_usd(pair, abs(entry - stop) * float(settings["contract"][pair]), entry) if entry > 0 else 0.0
+    per_lot = (K.to_usd(pair, abs(entry - stop) * float(settings["contract"][pair]), entry, settings.get("usd_rates"))
+               if entry > 0 else 0.0)
     if per_lot <= 0:
         return {"lots": 0.0, "risk_amount": 0.0, "per_lot": 0.0}
-    lots = math.floor(risk_amt / per_lot * 100 + 1e-9) / 100     # 0.2 must not round down to 0.19
+    lots = math.floor(round(risk_amt / per_lot * 100, 6)) / 100     # float noise: 0.25 must not round down to 0.24
     return {"lots": lots, "risk_amount": round(lots * per_lot, 2), "target_risk": round(risk_amt, 2),
             "per_lot": round(per_lot, 2), "too_small": lots < 0.01}
 
@@ -290,6 +302,13 @@ def run_scan(store, feed, now: pd.Timestamp | None = None, trigger: str = "manua
         tracked += 1
 
     notes = list(hist_notes)
+    try:                                              # dollar rates for cross-pair lot sizes, from this scan's prices
+        px = {p: float(m.frames["M5"]["close"].iloc[-1]) for p, m in markets.items() if len(m.frames.get("M5", []))}
+        rates = K.usd_rates_from_prices(px)
+        if rates:
+            store.set_cache(USD_RATES_KEY, {"at": now.isoformat(), "rates": rates})
+    except Exception as e:                            # a helper: never fail the scan
+        notes.append(f"dollar rates not updated ({type(e).__name__})")
     if TD.backup_calls > backup_before:
         notes.append(f"backup Twelve Data key used for {TD.backup_calls - backup_before} call(s)")
     from . import prop

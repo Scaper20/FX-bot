@@ -33,9 +33,11 @@ def key(row) -> str:
 
 def main() -> int:
     parts = []
-    for per in ("design", "check"):
-        d = pd.read_csv(ROOT / "backtest" / "out" / f"trades_{per}.csv", low_memory=False,
-                        parse_dates=["decision_time"])
+    files = [ROOT / "backtest" / "out" / f"trades_{per}{x}.csv" for per in ("design", "check") for x in ("", "_extra")]
+    for f in files:                                   # _extra: live pairs added 28 Nov 2026 (EUR/USD, USD/CHF, ...)
+        if not f.exists():
+            continue
+        d = pd.read_csv(f, low_memory=False, parse_dates=["decision_time"])
         d = d[(d["status"] == "filled") & d["R"].notna()]
         parts.append(d[ore_rules(d)])
     t = pd.concat(parts, ignore_index=True)

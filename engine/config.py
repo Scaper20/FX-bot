@@ -21,11 +21,15 @@ LIVE_PAIRS = {
     "EURUSD": {"spread": 0.00010, "pip": 0.0001, "file": "data/eurusd-m1-bid-2021-11-01-2026-11-19.zip"},
     # 28 Nov 2026, Ore: add USD/CHF either way (spec v33 did not select it). Spread assumed 1.5 pips until Ore gives his.
     "USDCHF": {"spread": 0.00015, "pip": 0.0001, "file": "data/td/usdchf-m5.csv.gz"},
+    # 28 Nov 2026, Ore: add GBP/AUD and AUD/JPY (spec v34 interim). Spreads assumed (2.5 / 2.0 pips) until Ore gives his.
+    "GBPAUD": {"spread": 0.00025, "pip": 0.0001, "file": "data/td/gbpaud-m5.csv.gz"},
+    "AUDJPY": {"spread": 0.020, "pip": 0.01, "file": "data/td/audjpy-m5.csv.gz"},
 }
 PAID_PLAN_PAIRS = {
     "XAGUSD": {"spread": 0.025, "pip": 0.01, "file": "data/xagusd-m1-bid-2021-11-01-2026-11-19.zip"},
 }
-NAMES = {"GBPUSD": "GBP/USD", "XAUUSD": "Gold", "EURUSD": "EUR/USD", "XAGUSD": "Silver", "USDCHF": "USD/CHF"}
+NAMES = {"GBPUSD": "GBP/USD", "XAUUSD": "Gold", "EURUSD": "EUR/USD", "XAGUSD": "Silver", "USDCHF": "USD/CHF",
+         "GBPAUD": "GBP/AUD", "AUDJPY": "AUD/JPY"}
 METALS = ("XAU", "XAG", "XPT")
 
 
@@ -42,18 +46,52 @@ def decimals(pair: str) -> int:
     return {"XAU": 2, "XAG": 3, "XPT": 2}.get(pair[:3], 3 if pair.endswith("JPY") else 5)
 
 
-def to_usd(pair: str, amount: float, price: float) -> float:
-    """An amount in the pair's quote currency, in USD: XXX/USD as is, USD/XXX divided by the price."""
+# Dollars per unit of a currency, used for crosses only when no live rate is known (approximate, Nov 2026).
+FX_FALLBACK = {"EUR": 1.10, "GBP": 1.30, "AUD": 0.65, "NZD": 0.59, "CAD": 0.72, "CHF": 1.13, "JPY": 1 / 150}
+
+
+def usd_rate(ccy: str, rates: dict | None = None) -> float:
+    """Dollars per unit of `ccy`: the live rate from the scan when there is one, else the fixed fallback."""
+    if ccy == "USD":
+        return 1.0
+    r = (rates or {}).get(ccy)
+    return float(r) if r else FX_FALLBACK[ccy]
+
+
+def to_usd(pair: str, amount: float, price: float, rates: dict | None = None) -> float:
+    """An amount in the pair's quote currency, in USD: XXX/USD as is, USD/XXX divided by the price, crosses at the
+    quote currency's dollar rate."""
     if pair.endswith("USD"):
         return amount
     if pair.startswith("USD"):
         return amount / price
-    raise ValueError(f"{pair}: no USD leg, needs a conversion rate")
+    return amount * usd_rate(pair[3:], rates)
 
 
-def notional_usd(pair: str, price: float, contract: float) -> float:
-    """Value of one lot in USD: price x contract for XXX/USD, the contract itself for USD/XXX."""
-    return contract if pair.startswith("USD") else to_usd(pair, price * contract, price)
+def notional_usd(pair: str, price: float, contract: float, rates: dict | None = None) -> float:
+    """Value of one lot in USD: the contract for USD/XXX, price x contract for XXX/USD, contract x the base
+    currency's dollar rate for crosses."""
+    if pair.startswith("USD"):
+        return contract
+    if pair.endswith("USD"):
+        return price * contract
+    return contract * usd_rate(pair[:3], rates)
+
+
+def usd_rates_from_prices(px: dict) -> dict:
+    """Dollar rates implied by the live pairs' latest prices (no extra API calls), e.g. AUD = GBP/USD / GBP/AUD."""
+    r = {}
+    if px.get("EURUSD"):
+        r["EUR"] = px["EURUSD"]
+    if px.get("GBPUSD"):
+        r["GBP"] = px["GBPUSD"]
+    if px.get("USDCHF"):
+        r["CHF"] = 1 / px["USDCHF"]
+    if r.get("GBP") and px.get("GBPAUD"):
+        r["AUD"] = r["GBP"] / px["GBPAUD"]
+    if r.get("AUD") and px.get("AUDJPY"):
+        r["JPY"] = r["AUD"] / px["AUDJPY"]
+    return {k: float(v) for k, v in r.items()}
 
 
 def fmt_price(pair: str, x) -> str:
