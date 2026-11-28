@@ -56,8 +56,12 @@ def main() -> int:
             "last": g["decision_time"].max().strftime("%Y-%m-%d"),
         }
     OUT.parent.mkdir(parents=True, exist_ok=True)
+    main = [(v["n"], v["avg_R"]) for k, v in out.items() if k.split("|")[0] in ("GBPUSD", "XAUUSD")]
+    prior = round(sum(n * r for n, r in main) / sum(n for n, _ in main), 6)   # ranking prior: GBP/USD + gold only
     meta = {"_meta": {"period": "2021-11-01 to 2024-12-31", "rules": "spec v1.3 recommended filters, body-close CRT (v1.4)",
-                      "trades": int(len(t)), "setups": int(t.groupby(["pair", "decision_time"]).ngroups)}}
+                      "trades": int(len(t)), "setups": int(t.groupby(["pair", "decision_time"]).ngroups),
+                      "prior": prior, "note": "EUR/USD, USD/CHF, GBP/AUD, AUD/JPY added 28 Nov 2026 (Twelve Data M5 "
+                      "for USD/CHF, GBP/AUD, AUD/JPY)"}}
     OUT.write_text(json.dumps({**meta, **out}, indent=0))
     print(f"{len(out)} option patterns from {len(t)} trades -> {OUT.relative_to(ROOT)}")
     best = sorted(((v["avg_R"], k, v["n"]) for k, v in out.items() if v["n"] >= 30), reverse=True)[:8]
