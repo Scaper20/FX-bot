@@ -50,5 +50,42 @@ points and in both halves. 1-Step vs 2-Step is reported, not chosen: it is Ore's
 - The two strategies were themselves chosen on this history (v29). Live results are the real test.
 - News windows (4 minutes) are not modelled.
 
-## Results
-(appended after the run)
+## Results (run 29 Nov 2026)
+`python -m backtest.risk_v35 --candles <dir> <replays>` -> `backtest/out/v35_risk.csv`. 212 trades (15 Jun 2022 to
+6 Nov 2026), 180 Monday starts, each account allowed 365 days.
+
+| Account | Risk | Variant | Pass | 1st half | 2nd half | Median days | Funded payout |
+|---|---|---|---|---|---|---|---|
+| 1-Step | 1.0% | base | 61.7% | 71.6% | 53.5% | 67 | $211 |
+| 1-Step | 1.0% | **halve+taper** | **73.9%** | 77.8% | 70.7% | 107 | $200 |
+| 1-Step | 1.5% | base | 30.0% | 29.6% | 30.3% | 28 | $183 |
+| 1-Step | 1.5% | halve | 41.7% | 43.2% | 40.4% | 44 | $190 |
+| 1-Step | 1.5% | taper | 46.1% | 46.9% | 45.5% | 43 | $185 |
+| 1-Step | 1.5% | **halve+taper** | **50.6%** | 49.4% | 51.5% | 49 | $191 |
+| 2-Step | 1.0% | **base** | **86.1%** | 98.8% | 75.8% | 217 | $278 |
+| 2-Step | 1.5% | base | 83.3% | 85.2% | 81.8% | 143 | $358 |
+| 2-Step | 1.5% | **open1** | **91.7%** | 93.8% | 89.9% | 165 | $344 |
+
+(All 32 rows in the csv; open1/open2/daystop did not help the 1-Step; halve and halve+taper hurt the 2-Step,
+leaving many accounts unfinished after a year.)
+
+### Verdict (selection rule)
+- **1-Step 1.0%:** halve+taper qualifies (+12.2 points, both halves up, funded -5%) -> chosen.
+- **1-Step 1.5%:** halve, taper, halve+taper, open2+halve qualify -> halve+taper chosen (50.6%).
+- **2-Step 1.0%:** nothing qualifies -> base (86.1%).
+- **2-Step 1.5%:** open1 qualifies (+8.4 points, both halves up, funded -4%) -> chosen (91.7%).
+- **Risk level:** 1-Step: 1.0% (73.9%) beats 1.5% (50.6%) by 23 points and in both halves -> **default 1.0%**.
+  2-Step: 1.5% stays (91.7% vs 86.1%).
+
+### Same rules, accounts back to back (`prop_chain`), 8 pairs
+| | 2025 accounts / funded / lost, fees, paid | 2026 (to 18 Nov) |
+|---|---|---|
+| 1-Step 1.5% base | 15 / 4 / 10, $285, $350 | 11 / 3 / 7, $209, $616 |
+| 1-Step 1.0% halve+taper | 5 / 1 / 3, $95, $0 | 4 / 1 / 2, $76, $16 |
+| 2-Step 1.5% base | 3 / 1 / 1, $66, $350 | 4 / 1 / 2, $88, $350 |
+| 2-Step 1.5% open1 | 2 / 1 / 0, $44, $184 | 3 / 1 / 1, $66, $60 |
+
+**Caveat found in the run:** the chosen rules lose far fewer accounts but pass slowly (1-Step 1.0% halve+taper:
+median 107 days), so within 2025 and 2026 alone they funded fewer accounts and paid out less than the plain
+1.5% plan. The higher pass rates come from accounts surviving long enough; the 180 Monday starts overlap heavily
+(the same ~210 trades), so they are not 180 independent tries.
