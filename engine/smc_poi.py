@@ -31,9 +31,11 @@ def htf_zones(F: pd.DataFrame, htf: str) -> pd.DataFrame:
             continue
         lo, hi = min(ob["near"], ob["far"]), max(ob["near"], ob["far"])
         rows.append((int(cl[e["j"]]), lo, hi, d, "OB"))
+        nw = ob.get("near_wick", ob["near"])            # breakers keep the wick box
+        wlo, whi = min(nw, ob["far"]), max(nw, ob["far"])
         for k in range(e["j"] + 1, n):                 # failed: a later candle closes through the far side
             if (d == -1 and c[k] > hi) or (d == 1 and c[k] < lo):
-                rows.append((int(cl[k]), lo, hi, -d, "BB"))
+                rows.append((int(cl[k]), wlo, whi, -d, "BB"))
                 break
     z = pd.DataFrame(rows, columns=["created", "lo", "hi", "dir", "type"])
     z["htf"] = htf

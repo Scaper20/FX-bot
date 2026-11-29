@@ -41,28 +41,30 @@ def run(style: str, pair: str) -> None:
     print(style, pair, "done", flush=True)
 
 
-def _load(style, kind):
-    fs = [OUT / f"ob38_{style}_{p}_{kind}.csv" for p in MARKETS]
+def _load(style, kind, prefix="ob38"):
+    fs = [OUT / f"{prefix}_{style}_{p}_{kind}.csv" for p in MARKETS]
     d = pd.concat([pd.read_csv(f, low_memory=False) for f in fs if f.exists() and f.stat().st_size > 1],
                   ignore_index=True)
     d["set"] = np.where(d["pair"].isin(list(MAIN)), "main", "fresh")
     return d
 
 
-def live_rows(style):
+def live_rows(style, prefix="ob38", crt=True):
     """The live row of each strategy, for one style: DataFrame(strategy, set, R)."""
     out = []
-    v22 = _load(style, "v22")
+    v22 = _load(style, "v22", prefix)
     s = v22[(v22["model"] == "smc_ob") & (v22["tf"] == "H1") & (v22["target"] == "3R") & v22["d1h4"]]
     out.append(s.assign(strategy="Order block"))
     s = v22[(v22["model"] == "toni") & (v22["tf"] == "H1") & (v22["target"] == "liq") & v22["d1"]]
     out.append(s.assign(strategy="Toni"))
     s = v22[(v22["model"] == "lingard") & (v22["tf"] == "H4") & (v22["target"] == "5R") & v22["d1"] & v22["session"]]
     out.append(s.assign(strategy="Lingard"))
-    v23 = _load(style, "v23")
+    v23 = _load(style, "v23", prefix)
     out.append(v23[(v23["entry"] == "OB") & v23["ie_h4_d1trend"]].assign(strategy="IRL/ERL"))
-    v26 = _load(style, "v26")
+    v26 = _load(style, "v26", prefix)
     out.append(v26[v26["filled"].astype(bool)].assign(strategy="Ore's model"))
+    if not crt:
+        return pd.concat([x[["strategy", "set", "R"]] for x in out], ignore_index=True).assign(style=style)
     crt = _load(style, "crt")
     crt = crt[crt["R"].notna()]
     rec = (crt["session"].isin(["london", "newyork", "overlap"]) & ~crt["friday_late"].astype(bool)

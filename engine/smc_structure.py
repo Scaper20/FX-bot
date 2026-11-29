@@ -222,8 +222,16 @@ def sr_order_block(o, h, l, c, origin: int, direction: int, j: int | None = None
             "body_edge": sg * body}
 
 
-def zone_block(o, h, l, c, origin: int, direction: int, ahead: int = 2, j: int | None = None):
-    """The order block every strategy uses, in the style OB_STYLE selects (live default: Ore's)."""
-    if OB_STYLE == "ore":
-        return ore_order_block(o, h, l, c, origin, direction, ahead=ahead)
+def zone_block(o, h, l, c, origin: int, direction: int, ahead: int = 2, j: int | None = None,
+               breaker: bool = False):
+    """The order block every strategy uses, in the style OB_STYLE selects (live default: Ore's).
+    "body" (spec v39): Ore's block with the near edge at the first candle's body (his H4 drawing); breakers
+    (breaker=True) and the wick edge (near_wick) stay as in "ore"."""
+    if OB_STYLE in ("ore", "body"):
+        ob = ore_order_block(o, h, l, c, origin, direction, ahead=ahead)
+        if ob:
+            ob["near_wick"] = ob["near"]
+            if OB_STYLE == "body" and not breaker:
+                ob["near"] = ob["body_edge"]
+        return ob
     return sr_order_block(o, h, l, c, origin, direction, j=j, quality=OB_STYLE == "srq")
