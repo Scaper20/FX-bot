@@ -8,6 +8,7 @@ did not fill: a choice live can't make. This run removes that.)
 """
 from __future__ import annotations
 
+import os
 import sys
 from pathlib import Path
 
@@ -23,8 +24,9 @@ from engine.smc_models import ore_poi_setups  # noqa: E402
 from engine.smc_poi import first_touch, htf_zones  # noqa: E402
 from engine.smc_structure import external_structure  # noqa: E402
 
-OUT = ROOT / "backtest" / "out" / "v26_trades.csv"
-TF, MODE, MULT, HOLD = "M15", "wick", 3, "5D"
+OUT = ROOT / "backtest" / "out" / f"v26_trades{'' if os.environ.get('ORE_MODE', 'wick') == 'wick' else '_close'}.csv"
+TF, MULT, HOLD = "M15", 3, "5D"
+MODE = os.environ.get("ORE_MODE", "wick")       # 29 Nov 2026: ORE_MODE=close tests body-close breaks on M15 (Ore)
 
 
 def run_pair(pair: str) -> list[dict]:
