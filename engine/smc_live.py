@@ -282,7 +282,7 @@ PLAN = {     # one line per step, then the final card (shown as chat messages on
                 "Limit order at the Smart Risk order block beyond the liquidity (setup card)"],
     "ore_poi": ["Bias: the D1 trend", "Price taps a fresh H4 order block or FVG for the first time (breakers ignored)",
                 "M15 MSS → BOS → liquidity (the BOS pullback) taken",
-                "Limit order at the M15 breaker, else order block (setup card)"],
+                "Limit order at the M15 breaker (closed through by a candle body), else order block (setup card)"],
 }
 ZONE, LINE, MARK = "#D99A1E", "#2F5D9E", "#0F1B2D"
 

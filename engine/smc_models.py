@@ -176,9 +176,11 @@ def lingard_setups(o, h, l, c, events, atr) -> list[dict]:
 VALID_ORE = 30
 
 
-# Spec v40 test switch (env ORE_BB_CLOSE): "" = live (the MSS may wick through the breaker's swing); "mss" / "decision"
-# = the M15 breaker counts only if a candle closed through the whole block by the MSS candle / by the BOS (order time).
-BB_CLOSE = os.environ.get("ORE_BB_CLOSE", "")
+# Breakers need a body close (Ore, 29 Nov 2026; spec v40; live since engine v2.5): the M15 breaker counts only if a
+# candle closed through the whole block (sell: below its low) by the BOS candle, when the order is placed ("decision").
+# Env ORE_BB_CLOSE: "mss" = by the MSS candle (tested worse); "wick" = the old rule (MSS wick-break only).
+BB_CLOSE = os.environ.get("ORE_BB_CLOSE", "decision")
+BB_CLOSE = "" if BB_CLOSE == "wick" else BB_CLOSE
 
 
 def _zone_entry(lo, hi, d):

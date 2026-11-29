@@ -49,3 +49,11 @@ def test_order_block_and_irl_erl_use_their_own_block(monkeypatch):
     M.orderblock_setups(o, h, l, c, ev)
     M.orderblock_setups(o, h, l, c, ev, key="irl_erl")
     assert seen == ["srq", "ore"]
+
+
+def test_breakers_need_a_body_close_by_default():
+    """Engine v2.5 (Ore, 29 Nov 2026): Ore's-model breakers count only after a body close through the block."""
+    import os
+    from engine import smc_models as M
+    if "ORE_BB_CLOSE" not in os.environ:
+        assert M.BB_CLOSE == "decision"
