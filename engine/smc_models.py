@@ -11,7 +11,7 @@ from __future__ import annotations
 import numpy as np
 
 from . import structure as S
-from .smc_structure import ore_order_block
+from .smc_structure import zone_block
 
 LOOK = 30          # candles to wait for Toni's inducement
 VALID = 20         # candles a limit stays valid (Toni, Lingard); the order-block strategy uses 12
@@ -31,7 +31,7 @@ def orderblock_setups(o, h, l, c, events) -> list[dict]:
         if ev["kind"] != "MSS":
             continue
         j, d, p = ev["j"], ev["dir"], ev["protected"]
-        ob = ore_order_block(o, h, l, c, p, d, ahead=min(2, j - p))
+        ob = zone_block(o, h, l, c, p, d, ahead=min(2, j - p), j=j)
         if not ob:
             continue
         ext = h[p] if d == -1 else l[p]
@@ -95,7 +95,7 @@ def toni_setups(o, h, l, c, events) -> list[dict]:
                 cands.append(("breaker", bt, bt, l[s], (s, s, l[s], h[s])))
             else:
                 cands.append(("breaker", bb, bb, h[s], (s, s, l[s], h[s])))
-        ob = ore_order_block(o, h, l, c, p, d, ahead=min(2, j - p))
+        ob = zone_block(o, h, l, c, p, d, ahead=min(2, j - p), j=j)
         if ob:
             f0 = ob["first"]
             body = abs(c[f0] - o[f0])
@@ -146,7 +146,7 @@ def lingard_setups(o, h, l, c, events, atr) -> list[dict]:
         liq_px = l[p] if d == 1 else h[p]
         best = None
         for origin in range(max(0, mss["protected"] - 2), ev["broken"] + 1):
-            ob = ore_order_block(o, h, l, c, origin, d)
+            ob = zone_block(o, h, l, c, origin, d, j=j)
             if not ob or ob["last"] > j:
                 continue
             e = ob["near"]
@@ -191,7 +191,7 @@ def ore_reversal_setups(o, h, l, c, events) -> list[dict]:
         liq = h[li] if d == -1 else l[li]
         cands = []
         top = e1["protected"]
-        ob = ore_order_block(o, h, l, c, top, d, ahead=max(0, min(2, e1["j"] - top)))
+        ob = zone_block(o, h, l, c, top, d, ahead=max(0, min(2, e1["j"] - top)), j=e1["j"])
         if ob:
             lo, hi = _zone_low_high(ob)
             ext = h[top] if d == -1 else l[top]
@@ -199,7 +199,7 @@ def ore_reversal_setups(o, h, l, c, events) -> list[dict]:
             far = max(hi, ext) if d == -1 else min(lo, ext)
             cands.append(("OB", e, far, (ob["first"], ob["last"], lo, hi), ob["kind"]))
         s = e1["broken"]
-        bb = ore_order_block(o, h, l, c, s, -d, ahead=max(0, min(2, e1["j"] - s)))
+        bb = zone_block(o, h, l, c, s, -d, ahead=max(0, min(2, e1["j"] - s)), j=e1["j"])
         if bb:
             lo, hi = _zone_low_high(bb)
             e, far = _zone_entry(lo, hi, d)
@@ -228,7 +228,7 @@ def ore_continuation_setups(o, h, l, c, events) -> list[dict]:
         li = b["protected"]
         liq = l[li] if d == 1 else h[li]
         s = a["broken"]
-        bb = ore_order_block(o, h, l, c, s, -d, ahead=max(0, min(2, a["j"] - s)))
+        bb = zone_block(o, h, l, c, s, -d, ahead=max(0, min(2, a["j"] - s)), j=a["j"])
         if bb:
             lo, hi = _zone_low_high(bb)
             zone, shape = (bb["first"], bb["last"], lo, hi), bb["kind"]

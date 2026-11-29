@@ -17,6 +17,8 @@ Everything is known at the close of the candle that makes the event (no look-ahe
 """
 from __future__ import annotations
 
+import os
+
 import numpy as np
 
 CONFIRM = 2          # lower highs after the leg high that fix it as the external high
@@ -183,3 +185,45 @@ def irl_erl_bias(o, h, l, c, mode: str = "close"):
             cur_b = {"erl_high": -1, "erl_low": 1, "irl_bull": 1, "irl_bear": -1}[ev]
         bias[k], last[k] = cur_b, cur_e
     return bias, last
+
+
+# ------------------------------------------------------------------ Smart Risk order blocks (spec v38, 29 Nov 2026)
+
+OB_STYLE = os.environ.get("OB_STYLE", "ore")    # "ore" = Ore's 2/3-candle block (live); "sr" = Smart Risk; "srq" = + Q1/Q2
+
+
+def sr_order_block(o, h, l, c, origin: int, direction: int, j: int | None = None, quality: bool = False):
+    """Smart Risk order block (docs/ob_quality_pack): the last opposite-close candle, or run of them, at or up to 3
+    candles before the origin of the move. direction=-1 (sell, origin = the top): last up-close run; the zone is the
+    run's high to low; near edge = the run's low. direction=+1: mirror. quality=True also needs Q1 (an FVG in the
+    move away, complete by candle j) and Q2 (the run took the high/low of the candle before it).
+    Returns dict(first, last, kind, near, far, body_edge) like ore_order_block, or None."""
+    if direction == 1:
+        o, h, l, c = -o, -l, -h, -c
+    k = origin
+    while k >= 0 and origin - k <= 3 and not c[k] > o[k]:
+        k -= 1
+    if k < 1 or origin - k > 3:
+        return None
+    last = k
+    while k - 1 >= 1 and c[k - 1] > o[k - 1]:
+        k -= 1
+    first = k
+    hi, lo = float(h[first:last + 1].max()), float(l[first:last + 1].min())
+    if quality:
+        end = (j if j is not None else origin + 3)
+        q1 = any(h[x + 2] < l[x] for x in range(last, min(end - 1, len(c) - 2)))
+        q2 = hi > h[first - 1]
+        if not (q1 and q2):
+            return None
+    sg = -1.0 if direction == 1 else 1.0
+    body = float(np.minimum(o[first:last + 1], c[first:last + 1]).min())
+    return {"first": first, "last": last, "kind": "Smart Risk", "near": sg * lo, "far": sg * hi,
+            "body_edge": sg * body}
+
+
+def zone_block(o, h, l, c, origin: int, direction: int, ahead: int = 2, j: int | None = None):
+    """The order block every strategy uses, in the style OB_STYLE selects (live default: Ore's)."""
+    if OB_STYLE == "ore":
+        return ore_order_block(o, h, l, c, origin, direction, ahead=ahead)
+    return sr_order_block(o, h, l, c, origin, direction, j=j, quality=OB_STYLE == "srq")

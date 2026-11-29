@@ -11,6 +11,7 @@ import pandas as pd
 
 from . import config as K
 from . import structure as S
+from . import smc_structure as SMC
 from .calendar import next_closes
 from .candles import resample, resample_from, with_close_times
 from .sessions import friday_late, in_killzone, session_flags
@@ -212,7 +213,11 @@ def find_orders(mkt: Market, range_tf: str, entry_tf: str, i: int, k: int, mirro
                  decision_time=pd.Timestamp(t_dec, tz="UTC"), min_expiry=exp,
                  mtf_mss=_mtf_mss(mkt, range_tf, mirrored, E.t_open[top], t_dec))
         fvg = S.latest_open_bear_fvg(E.h, E.l, top, decision)
-        ob = S.bear_order_block(E.o, E.h, E.l, E.c, top, decision, K.OB_SEARCH)
+        if SMC.OB_STYLE == "ore":
+            ob = S.bear_order_block(E.o, E.h, E.l, E.c, top, decision, K.OB_SEARCH)
+        else:                                       # Smart Risk block at the top (spec v38 test switch)
+            sr = SMC.sr_order_block(E.o, E.h, E.l, E.c, top, -1, j=decision, quality=SMC.OB_STYLE == "srq")
+            ob = sr and {"open": sr["near"], "mean": (sr["near"] + sr["far"]) / 2, "high": sr["far"]}
         f.update(has_fvg=fvg is not None, has_ob=ob is not None)
         price_now = E.c[decision]
         entries = [("E1", price_now, None, True)]

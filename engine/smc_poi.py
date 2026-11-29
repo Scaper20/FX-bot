@@ -5,7 +5,7 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 
-from .smc_structure import external_structure, ore_order_block
+from .smc_structure import external_structure, zone_block
 
 
 def _ohlc(F):
@@ -26,7 +26,7 @@ def htf_zones(F: pd.DataFrame, htf: str) -> pd.DataFrame:
             rows.append((int(cl[x + 2]), h[x], l[x + 2], 1, "FVG"))
     for e in external_structure(o, h, l, c, "close"):
         p, d = e["protected"], e["dir"]
-        ob = ore_order_block(o, h, l, c, p, d, ahead=max(0, min(2, e["j"] - p)))
+        ob = zone_block(o, h, l, c, p, d, ahead=max(0, min(2, e["j"] - p)), j=e["j"])
         if not ob:
             continue
         lo, hi = min(ob["near"], ob["far"]), max(ob["near"], ob["far"])
