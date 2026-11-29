@@ -47,6 +47,7 @@ class Rules:
                                                     "XPTUSD": 100, "GBPJPY": 100_000, "EURJPY": 100_000,
                                                     "USDCAD": 100_000, "USDCHF": 100_000, "NZDUSD": 100_000,
                                                     "EURGBP": 100_000, **{p: 100_000 for p in V34_FX}, "BTCUSD": 1})
+    static_max: bool = False      # 2-Step Swift: max loss fixed at `trailing` x the initial size (no trailing)
     no_hedge: bool = True         # hedging is prohibited: skip a trade opposite an open one on the same pair
     payout_days: int | None = None  # funded stage: pay out profit every N days (no target)
     split: float = 0.8
@@ -197,7 +198,7 @@ def run(trades: pd.DataFrame, rules: Rules, plan: Plan, start: pd.Timestamp, hor
         pnl = R[i] * size[i]
         bal += pnl
         day_pnl += pnl
-        floor = peak - rules.trailing * rules.balance
+        floor = (rules.balance if rules.static_max else peak) - rules.trailing * rules.balance
         if rules.lock_at_start:
             floor = min(floor, rules.balance)
         if bal - day_start <= -rules.daily * rules.balance:
