@@ -116,7 +116,7 @@ def create_app(store=None, feed=None, now_fn=None) -> Flask:
         def rfmt(x):
             return "—" if missing(x) else f"{x:+.2f}R"
 
-        return dict(loc=loc, price=price, pct=pct, pairs=list(K.LIVE_PAIRS), pair_name=K.pair_name,
+        return dict(loc=loc, price=price, pct=pct, pairs=list(K.LIVE_PAIRS), pair_name=K.pair_name, watch_pairs=K.WATCH_PAIRS,
                     pip_of=lambda pr: K.LIVE_PAIRS[pr]["pip"],
                     dist=K.fmt_distance, is_metal=K.is_metal, rfmt=rfmt, csrf_token=csrf_token, settings=st,
                     labels=service.LABELS, reasons=service.REASONS, strategies=STRATEGIES, strategy_of=strategy_of, trigger_label=TRIGGER_LABEL,

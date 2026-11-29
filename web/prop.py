@@ -22,7 +22,8 @@ DEFAULTS = {
     "daily_pct": 3.0,
     "trailing_pct": 5.0,
     "risk_pct": 1.5,
-    "leverage": {"GBPUSD": 30, "XAUUSD": 10, "EURUSD": 30, "XAGUSD": 10, "USDCHF": 30, "GBPAUD": 30, "AUDJPY": 30},
+    "leverage": {"GBPUSD": 30, "XAUUSD": 10, "EURUSD": 30, "XAGUSD": 10, "USDCHF": 30, "GBPAUD": 30, "AUDJPY": 30,
+                 "EURNZD": 30, "EURCAD": 30},
     "strategies": ["ore_poi", "irl_erl"],
     "news_min": 2,                       # no opening or closing within this many minutes of high-impact news
     "reset": "22:00 London",
@@ -33,7 +34,8 @@ NEWS_URL = "https://nfs.faireconomy.media/ff_calendar_thisweek.json"   # ForexFa
 NEWS_KEY = "news_week"
 NEWS_EVERY = pd.Timedelta("6h")
 CURRENCIES = {"GBPUSD": {"USD", "GBP"}, "XAUUSD": {"USD"}, "EURUSD": {"USD", "EUR"}, "XAGUSD": {"USD"},
-              "USDCHF": {"USD", "CHF"}, "GBPAUD": {"GBP", "AUD"}, "AUDJPY": {"AUD", "JPY"}}
+              "USDCHF": {"USD", "CHF"}, "GBPAUD": {"GBP", "AUD"}, "AUDJPY": {"AUD", "JPY"},
+              "EURNZD": {"EUR", "NZD"}, "EURCAD": {"EUR", "CAD"}}
 # USD news affects every pair (firm rule); a pair's own currencies are added for FX pairs
 
 

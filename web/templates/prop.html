@@ -77,6 +77,10 @@
 </section>
 
 <section class="card">
+  {% set wl = pairs | select('in', watch_pairs) | list %}
+  {% if wl %}<h2>Pairs to watch closely</h2>
+  <p class="small">These pairs scan live on your decision but did not pass their pre-registered prop-plan test. Their cards carry <span class="pill warn">⚠ watch closely</span>. The live record decides.</p>
+  <ul class="small" style="margin:0 0 12px;padding-left:18px">{% for pr in wl %}<li><b>{{ pair_name(pr) }}</b>: {{ watch_pairs[pr] }}</li>{% endfor %}</ul>{% endif %}
   <h2>Equity Edge rules to keep in mind</h2>
   <ul style="margin:0;padding-left:18px">
     <li>Daily loss {{ p.daily_pct | round(1) | string | replace('.0', '') }}% of the balance at the reset, which is at <b>22:00 London</b>. Closed P&amp;L, swaps and commissions count.</li>

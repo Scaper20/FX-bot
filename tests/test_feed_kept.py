@@ -74,22 +74,50 @@ def test_gap_or_stale_kept_candles_mean_a_full_fetch(replay3):
 
 
 def test_scans_stay_under_8_calls_and_switch_to_m5_only(replay3):
-    """Every scan stays within 8 calls; pairs needing a full download take turns until all run on M5 only."""
+    """Every scan stays within 8 calls; pairs needing a full download take turns (others skip a scan to make room),
+    short D1 histories catch up with each pair's own call, until every pair runs on M5 only."""
     store = MemoryStore()
     feed = KeptFeed(replay3)
     t = pd.Timestamp("2023-06-07 10:15", tz="UTC")
     service.run_scan(store, feed, t, trigger="test", counts_credits=True)
     assert feed.calls <= TD.MAX_CALLS_PER_MINUTE
-    assert "waiting for a full candle download" in store.recent_scans(1)[0]["message"]    # 6 pairs x 3 calls > 8
+    assert "waiting for a full candle download" in store.recent_scans(1)[0]["message"]    # 8 pairs x 3 calls > 8
     full = [p for p, m in feed.modes.items() if m == "full"]
     for p in full:
         assert len(store.get_candles(p)["H1_feed"]) >= 1500 and len(store.get_candles(p)["M15_feed"]) == 1500
-    for k in range(1, 6):
+    for k in range(1, 30):
         feed.calls = 0
         service.run_scan(store, feed, t + pd.Timedelta(f"{15 * k}min"), trigger="test", counts_credits=True)
         assert feed.calls <= TD.MAX_CALLS_PER_MINUTE
-        assert all(feed.modes[p] == "light" for p in full)            # a pair once downloaded stays on M5 only
-    assert set(feed.modes) == set(K.LIVE_PAIRS) and set(feed.modes.values()) == {"light"}
+        if set(feed.modes) == set(K.LIVE_PAIRS) and "D1 history" not in store.recent_scans(1)[0]["message"]:
+            break
+    assert set(feed.modes) == set(K.LIVE_PAIRS)                     # every pair got its first download
+    msg = store.recent_scans(1)[0]["message"]
+    assert "waiting" not in msg and "skipped" not in msg and "catching up" not in msg
+    feed.calls = 0
+    service.run_scan(store, feed, t + pd.Timedelta("8h"), trigger="test", counts_credits=True)
+    assert feed.calls == len(K.LIVE_PAIRS) and set(feed.modes.values()) == {"light"}   # then 1 call a pair
+
+
+def test_call_plan_makes_room_and_backfills():
+    """8 pairs on a free key: the plan never needs more than 8 calls and never leaves a download waiting forever."""
+    P = list(K.LIVE_PAIRS)
+    long_ = pd.DataFrame(index=range(700))
+    short = pd.DataFrame(index=range(120))
+    all_light = {p: 1 for p in P}
+    plan = service.plan_calls(P, all_light, {p: long_ for p in P}, set(), True)
+    assert set(plan.values()) == {"light"}
+    plan = service.plan_calls(P, all_light, {**{p: long_ for p in P}, "EURNZD": short}, set(), True)
+    assert plan["EURNZD"] == "backfill" and list(plan.values()).count("light") == len(P) - 1
+    assert service.plan_calls(P, all_light, {**{p: long_ for p in P}, "EURNZD": short}, {"EURNZD"}, True)["EURNZD"] == "light"
+    two_new = {**all_light, "EURNZD": 3, "EURCAD": 3}           # 6 kept + 2 new: 6 + 3 > 8
+    seen_skip = set()
+    for turn in range(12):
+        plan = service.plan_calls(P, two_new, {p: long_ for p in P}, set(), True, 8, turn)
+        cost = sum({"light": 1, "backfill": 1, "full": 3}.get(a, 0) for a in plan.values())
+        assert cost <= 8 and plan["EURNZD"] == "full" and plan["EURCAD"] == "wait"
+        seen_skip |= {p for p, a in plan.items() if a == "skip"}
+    assert len(seen_skip) >= 4                                   # the skipped pairs take turns
 
 
 def test_eurusd_settings_and_prop_news():
@@ -149,13 +177,20 @@ def test_cross_lots_use_the_scans_dollar_rates():
     assert no_rates["per_lot"] == pytest.approx(200.0)
     assert K.fmt_distance("AUDJPY", 0.30) == "30.0 pips" and K.fmt_price("AUDJPY", 97.5049) == "97.505"
     assert {"AUD", "JPY"} <= set().union(*(prop.CURRENCIES[p] for p in K.LIVE_PAIRS))
+    r2 = K.usd_rates_from_prices({**px, "EURNZD": 1.85, "EURCAD": 1.50})   # NZD = EUR/USD / EUR/NZD, CAD likewise
+    assert r2["NZD"] == pytest.approx(1.10 / 1.85) and r2["CAD"] == pytest.approx(1.10 / 1.50)
+    n = service.lot_size({**st, "usd_rates": r2}, "EURNZD", 1.8500, 1.8470)   # 30 pips = 300 NZD a lot
+    assert n["per_lot"] == pytest.approx(300 * 1.10 / 1.85, abs=0.01)             # shown to the cent
+    cpl = prop.lot({**st, "usd_rates": r2, "prop": {"on": True}}, "EURCAD", 1.5000, 1.4980)
+    assert cpl["max_lots"] == pytest.approx(5000 * 30 / (100000 * 1.10), abs=0.01)  # one lot = 100,000 EUR
+    assert {"NZD", "CAD"} <= set().union(*(prop.CURRENCIES[p] for p in K.LIVE_PAIRS))
 
 
 def test_scan_saves_dollar_rates(replay3):
     store, feed = MemoryStore(), KeptFeed(replay3)
     t = pd.Timestamp("2023-06-07 10:15", tz="UTC")
-    for k in range(4):
+    for k in range(12):                                       # first downloads and D1 catch-up take a few scans
         service.run_scan(store, feed, t + pd.Timedelta(f"{15 * k}min"), trigger="test", counts_credits=True)
     r = service.usd_rates(store)
-    assert {"GBP", "EUR", "CHF", "AUD", "JPY"} <= set(r)
+    assert {"GBP", "EUR", "CHF", "AUD", "JPY", "NZD", "CAD"} <= set(r)
     assert 0.55 < r["AUD"] < 0.75 and 1 / 160 < r["JPY"] < 1 / 120

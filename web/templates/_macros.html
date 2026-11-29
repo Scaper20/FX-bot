@@ -1,3 +1,7 @@
+{% macro watch_pill(pair) -%}
+{%- if watch_pairs and watch_pairs.get(pair) %} <span class="pill warn" title="{{ watch_pairs[pair] }}">⚠ watch closely</span>{% endif -%}
+{%- endmacro %}
+
 {% macro dir_pill(d) -%}
 <span class="pill {{ d }}">{{ 'Long' if d == 'long' else 'Short' }}</span>
 {%- endmacro %}
@@ -33,7 +37,7 @@
 {% set lot = lot_size(card.pair, op.entry, op.stop) %}
 <article class="card">
   <div class="setup-head">
-    <div class="setup-title">{{ card.pair }} {{ dir_pill(card.direction) }}
+    <div class="setup-title">{{ card.pair }}{{ watch_pill(card.pair) }} {{ dir_pill(card.direction) }}
       {% set sid = strategy_of(card) %}<span class="pill strat">{{ strategies[sid].name }}</span>
       {% if sid == 'crt' %}<span class="pill">{{ card.range_tf }} range</span>{% else %}<span class="pill">{{ strategies[sid].long }}</span>{% endif %}
       {% if card.recommended %}<span class="pill rec">matches {{ strategies[sid].rules_word }}</span>{% else %}<span class="pill warn">a rule is not met</span>{% endif %}

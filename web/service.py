@@ -141,6 +141,57 @@ def backfill_d1(feed, pair: str, hist: pd.DataFrame) -> pd.DataFrame:
     return pd.concat([d1, hist[["open", "high", "low", "close"]]]).sort_index()
 
 
+BACKFILL_STUCK_KEY = "d1_backfill_stuck_"   # kv_cache: Twelve Data had no older H1 for this pair
+
+
+def _backfill_stuck(store, hists: dict) -> set:
+    """Short-history pairs whose backfill already found nothing older at their current length (stop trying)."""
+    out = set()
+    for p, h in hists.items():
+        if h is None or len(h) >= D1_HIST_MIN:
+            continue                                  # only short histories are looked up: no extra reads normally
+        try:
+            c = store.get_cache(BACKFILL_STUCK_KEY + p)
+        except Exception:
+            c = None
+        if c and len(h) <= int(c.get("days", 0)):
+            out.add(p)
+    return out
+
+
+def plan_calls(pairs, costs: dict, hists: dict, stuck: set, can_backfill: bool, budget: int = 8,
+               turn: int = 0) -> dict:
+    """What each pair does with this scan's calls (8 a minute on the free plan: one each with 8 pairs).
+    A pair with kept candles: 'light' (1 call, new M5), or 'backfill' (its 1 call fetches older H1 instead) while its
+    D1 history is short. A pair without kept candles: 'full' (3 calls). When a full download doesn't fit, backfilling
+    pairs and then light pairs (taking turns, by `turn`) 'skip' this scan to make room; other downloads 'wait'.
+    Fixed 29 Nov 2026: with 8 pairs the old rule left no call for a full download or a backfill, ever."""
+    plan, left = {}, budget
+    for p in pairs:
+        if costs[p] == 1:
+            if left < 1:
+                plan[p] = "wait"
+                continue
+            h = hists.get(p)
+            short = h is not None and len(h) < D1_HIST_MIN and can_backfill and p not in stuck
+            plan[p] = "backfill" if short else "light"
+            left -= 1
+    need = [p for p in pairs if costs[p] != 1]
+    if need and left < costs[need[0]]:
+        light = [p for p in pairs if plan.get(p) == "light"]
+        k = turn % len(light) if light else 0
+        for p in [p for p in pairs if plan.get(p) == "backfill"] + light[k:] + light[:k]:
+            if left >= costs[need[0]]:
+                break
+            plan[p], left = "skip", left + 1
+    for p in need:
+        if left >= costs[p]:
+            plan[p], left = "full", left - costs[p]
+        else:
+            plan[p] = "wait"
+    return plan
+
+
 def kept_frames(stored: dict) -> dict | None:
     """M15/H1 candles kept from earlier scans (latest_candles tf 'M15_feed' / 'H1_feed'), or None."""
     out = {}
@@ -198,21 +249,38 @@ def run_scan(store, feed, now: pd.Timestamp | None = None, trigger: str = "manua
             stored_all[pair] = {}
     kept_all = {p: kept_frames(stored_all[p]) if uses_kept else None for p in PAIRS}
     costs = {p: 1 if uses_kept and TD.plan_fetch(kept_all[p], now) == "light" else 3 for p in PAIRS}
-    for n, pair in enumerate(PAIRS):
+    hists = {p: d1_history(store, p, stored_all[p]) for p in PAIRS}
+    can_backfill = hasattr(feed, "history_h1")
+    stuck = _backfill_stuck(store, hists) if uses_kept else set()
+    turn = int(now.value // pd.Timedelta("15min").value)
+    plan = plan_calls(PAIRS, costs, hists, stuck, can_backfill, TD.MAX_CALLS_PER_MINUTE, turn) if uses_kept else {}
+    warming = set()                                  # pairs whose D1 history is still too short to scan (29 Nov 2026)
+    for pair in PAIRS:
         try:
-            stored = stored_all[pair]
-            hist = d1_history(store, pair, stored)
+            hist = hists[pair]
             had_hist[pair] = hist is not None
             kept = kept_all[pair]
-            cost = costs[pair]
-            later = len(PAIRS) - n - 1                # keep at least one call for each pair still to come
-            if uses_kept and cost > left - later:
+            act = plan.get(pair)
+            if act == "wait":
                 errors.append(f"{pair}: waiting for a full candle download next scan (8 calls a minute)")
                 continue
-            # D1 backfills only use calls no later pair needs (full downloads come first)
-            if (hist is not None and len(hist) < D1_HIST_MIN and hasattr(feed, "history_h1")
-                    and (left - cost - sum(costs[q] for q in PAIRS[n + 1:]) >= 1 if uses_kept else backfills > 0)):
-                left -= 1
+            if act == "skip":
+                errors.append(f"{pair}: skipped this scan to make room for a first candle download (8 calls a minute)")
+                continue
+            if act == "backfill":                     # this pair's call goes to older H1 instead of new M5
+                n0 = len(hist)
+                try:
+                    hist = backfill_d1(feed, pair, hist)
+                except Exception as e:                # history is a nice-to-have: never fail the scan
+                    errors.append(f"{pair}: D1 history backfill: {e}")
+                    continue
+                if len(hist) > n0:
+                    store.save_candles([{"pair": pair, "tf": "D1_hist", "data": compact_candles(hist, D1_HIST_DAYS)}])
+                else:                                 # nothing older to get: stop trying, scan with what there is
+                    store.set_cache(BACKFILL_STUCK_KEY + pair, {"days": n0, "at": now.isoformat()})
+                hist_notes.append(f"{pair}: catching up D1 history {n0} -> {len(hist)} days (not scanned this time)")
+                continue
+            if not uses_kept and hist is not None and len(hist) < D1_HIST_MIN and can_backfill and backfills > 0:
                 backfills -= 1
                 try:
                     n0 = len(hist)
@@ -226,10 +294,15 @@ def run_scan(store, feed, now: pd.Timestamp | None = None, trigger: str = "manua
             if uses_kept and getattr(feed, "last_mode", "") == "full":
                 hist_notes.append(f"{pair}: full candle download")
             markets[pair] = Market.from_frames({**fr, "D1_hist": hist}, now)
+            short = len(markets[pair].frames["D1"]) < D1_HIST_MIN
+            if uses_kept and can_backfill and short and pair not in stuck:
+                warming.add(pair)                     # candles are saved, but no setups until the D1 trend is reliable
         except FeedError as e:
             errors.append(f"{pair}: {e}")
         except Exception as e:                        # bad data must not kill the scan for the other pair
             errors.append(f"{pair}: {type(e).__name__}: {e}")
+    if warming:
+        hist_notes.append("not scanned until their D1 history is long enough: " + ", ".join(sorted(warming)))
     used = getattr(feed, "calls", 0) - calls_before
     if counts_credits and used:
         store.add_credits(used)
@@ -239,7 +312,7 @@ def run_scan(store, feed, now: pd.Timestamp | None = None, trigger: str = "manua
         store.add_scan(row)
         raise ScanError(row["message"])
     spreads = {p: float(settings["spreads"][p]) for p in markets}
-    res = scan(markets, spreads)
+    res = scan({p: m for p, m in markets.items() if p not in warming}, spreads)
     try:
         store.save_candles([{"pair": p, "tf": tf, "data": data}
                             for p, m in markets.items() for tf, data in all_tf_candles(m).items()]
@@ -304,9 +377,10 @@ def run_scan(store, feed, now: pd.Timestamp | None = None, trigger: str = "manua
     notes = list(hist_notes)
     try:                                              # dollar rates for cross-pair lot sizes, from this scan's prices
         px = {p: float(m.frames["M5"]["close"].iloc[-1]) for p, m in markets.items() if len(m.frames.get("M5", []))}
+        px = {**((store.get_cache(USD_RATES_KEY) or {}).get("px") or {}), **px}   # a pair skipped this scan: last price
         rates = K.usd_rates_from_prices(px)
         if rates:
-            store.set_cache(USD_RATES_KEY, {"at": now.isoformat(), "rates": rates})
+            store.set_cache(USD_RATES_KEY, {"at": now.isoformat(), "rates": rates, "px": px})
     except Exception as e:                            # a helper: never fail the scan
         notes.append(f"dollar rates not updated ({type(e).__name__})")
     if TD.backup_calls > backup_before:

@@ -49,6 +49,8 @@ def new_setup_line(card: dict, base: str, tz: str) -> tuple[str, str]:
     op = card["options"][0]
     sid = strategies.strategy_of(card)
     rule = (f"matches {strategies.STRATEGIES[sid]['rules_word']}" if card["recommended"] else "a rule is NOT met")
+    if card["pair"] in K.WATCH_PAIRS:
+        rule += " · watch this pair closely (did not pass its prop-plan test)"
     text = (f"{card['pair']} {card['direction'].upper()} · {kind(card)} · {rule}\n"
             f"  Entry {_price(card['pair'], op['entry'])}  Stop {_price(card['pair'], op['stop'])}  "
             f"Target {_price(card['pair'], op['target'])}  (1:{op['rr']:.1f}, chance win rate {op['chance']:.0%})\n"

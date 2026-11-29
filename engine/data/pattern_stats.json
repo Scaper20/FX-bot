@@ -2,8 +2,8 @@
 "_meta": {
 "period": "2021-11-01 to 2024-12-31",
 "rules": "spec v1.3 recommended filters, body-close CRT (v1.4)",
-"trades": 79953,
-"setups": 1499,
+"trades": 102076,
+"setups": 1978,
 "prior": -0.186863,
 "note": "EUR/USD, USD/CHF, GBP/AUD, AUD/JPY added 28 Nov 2026 (Twelve Data M5 for USD/CHF, GBP/AUD, AUD/JPY)"
 },
@@ -3066,6 +3066,9123 @@
 "chance_rate": 0.043,
 "first": "2021-12-06",
 "last": "2024-12-16"
+},
+"EURCAD|D1|H1|CISD|E1|S1|M1_T3": {
+"n": 1,
+"avg_R": -0.199,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.236,
+"first": "2022-02-16",
+"last": "2022-02-16"
+},
+"EURCAD|D1|H1|CISD|E1|S1a|M1_T3": {
+"n": 1,
+"avg_R": -0.195,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.239,
+"first": "2022-02-16",
+"last": "2022-02-16"
+},
+"EURCAD|D1|H1|CISD|E2|S1|M1_T3": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.14,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|H1|CISD|E2|S1|M2_T3": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.14,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|H1|CISD|E2|S1a|M1_T3": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.15,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|H1|CISD|E2|S1a|M2_T3": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.15,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|H1|CISD|E2|S1p|M1_T3": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.175,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|H1|CISD|E2|S1p|M2_T3": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.175,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|H1|CISD|E2|S2|M1_T2": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.094,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|H1|CISD|E2|S2|M1_T3": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.055,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|H1|CISD|E2|S2|M2_T2": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.094,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|H1|CISD|E2|S2|M2_T3": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.055,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|H1|CISD|E3|S1|M1_T2": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.188,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|H1|CISD|E3|S1|M1_T3": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.116,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|H1|CISD|E3|S1|M2_T2": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.188,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|H1|CISD|E3|S1|M2_T3": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.116,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|H1|CISD|E3|S1a|M1_T2": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.203,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|H1|CISD|E3|S1a|M1_T3": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.126,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|H1|CISD|E3|S1a|M2_T2": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.203,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|H1|CISD|E3|S1a|M2_T3": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.126,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|H1|CISD|E3|S1p|M1_T3": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.151,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|H1|CISD|E3|S1p|M2_T3": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.151,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|H1|CISD|E3|S2|M1_T1": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.047,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|H1|CISD|E3|S2|M1_T2": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.047,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|H1|CISD|E3|S2|M1_T3": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.027,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|H1|CISD|E3|S2|M2_T2": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.047,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|H1|CISD|E3|S2|M2_T3": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.027,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|H1|CISD|E4|S1|M1_T1": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.081,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|H1|CISD|E4|S1|M1_T2": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.081,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|H1|CISD|E4|S1|M1_T3": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.05,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|H1|CISD|E4|S1|M2_T2": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.081,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|H1|CISD|E4|S1|M2_T3": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.05,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|H1|CISD|E4|S1a|M1_T1": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.097,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|H1|CISD|E4|S1a|M1_T2": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.097,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|H1|CISD|E4|S1a|M1_T3": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.06,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|H1|CISD|E4|S1a|M2_T2": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.097,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|H1|CISD|E4|S1a|M2_T3": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.06,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|H1|CISD|E4|S1p|M1_T2": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.138,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|H1|CISD|E4|S1p|M1_T3": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.087,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|H1|CISD|E4|S1p|M2_T2": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.138,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|H1|CISD|E4|S1p|M2_T3": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.087,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|H1|CISD|E4|S2|M1_T1": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.081,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|H1|CISD|E4|S2|M1_T2": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.081,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|H1|CISD|E4|S2|M1_T3": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.05,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|H1|CISD|E4|S2|M2_T2": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.081,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|H1|CISD|E4|S2|M2_T3": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.05,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|H1|CISD|E5|S1|M1_T1": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.074,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|H1|CISD|E5|S1|M1_T2": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.074,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|H1|CISD|E5|S1|M1_T3": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.045,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|H1|CISD|E5|S1|M2_T2": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.074,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|H1|CISD|E5|S1|M2_T3": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.045,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|H1|CISD|E5|S1a|M1_T1": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.091,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|H1|CISD|E5|S1a|M1_T2": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.091,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|H1|CISD|E5|S1a|M1_T3": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.056,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|H1|CISD|E5|S1a|M2_T2": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.091,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|H1|CISD|E5|S1a|M2_T3": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.056,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|H1|CISD|E5|S1p|M1_T2": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.132,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|H1|CISD|E5|S1p|M1_T3": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.083,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|H1|CISD|E5|S1p|M2_T2": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.132,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|H1|CISD|E5|S1p|M2_T3": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.083,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|H1|CISD|E5|S2|M1_T1": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.074,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|H1|CISD|E5|S2|M1_T2": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.074,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|H1|CISD|E5|S2|M1_T3": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.045,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|H1|CISD|E5|S2|M2_T2": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.074,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|H1|CISD|E5|S2|M2_T3": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.045,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|H1|MSS|E1|S1|M1_T3": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.213,
+"first": "2023-04-10",
+"last": "2023-04-10"
+},
+"EURCAD|D1|H1|MSS|E1|S1|M2_T3": {
+"n": 1,
+"avg_R": 0.182,
+"win_rate": 1.0,
+"target_rate": 0.0,
+"chance_rate": 0.213,
+"first": "2023-04-10",
+"last": "2023-04-10"
+},
+"EURCAD|D1|H1|MSS|E1|S1a|M1_T3": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.218,
+"first": "2023-04-10",
+"last": "2023-04-10"
+},
+"EURCAD|D1|H1|MSS|E1|S1a|M2_T3": {
+"n": 1,
+"avg_R": 0.177,
+"win_rate": 1.0,
+"target_rate": 0.0,
+"chance_rate": 0.218,
+"first": "2023-04-10",
+"last": "2023-04-10"
+},
+"EURCAD|D1|H1|MSS|E1|S1p|M1_T3": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.235,
+"first": "2023-04-10",
+"last": "2023-04-10"
+},
+"EURCAD|D1|H1|MSS|E1|S1p|M2_T3": {
+"n": 1,
+"avg_R": 0.161,
+"win_rate": 1.0,
+"target_rate": 0.0,
+"chance_rate": 0.235,
+"first": "2023-04-10",
+"last": "2023-04-10"
+},
+"EURCAD|D1|H1|MSS|E2|S1|M1_T3": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.14,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|H1|MSS|E2|S1|M2_T3": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.14,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|H1|MSS|E2|S1a|M1_T3": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.15,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|H1|MSS|E2|S1a|M2_T3": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.15,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|H1|MSS|E2|S1p|M1_T3": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.175,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|H1|MSS|E2|S1p|M2_T3": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.175,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|H1|MSS|E2|S2|M1_T2": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.094,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|H1|MSS|E2|S2|M1_T3": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.055,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|H1|MSS|E2|S2|M2_T2": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.094,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|H1|MSS|E2|S2|M2_T3": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.055,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|H1|MSS|E3|S1|M1_T2": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.188,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|H1|MSS|E3|S1|M1_T3": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.116,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|H1|MSS|E3|S1|M2_T2": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.188,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|H1|MSS|E3|S1|M2_T3": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.116,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|H1|MSS|E3|S1a|M1_T2": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.203,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|H1|MSS|E3|S1a|M1_T3": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.126,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|H1|MSS|E3|S1a|M2_T2": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.203,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|H1|MSS|E3|S1a|M2_T3": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.126,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|H1|MSS|E3|S1p|M1_T3": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.151,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|H1|MSS|E3|S1p|M2_T3": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.151,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|H1|MSS|E3|S2|M1_T1": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.047,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|H1|MSS|E3|S2|M1_T2": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.047,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|H1|MSS|E3|S2|M1_T3": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.027,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|H1|MSS|E3|S2|M2_T2": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.047,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|H1|MSS|E3|S2|M2_T3": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.027,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|H1|MSS|E4|S1|M1_T1": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.081,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|H1|MSS|E4|S1|M1_T2": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.081,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|H1|MSS|E4|S1|M1_T3": {
+"n": 2,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.082,
+"first": "2023-04-10",
+"last": "2024-12-24"
+},
+"EURCAD|D1|H1|MSS|E4|S1|M2_T2": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.081,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|H1|MSS|E4|S1|M2_T3": {
+"n": 2,
+"avg_R": -0.119,
+"win_rate": 0.5,
+"target_rate": 0.0,
+"chance_rate": 0.082,
+"first": "2023-04-10",
+"last": "2024-12-24"
+},
+"EURCAD|D1|H1|MSS|E4|S1a|M1_T1": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.097,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|H1|MSS|E4|S1a|M1_T2": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.097,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|H1|MSS|E4|S1a|M1_T3": {
+"n": 2,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.091,
+"first": "2023-04-10",
+"last": "2024-12-24"
+},
+"EURCAD|D1|H1|MSS|E4|S1a|M2_T2": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.097,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|H1|MSS|E4|S1a|M2_T3": {
+"n": 2,
+"avg_R": -0.14,
+"win_rate": 0.5,
+"target_rate": 0.0,
+"chance_rate": 0.091,
+"first": "2023-04-10",
+"last": "2024-12-24"
+},
+"EURCAD|D1|H1|MSS|E4|S1p|M1_T2": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.138,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|H1|MSS|E4|S1p|M1_T3": {
+"n": 2,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.113,
+"first": "2023-04-10",
+"last": "2024-12-24"
+},
+"EURCAD|D1|H1|MSS|E4|S1p|M2_T2": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.138,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|H1|MSS|E4|S1p|M2_T3": {
+"n": 2,
+"avg_R": -0.195,
+"win_rate": 0.5,
+"target_rate": 0.0,
+"chance_rate": 0.113,
+"first": "2023-04-10",
+"last": "2024-12-24"
+},
+"EURCAD|D1|H1|MSS|E4|S2|M1_T1": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.081,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|H1|MSS|E4|S2|M1_T2": {
+"n": 2,
+"avg_R": 1.389,
+"win_rate": 0.5,
+"target_rate": 0.5,
+"chance_rate": 0.145,
+"first": "2023-04-10",
+"last": "2024-12-24"
+},
+"EURCAD|D1|H1|MSS|E4|S2|M1_T3": {
+"n": 2,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.077,
+"first": "2023-04-10",
+"last": "2024-12-24"
+},
+"EURCAD|D1|H1|MSS|E4|S2|M2_T2": {
+"n": 2,
+"avg_R": 0.868,
+"win_rate": 0.5,
+"target_rate": 0.5,
+"chance_rate": 0.145,
+"first": "2023-04-10",
+"last": "2024-12-24"
+},
+"EURCAD|D1|H1|MSS|E4|S2|M2_T3": {
+"n": 2,
+"avg_R": -0.076,
+"win_rate": 0.5,
+"target_rate": 0.0,
+"chance_rate": 0.077,
+"first": "2023-04-10",
+"last": "2024-12-24"
+},
+"EURCAD|D1|H1|MSS|E5|S1|M1_T1": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.074,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|H1|MSS|E5|S1|M1_T2": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.074,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|H1|MSS|E5|S1|M1_T3": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.045,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|H1|MSS|E5|S1|M2_T2": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.074,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|H1|MSS|E5|S1|M2_T3": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.045,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|H1|MSS|E5|S1a|M1_T1": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.091,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|H1|MSS|E5|S1a|M1_T2": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.091,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|H1|MSS|E5|S1a|M1_T3": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.056,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|H1|MSS|E5|S1a|M2_T2": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.091,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|H1|MSS|E5|S1a|M2_T3": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.056,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|H1|MSS|E5|S1p|M1_T2": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.132,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|H1|MSS|E5|S1p|M1_T3": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.083,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|H1|MSS|E5|S1p|M2_T2": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.132,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|H1|MSS|E5|S1p|M2_T3": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.083,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|H1|MSS|E5|S2|M1_T1": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.074,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|H1|MSS|E5|S2|M1_T2": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.074,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|H1|MSS|E5|S2|M1_T3": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.045,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|H1|MSS|E5|S2|M2_T2": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.074,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|H1|MSS|E5|S2|M2_T3": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.045,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|M15|CISD|E2|S2|M1_T2": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.173,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|M15|CISD|E2|S2|M1_T3": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.08,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|M15|CISD|E3|S2|M1_T2": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.086,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|M15|CISD|E3|S2|M1_T3": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.04,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|M15|CISD|E3|S2|M2_T2": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.086,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|M15|CISD|E3|S2|M2_T3": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.04,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|M15|CISD|E4|S1|M1_T1": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.054,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|M15|CISD|E4|S1|M1_T2": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.054,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|M15|CISD|E4|S1|M1_T3": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.033,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|M15|CISD|E4|S1|M2_T2": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.054,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|M15|CISD|E4|S1|M2_T3": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.033,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|M15|CISD|E4|S1a|M1_T1": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.066,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|M15|CISD|E4|S1a|M1_T2": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.066,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|M15|CISD|E4|S1a|M1_T3": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.041,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|M15|CISD|E4|S1a|M2_T2": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.066,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|M15|CISD|E4|S1a|M2_T3": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.041,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|M15|CISD|E4|S1p|M1_T2": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.113,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|M15|CISD|E4|S1p|M1_T3": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.071,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|M15|CISD|E4|S1p|M2_T2": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.113,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|M15|CISD|E4|S1p|M2_T3": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.071,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|M15|CISD|E4|S2|M1_T1": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.054,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|M15|CISD|E4|S2|M1_T2": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.054,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|M15|CISD|E4|S2|M1_T3": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.033,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|M15|CISD|E4|S2|M2_T2": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.054,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|M15|CISD|E4|S2|M2_T3": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.033,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|M15|CISD|E5|S1|M1_T1": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.034,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|M15|CISD|E5|S1|M1_T2": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.034,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|M15|CISD|E5|S1|M1_T3": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.021,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|M15|CISD|E5|S1|M2_T2": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.034,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|M15|CISD|E5|S1|M2_T3": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.021,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|M15|CISD|E5|S1a|M1_T1": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.047,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|M15|CISD|E5|S1a|M1_T2": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.047,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|M15|CISD|E5|S1a|M1_T3": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.029,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|M15|CISD|E5|S1a|M2_T2": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.047,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|M15|CISD|E5|S1a|M2_T3": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.029,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|M15|CISD|E5|S1p|M1_T1": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.094,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|M15|CISD|E5|S1p|M1_T2": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.094,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|M15|CISD|E5|S1p|M1_T3": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.06,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|M15|CISD|E5|S1p|M2_T2": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.094,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|M15|CISD|E5|S1p|M2_T3": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.06,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|M15|CISD|E5|S2|M1_T1": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.034,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|M15|CISD|E5|S2|M1_T2": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.034,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|M15|CISD|E5|S2|M1_T3": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.021,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|M15|CISD|E5|S2|M2_T2": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.034,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|M15|CISD|E5|S2|M2_T3": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.021,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|M15|MSS|E1|S1|M1_T3": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.202,
+"first": "2023-02-20",
+"last": "2023-02-20"
+},
+"EURCAD|D1|M15|MSS|E1|S1|M2_T3": {
+"n": 1,
+"avg_R": 0.021,
+"win_rate": 1.0,
+"target_rate": 0.0,
+"chance_rate": 0.202,
+"first": "2023-02-20",
+"last": "2023-02-20"
+},
+"EURCAD|D1|M15|MSS|E1|S1a|M1_T3": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.205,
+"first": "2023-02-20",
+"last": "2023-02-20"
+},
+"EURCAD|D1|M15|MSS|E1|S1a|M2_T3": {
+"n": 1,
+"avg_R": 0.021,
+"win_rate": 1.0,
+"target_rate": 0.0,
+"chance_rate": 0.205,
+"first": "2023-02-20",
+"last": "2023-02-20"
+},
+"EURCAD|D1|M15|MSS|E1|S1p|M1_T3": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.224,
+"first": "2023-02-20",
+"last": "2023-02-20"
+},
+"EURCAD|D1|M15|MSS|E1|S1p|M2_T3": {
+"n": 1,
+"avg_R": 0.019,
+"win_rate": 1.0,
+"target_rate": 0.0,
+"chance_rate": 0.224,
+"first": "2023-02-20",
+"last": "2023-02-20"
+},
+"EURCAD|D1|M15|MSS|E2|S2|M1_T2": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.173,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|M15|MSS|E2|S2|M1_T3": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.08,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|M15|MSS|E3|S2|M1_T2": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.086,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|M15|MSS|E3|S2|M1_T3": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.04,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|M15|MSS|E3|S2|M2_T2": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.086,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|M15|MSS|E3|S2|M2_T3": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.04,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|M15|MSS|E4|S1|M1_T1": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.054,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|M15|MSS|E4|S1|M1_T2": {
+"n": 2,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.136,
+"first": "2022-08-10",
+"last": "2024-12-24"
+},
+"EURCAD|D1|M15|MSS|E4|S1|M1_T3": {
+"n": 2,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.078,
+"first": "2022-08-10",
+"last": "2024-12-24"
+},
+"EURCAD|D1|M15|MSS|E4|S1|M2_T2": {
+"n": 2,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.136,
+"first": "2022-08-10",
+"last": "2024-12-24"
+},
+"EURCAD|D1|M15|MSS|E4|S1|M2_T3": {
+"n": 2,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.078,
+"first": "2022-08-10",
+"last": "2024-12-24"
+},
+"EURCAD|D1|M15|MSS|E4|S1a|M1_T1": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.066,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|M15|MSS|E4|S1a|M1_T2": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.066,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|M15|MSS|E4|S1a|M1_T3": {
+"n": 2,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.084,
+"first": "2022-08-10",
+"last": "2024-12-24"
+},
+"EURCAD|D1|M15|MSS|E4|S1a|M2_T2": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.066,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|M15|MSS|E4|S1a|M2_T3": {
+"n": 2,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.084,
+"first": "2022-08-10",
+"last": "2024-12-24"
+},
+"EURCAD|D1|M15|MSS|E4|S1p|M1_T2": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.113,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|M15|MSS|E4|S1p|M1_T3": {
+"n": 2,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.11,
+"first": "2022-08-10",
+"last": "2024-12-24"
+},
+"EURCAD|D1|M15|MSS|E4|S1p|M2_T2": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.113,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|M15|MSS|E4|S1p|M2_T3": {
+"n": 2,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.11,
+"first": "2022-08-10",
+"last": "2024-12-24"
+},
+"EURCAD|D1|M15|MSS|E4|S2|M1_T1": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.054,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|M15|MSS|E4|S2|M1_T2": {
+"n": 2,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.108,
+"first": "2022-08-10",
+"last": "2024-12-24"
+},
+"EURCAD|D1|M15|MSS|E4|S2|M1_T3": {
+"n": 2,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.061,
+"first": "2022-08-10",
+"last": "2024-12-24"
+},
+"EURCAD|D1|M15|MSS|E4|S2|M2_T2": {
+"n": 2,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.108,
+"first": "2022-08-10",
+"last": "2024-12-24"
+},
+"EURCAD|D1|M15|MSS|E4|S2|M2_T3": {
+"n": 2,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.061,
+"first": "2022-08-10",
+"last": "2024-12-24"
+},
+"EURCAD|D1|M15|MSS|E5|S1|M1_T1": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.034,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|M15|MSS|E5|S1|M1_T2": {
+"n": 2,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.097,
+"first": "2022-08-10",
+"last": "2024-12-24"
+},
+"EURCAD|D1|M15|MSS|E5|S1|M1_T3": {
+"n": 2,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.056,
+"first": "2022-08-10",
+"last": "2024-12-24"
+},
+"EURCAD|D1|M15|MSS|E5|S1|M2_T2": {
+"n": 2,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.097,
+"first": "2022-08-10",
+"last": "2024-12-24"
+},
+"EURCAD|D1|M15|MSS|E5|S1|M2_T3": {
+"n": 2,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.056,
+"first": "2022-08-10",
+"last": "2024-12-24"
+},
+"EURCAD|D1|M15|MSS|E5|S1a|M1_T1": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.047,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|M15|MSS|E5|S1a|M1_T2": {
+"n": 2,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.107,
+"first": "2022-08-10",
+"last": "2024-12-24"
+},
+"EURCAD|D1|M15|MSS|E5|S1a|M1_T3": {
+"n": 2,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.062,
+"first": "2022-08-10",
+"last": "2024-12-24"
+},
+"EURCAD|D1|M15|MSS|E5|S1a|M2_T2": {
+"n": 2,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.107,
+"first": "2022-08-10",
+"last": "2024-12-24"
+},
+"EURCAD|D1|M15|MSS|E5|S1a|M2_T3": {
+"n": 2,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.062,
+"first": "2022-08-10",
+"last": "2024-12-24"
+},
+"EURCAD|D1|M15|MSS|E5|S1p|M1_T1": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.094,
+"first": "2024-12-24",
+"last": "2024-12-24"
+},
+"EURCAD|D1|M15|MSS|E5|S1p|M1_T2": {
+"n": 2,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.149,
+"first": "2022-08-10",
+"last": "2024-12-24"
+},
+"EURCAD|D1|M15|MSS|E5|S1p|M1_T3": {
+"n": 2,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.089,
+"first": "2022-08-10",
+"last": "2024-12-24"
+},
+"EURCAD|D1|M15|MSS|E5|S1p|M2_T2": {
+"n": 2,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.149,
+"first": "2022-08-10",
+"last": "2024-12-24"
+},
+"EURCAD|D1|M15|MSS|E5|S1p|M2_T3": {
+"n": 2,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.089,
+"first": "2022-08-10",
+"last": "2024-12-24"
+},
+"EURCAD|D1|M15|MSS|E5|S2|M1_T1": {
+"n": 2,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.068,
+"first": "2022-08-10",
+"last": "2024-12-24"
+},
+"EURCAD|D1|M15|MSS|E5|S2|M1_T2": {
+"n": 2,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.068,
+"first": "2022-08-10",
+"last": "2024-12-24"
+},
+"EURCAD|D1|M15|MSS|E5|S2|M1_T3": {
+"n": 2,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.038,
+"first": "2022-08-10",
+"last": "2024-12-24"
+},
+"EURCAD|D1|M15|MSS|E5|S2|M2_T2": {
+"n": 2,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.068,
+"first": "2022-08-10",
+"last": "2024-12-24"
+},
+"EURCAD|D1|M15|MSS|E5|S2|M2_T3": {
+"n": 2,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.038,
+"first": "2022-08-10",
+"last": "2024-12-24"
+},
+"EURCAD|H4|M15|CISD|E1|S1|M1_T1": {
+"n": 3,
+"avg_R": 0.369,
+"win_rate": 0.667,
+"target_rate": 0.0,
+"chance_rate": 0.083,
+"first": "2022-10-27",
+"last": "2024-12-20"
+},
+"EURCAD|H4|M15|CISD|E1|S1|M1_T2": {
+"n": 15,
+"avg_R": -0.421,
+"win_rate": 0.267,
+"target_rate": 0.0,
+"chance_rate": 0.158,
+"first": "2021-11-16",
+"last": "2024-12-20"
+},
+"EURCAD|H4|M15|CISD|E1|S1|M1_T3": {
+"n": 86,
+"avg_R": -0.059,
+"win_rate": 0.314,
+"target_rate": 0.047,
+"chance_rate": 0.152,
+"first": "2021-11-29",
+"last": "2024-12-27"
+},
+"EURCAD|H4|M15|CISD|E1|S1|M2_T2": {
+"n": 15,
+"avg_R": -0.314,
+"win_rate": 0.333,
+"target_rate": 0.0,
+"chance_rate": 0.158,
+"first": "2021-11-16",
+"last": "2024-12-20"
+},
+"EURCAD|H4|M15|CISD|E1|S1|M2_T3": {
+"n": 64,
+"avg_R": -0.277,
+"win_rate": 0.516,
+"target_rate": 0.0,
+"chance_rate": 0.149,
+"first": "2021-11-29",
+"last": "2024-12-27"
+},
+"EURCAD|H4|M15|CISD|E1|S1a|M1_T1": {
+"n": 2,
+"avg_R": 0.932,
+"win_rate": 1.0,
+"target_rate": 0.0,
+"chance_rate": 0.108,
+"first": "2022-10-27",
+"last": "2023-03-20"
+},
+"EURCAD|H4|M15|CISD|E1|S1a|M1_T2": {
+"n": 14,
+"avg_R": -0.405,
+"win_rate": 0.286,
+"target_rate": 0.0,
+"chance_rate": 0.167,
+"first": "2021-11-16",
+"last": "2024-12-20"
+},
+"EURCAD|H4|M15|CISD|E1|S1a|M1_T3": {
+"n": 79,
+"avg_R": -0.002,
+"win_rate": 0.342,
+"target_rate": 0.051,
+"chance_rate": 0.153,
+"first": "2021-11-29",
+"last": "2024-12-27"
+},
+"EURCAD|H4|M15|CISD|E1|S1a|M2_T2": {
+"n": 14,
+"avg_R": -0.295,
+"win_rate": 0.357,
+"target_rate": 0.0,
+"chance_rate": 0.167,
+"first": "2021-11-16",
+"last": "2024-12-20"
+},
+"EURCAD|H4|M15|CISD|E1|S1a|M2_T3": {
+"n": 57,
+"avg_R": -0.241,
+"win_rate": 0.544,
+"target_rate": 0.0,
+"chance_rate": 0.148,
+"first": "2021-11-29",
+"last": "2024-12-27"
+},
+"EURCAD|H4|M15|CISD|E1|S1p|M1_T2": {
+"n": 5,
+"avg_R": 0.233,
+"win_rate": 0.6,
+"target_rate": 0.0,
+"chance_rate": 0.162,
+"first": "2022-05-19",
+"last": "2024-12-20"
+},
+"EURCAD|H4|M15|CISD|E1|S1p|M1_T3": {
+"n": 59,
+"avg_R": 0.022,
+"win_rate": 0.407,
+"target_rate": 0.034,
+"chance_rate": 0.167,
+"first": "2021-11-29",
+"last": "2024-12-27"
+},
+"EURCAD|H4|M15|CISD|E1|S1p|M2_T2": {
+"n": 5,
+"avg_R": 0.205,
+"win_rate": 0.6,
+"target_rate": 0.0,
+"chance_rate": 0.162,
+"first": "2022-05-19",
+"last": "2024-12-20"
+},
+"EURCAD|H4|M15|CISD|E1|S1p|M2_T3": {
+"n": 43,
+"avg_R": -0.259,
+"win_rate": 0.535,
+"target_rate": 0.0,
+"chance_rate": 0.164,
+"first": "2021-11-29",
+"last": "2024-12-27"
+},
+"EURCAD|H4|M15|CISD|E2|S1|M1_T2": {
+"n": 7,
+"avg_R": -0.077,
+"win_rate": 0.143,
+"target_rate": 0.143,
+"chance_rate": 0.166,
+"first": "2022-01-05",
+"last": "2024-05-30"
+},
+"EURCAD|H4|M15|CISD|E2|S1|M1_T3": {
+"n": 18,
+"avg_R": 0.32,
+"win_rate": 0.167,
+"target_rate": 0.111,
+"chance_rate": 0.15,
+"first": "2021-12-13",
+"last": "2024-12-12"
+},
+"EURCAD|H4|M15|CISD|E2|S1|M2_T2": {
+"n": 7,
+"avg_R": -0.234,
+"win_rate": 0.143,
+"target_rate": 0.143,
+"chance_rate": 0.166,
+"first": "2022-01-05",
+"last": "2024-05-30"
+},
+"EURCAD|H4|M15|CISD|E2|S1|M2_T3": {
+"n": 16,
+"avg_R": -0.045,
+"win_rate": 0.25,
+"target_rate": 0.125,
+"chance_rate": 0.15,
+"first": "2022-01-05",
+"last": "2024-12-12"
+},
+"EURCAD|H4|M15|CISD|E2|S1a|M1_T2": {
+"n": 6,
+"avg_R": -0.016,
+"win_rate": 0.167,
+"target_rate": 0.167,
+"chance_rate": 0.171,
+"first": "2022-01-06",
+"last": "2024-05-30"
+},
+"EURCAD|H4|M15|CISD|E2|S1a|M1_T3": {
+"n": 15,
+"avg_R": 0.482,
+"win_rate": 0.2,
+"target_rate": 0.133,
+"chance_rate": 0.143,
+"first": "2021-12-13",
+"last": "2024-12-12"
+},
+"EURCAD|H4|M15|CISD|E2|S1a|M2_T2": {
+"n": 6,
+"avg_R": -0.18,
+"win_rate": 0.167,
+"target_rate": 0.167,
+"chance_rate": 0.171,
+"first": "2022-01-06",
+"last": "2024-05-30"
+},
+"EURCAD|H4|M15|CISD|E2|S1a|M2_T3": {
+"n": 13,
+"avg_R": 0.196,
+"win_rate": 0.385,
+"target_rate": 0.154,
+"chance_rate": 0.142,
+"first": "2022-01-05",
+"last": "2024-12-12"
+},
+"EURCAD|H4|M15|CISD|E2|S1p|M1_T2": {
+"n": 3,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.209,
+"first": "2022-07-21",
+"last": "2023-07-24"
+},
+"EURCAD|H4|M15|CISD|E2|S1p|M1_T3": {
+"n": 13,
+"avg_R": 0.152,
+"win_rate": 0.231,
+"target_rate": 0.154,
+"chance_rate": 0.166,
+"first": "2021-12-13",
+"last": "2024-12-12"
+},
+"EURCAD|H4|M15|CISD|E2|S1p|M2_T2": {
+"n": 3,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.209,
+"first": "2022-07-21",
+"last": "2023-07-24"
+},
+"EURCAD|H4|M15|CISD|E2|S1p|M2_T3": {
+"n": 11,
+"avg_R": -0.062,
+"win_rate": 0.364,
+"target_rate": 0.182,
+"chance_rate": 0.166,
+"first": "2022-01-05",
+"last": "2024-12-12"
+},
+"EURCAD|H4|M15|CISD|E2|S2|M1_T1": {
+"n": 16,
+"avg_R": -0.63,
+"win_rate": 0.062,
+"target_rate": 0.062,
+"chance_rate": 0.038,
+"first": "2022-01-06",
+"last": "2024-05-30"
+},
+"EURCAD|H4|M15|CISD|E2|S2|M1_T2": {
+"n": 32,
+"avg_R": -0.651,
+"win_rate": 0.031,
+"target_rate": 0.031,
+"chance_rate": 0.067,
+"first": "2022-01-05",
+"last": "2024-12-17"
+},
+"EURCAD|H4|M15|CISD|E2|S2|M1_T3": {
+"n": 35,
+"avg_R": -0.252,
+"win_rate": 0.057,
+"target_rate": 0.057,
+"chance_rate": 0.047,
+"first": "2021-12-13",
+"last": "2024-12-17"
+},
+"EURCAD|H4|M15|CISD|E2|S2|M2_T2": {
+"n": 31,
+"avg_R": -0.724,
+"win_rate": 0.032,
+"target_rate": 0.032,
+"chance_rate": 0.063,
+"first": "2022-01-05",
+"last": "2024-12-17"
+},
+"EURCAD|H4|M15|CISD|E2|S2|M2_T3": {
+"n": 33,
+"avg_R": -0.485,
+"win_rate": 0.061,
+"target_rate": 0.061,
+"chance_rate": 0.048,
+"first": "2022-01-05",
+"last": "2024-12-17"
+},
+"EURCAD|H4|M15|CISD|E3|S1|M1_T2": {
+"n": 7,
+"avg_R": 0.006,
+"win_rate": 0.143,
+"target_rate": 0.143,
+"chance_rate": 0.149,
+"first": "2022-01-05",
+"last": "2024-05-30"
+},
+"EURCAD|H4|M15|CISD|E3|S1|M1_T3": {
+"n": 20,
+"avg_R": 0.09,
+"win_rate": 0.25,
+"target_rate": 0.05,
+"chance_rate": 0.149,
+"first": "2021-12-13",
+"last": "2024-09-16"
+},
+"EURCAD|H4|M15|CISD|E3|S1|M2_T2": {
+"n": 7,
+"avg_R": -0.164,
+"win_rate": 0.143,
+"target_rate": 0.143,
+"chance_rate": 0.149,
+"first": "2022-01-05",
+"last": "2024-05-30"
+},
+"EURCAD|H4|M15|CISD|E3|S1|M2_T3": {
+"n": 19,
+"avg_R": -0.325,
+"win_rate": 0.263,
+"target_rate": 0.053,
+"chance_rate": 0.152,
+"first": "2022-01-05",
+"last": "2024-09-16"
+},
+"EURCAD|H4|M15|CISD|E3|S1a|M1_T2": {
+"n": 7,
+"avg_R": -0.089,
+"win_rate": 0.143,
+"target_rate": 0.143,
+"chance_rate": 0.161,
+"first": "2022-01-05",
+"last": "2024-05-30"
+},
+"EURCAD|H4|M15|CISD|E3|S1a|M1_T3": {
+"n": 18,
+"avg_R": 0.13,
+"win_rate": 0.278,
+"target_rate": 0.056,
+"chance_rate": 0.148,
+"first": "2021-12-13",
+"last": "2024-09-16"
+},
+"EURCAD|H4|M15|CISD|E3|S1a|M2_T2": {
+"n": 7,
+"avg_R": -0.24,
+"win_rate": 0.143,
+"target_rate": 0.143,
+"chance_rate": 0.161,
+"first": "2022-01-05",
+"last": "2024-05-30"
+},
+"EURCAD|H4|M15|CISD|E3|S1a|M2_T3": {
+"n": 17,
+"avg_R": -0.219,
+"win_rate": 0.353,
+"target_rate": 0.059,
+"chance_rate": 0.15,
+"first": "2022-01-05",
+"last": "2024-09-16"
+},
+"EURCAD|H4|M15|CISD|E3|S1p|M1_T2": {
+"n": 3,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.193,
+"first": "2022-07-21",
+"last": "2023-07-24"
+},
+"EURCAD|H4|M15|CISD|E3|S1p|M1_T3": {
+"n": 15,
+"avg_R": 0.015,
+"win_rate": 0.333,
+"target_rate": 0.067,
+"chance_rate": 0.167,
+"first": "2021-12-13",
+"last": "2024-09-16"
+},
+"EURCAD|H4|M15|CISD|E3|S1p|M2_T2": {
+"n": 3,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.193,
+"first": "2022-07-21",
+"last": "2023-07-24"
+},
+"EURCAD|H4|M15|CISD|E3|S1p|M2_T3": {
+"n": 14,
+"avg_R": -0.279,
+"win_rate": 0.429,
+"target_rate": 0.071,
+"chance_rate": 0.17,
+"first": "2022-01-05",
+"last": "2024-09-16"
+},
+"EURCAD|H4|M15|CISD|E3|S2|M1_T1": {
+"n": 22,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.026,
+"first": "2022-01-05",
+"last": "2024-09-10"
+},
+"EURCAD|H4|M15|CISD|E3|S2|M1_T2": {
+"n": 38,
+"avg_R": -0.8,
+"win_rate": 0.026,
+"target_rate": 0.026,
+"chance_rate": 0.046,
+"first": "2021-12-13",
+"last": "2024-12-17"
+},
+"EURCAD|H4|M15|CISD|E3|S2|M1_T3": {
+"n": 36,
+"avg_R": -0.594,
+"win_rate": 0.028,
+"target_rate": 0.0,
+"chance_rate": 0.027,
+"first": "2021-12-13",
+"last": "2024-12-17"
+},
+"EURCAD|H4|M15|CISD|E3|S2|M2_T2": {
+"n": 37,
+"avg_R": -0.93,
+"win_rate": 0.027,
+"target_rate": 0.0,
+"chance_rate": 0.045,
+"first": "2022-01-05",
+"last": "2024-12-17"
+},
+"EURCAD|H4|M15|CISD|E3|S2|M2_T3": {
+"n": 35,
+"avg_R": -0.926,
+"win_rate": 0.029,
+"target_rate": 0.0,
+"chance_rate": 0.028,
+"first": "2022-01-05",
+"last": "2024-12-17"
+},
+"EURCAD|H4|M15|CISD|E4|S1|M1_T1": {
+"n": 12,
+"avg_R": -0.375,
+"win_rate": 0.083,
+"target_rate": 0.083,
+"chance_rate": 0.088,
+"first": "2022-01-06",
+"last": "2024-07-02"
+},
+"EURCAD|H4|M15|CISD|E4|S1|M1_T2": {
+"n": 30,
+"avg_R": -0.669,
+"win_rate": 0.067,
+"target_rate": 0.033,
+"chance_rate": 0.122,
+"first": "2021-12-22",
+"last": "2024-12-17"
+},
+"EURCAD|H4|M15|CISD|E4|S1|M1_T3": {
+"n": 41,
+"avg_R": -0.492,
+"win_rate": 0.073,
+"target_rate": 0.024,
+"chance_rate": 0.099,
+"first": "2021-12-22",
+"last": "2024-12-17"
+},
+"EURCAD|H4|M15|CISD|E4|S1|M2_T2": {
+"n": 30,
+"avg_R": -0.656,
+"win_rate": 0.067,
+"target_rate": 0.033,
+"chance_rate": 0.122,
+"first": "2021-12-22",
+"last": "2024-12-17"
+},
+"EURCAD|H4|M15|CISD|E4|S1|M2_T3": {
+"n": 41,
+"avg_R": -0.502,
+"win_rate": 0.146,
+"target_rate": 0.024,
+"chance_rate": 0.099,
+"first": "2021-12-22",
+"last": "2024-12-17"
+},
+"EURCAD|H4|M15|CISD|E4|S1a|M1_T1": {
+"n": 8,
+"avg_R": -0.171,
+"win_rate": 0.125,
+"target_rate": 0.125,
+"chance_rate": 0.088,
+"first": "2022-01-06",
+"last": "2024-07-02"
+},
+"EURCAD|H4|M15|CISD|E4|S1a|M1_T2": {
+"n": 26,
+"avg_R": -0.142,
+"win_rate": 0.154,
+"target_rate": 0.115,
+"chance_rate": 0.123,
+"first": "2021-12-22",
+"last": "2024-09-26"
+},
+"EURCAD|H4|M15|CISD|E4|S1a|M1_T3": {
+"n": 41,
+"avg_R": -0.221,
+"win_rate": 0.122,
+"target_rate": 0.049,
+"chance_rate": 0.108,
+"first": "2021-12-22",
+"last": "2024-12-17"
+},
+"EURCAD|H4|M15|CISD|E4|S1a|M2_T2": {
+"n": 26,
+"avg_R": -0.235,
+"win_rate": 0.154,
+"target_rate": 0.115,
+"chance_rate": 0.123,
+"first": "2021-12-22",
+"last": "2024-09-26"
+},
+"EURCAD|H4|M15|CISD|E4|S1a|M2_T3": {
+"n": 41,
+"avg_R": -0.242,
+"win_rate": 0.22,
+"target_rate": 0.049,
+"chance_rate": 0.108,
+"first": "2021-12-22",
+"last": "2024-12-17"
+},
+"EURCAD|H4|M15|CISD|E4|S1p|M1_T1": {
+"n": 5,
+"avg_R": 0.0,
+"win_rate": 0.2,
+"target_rate": 0.2,
+"chance_rate": 0.126,
+"first": "2022-05-19",
+"last": "2024-07-02"
+},
+"EURCAD|H4|M15|CISD|E4|S1p|M1_T2": {
+"n": 21,
+"avg_R": -0.618,
+"win_rate": 0.095,
+"target_rate": 0.048,
+"chance_rate": 0.163,
+"first": "2021-12-22",
+"last": "2024-09-26"
+},
+"EURCAD|H4|M15|CISD|E4|S1p|M1_T3": {
+"n": 33,
+"avg_R": -0.392,
+"win_rate": 0.152,
+"target_rate": 0.03,
+"chance_rate": 0.127,
+"first": "2021-12-22",
+"last": "2024-09-26"
+},
+"EURCAD|H4|M15|CISD|E4|S1p|M2_T2": {
+"n": 21,
+"avg_R": -0.612,
+"win_rate": 0.095,
+"target_rate": 0.048,
+"chance_rate": 0.163,
+"first": "2021-12-22",
+"last": "2024-09-26"
+},
+"EURCAD|H4|M15|CISD|E4|S1p|M2_T3": {
+"n": 33,
+"avg_R": -0.416,
+"win_rate": 0.212,
+"target_rate": 0.03,
+"chance_rate": 0.127,
+"first": "2021-12-22",
+"last": "2024-09-26"
+},
+"EURCAD|H4|M15|CISD|E4|S2|M1_T1": {
+"n": 13,
+"avg_R": -0.423,
+"win_rate": 0.077,
+"target_rate": 0.077,
+"chance_rate": 0.082,
+"first": "2022-01-06",
+"last": "2024-07-02"
+},
+"EURCAD|H4|M15|CISD|E4|S2|M1_T2": {
+"n": 32,
+"avg_R": -0.689,
+"win_rate": 0.062,
+"target_rate": 0.031,
+"chance_rate": 0.114,
+"first": "2021-12-22",
+"last": "2024-12-17"
+},
+"EURCAD|H4|M15|CISD|E4|S2|M1_T3": {
+"n": 41,
+"avg_R": -0.668,
+"win_rate": 0.049,
+"target_rate": 0.0,
+"chance_rate": 0.089,
+"first": "2021-12-22",
+"last": "2024-12-17"
+},
+"EURCAD|H4|M15|CISD|E4|S2|M2_T2": {
+"n": 32,
+"avg_R": -0.678,
+"win_rate": 0.062,
+"target_rate": 0.031,
+"chance_rate": 0.114,
+"first": "2021-12-22",
+"last": "2024-12-17"
+},
+"EURCAD|H4|M15|CISD|E4|S2|M2_T3": {
+"n": 41,
+"avg_R": -0.607,
+"win_rate": 0.122,
+"target_rate": 0.0,
+"chance_rate": 0.089,
+"first": "2021-12-22",
+"last": "2024-12-17"
+},
+"EURCAD|H4|M15|CISD|E5|S1|M1_T1": {
+"n": 16,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.072,
+"first": "2021-12-22",
+"last": "2024-09-26"
+},
+"EURCAD|H4|M15|CISD|E5|S1|M1_T2": {
+"n": 34,
+"avg_R": -0.339,
+"win_rate": 0.118,
+"target_rate": 0.088,
+"chance_rate": 0.106,
+"first": "2021-12-22",
+"last": "2024-12-17"
+},
+"EURCAD|H4|M15|CISD|E5|S1|M1_T3": {
+"n": 40,
+"avg_R": -0.648,
+"win_rate": 0.05,
+"target_rate": 0.025,
+"chance_rate": 0.08,
+"first": "2021-12-22",
+"last": "2024-12-17"
+},
+"EURCAD|H4|M15|CISD|E5|S1|M2_T2": {
+"n": 34,
+"avg_R": -0.473,
+"win_rate": 0.118,
+"target_rate": 0.088,
+"chance_rate": 0.106,
+"first": "2021-12-22",
+"last": "2024-12-17"
+},
+"EURCAD|H4|M15|CISD|E5|S1|M2_T3": {
+"n": 40,
+"avg_R": -0.606,
+"win_rate": 0.125,
+"target_rate": 0.025,
+"chance_rate": 0.08,
+"first": "2021-12-22",
+"last": "2024-12-17"
+},
+"EURCAD|H4|M15|CISD|E5|S1a|M1_T1": {
+"n": 13,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.074,
+"first": "2022-01-06",
+"last": "2024-09-26"
+},
+"EURCAD|H4|M15|CISD|E5|S1a|M1_T2": {
+"n": 32,
+"avg_R": -0.438,
+"win_rate": 0.094,
+"target_rate": 0.094,
+"chance_rate": 0.115,
+"first": "2021-12-22",
+"last": "2024-12-17"
+},
+"EURCAD|H4|M15|CISD|E5|S1a|M1_T3": {
+"n": 40,
+"avg_R": -0.37,
+"win_rate": 0.1,
+"target_rate": 0.05,
+"chance_rate": 0.09,
+"first": "2021-12-22",
+"last": "2024-12-17"
+},
+"EURCAD|H4|M15|CISD|E5|S1a|M2_T2": {
+"n": 32,
+"avg_R": -0.483,
+"win_rate": 0.125,
+"target_rate": 0.094,
+"chance_rate": 0.115,
+"first": "2021-12-22",
+"last": "2024-12-17"
+},
+"EURCAD|H4|M15|CISD|E5|S1a|M2_T3": {
+"n": 40,
+"avg_R": -0.424,
+"win_rate": 0.175,
+"target_rate": 0.05,
+"chance_rate": 0.09,
+"first": "2021-12-22",
+"last": "2024-12-17"
+},
+"EURCAD|H4|M15|CISD|E5|S1p|M1_T1": {
+"n": 6,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.118,
+"first": "2023-01-18",
+"last": "2024-07-02"
+},
+"EURCAD|H4|M15|CISD|E5|S1p|M1_T2": {
+"n": 23,
+"avg_R": -0.743,
+"win_rate": 0.043,
+"target_rate": 0.043,
+"chance_rate": 0.151,
+"first": "2021-12-22",
+"last": "2024-10-01"
+},
+"EURCAD|H4|M15|CISD|E5|S1p|M1_T3": {
+"n": 37,
+"avg_R": -0.348,
+"win_rate": 0.135,
+"target_rate": 0.081,
+"chance_rate": 0.123,
+"first": "2021-12-22",
+"last": "2024-12-17"
+},
+"EURCAD|H4|M15|CISD|E5|S1p|M2_T2": {
+"n": 23,
+"avg_R": -0.694,
+"win_rate": 0.087,
+"target_rate": 0.043,
+"chance_rate": 0.151,
+"first": "2021-12-22",
+"last": "2024-10-01"
+},
+"EURCAD|H4|M15|CISD|E5|S1p|M2_T3": {
+"n": 37,
+"avg_R": -0.439,
+"win_rate": 0.243,
+"target_rate": 0.054,
+"chance_rate": 0.123,
+"first": "2021-12-22",
+"last": "2024-12-17"
+},
+"EURCAD|H4|M15|CISD|E5|S2|M1_T1": {
+"n": 19,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.066,
+"first": "2021-12-22",
+"last": "2024-12-17"
+},
+"EURCAD|H4|M15|CISD|E5|S2|M1_T2": {
+"n": 38,
+"avg_R": -0.683,
+"win_rate": 0.053,
+"target_rate": 0.026,
+"chance_rate": 0.095,
+"first": "2021-11-18",
+"last": "2024-12-17"
+},
+"EURCAD|H4|M15|CISD|E5|S2|M1_T3": {
+"n": 40,
+"avg_R": -0.89,
+"win_rate": 0.025,
+"target_rate": 0.0,
+"chance_rate": 0.069,
+"first": "2021-12-22",
+"last": "2024-12-17"
+},
+"EURCAD|H4|M15|CISD|E5|S2|M2_T2": {
+"n": 38,
+"avg_R": -0.693,
+"win_rate": 0.079,
+"target_rate": 0.026,
+"chance_rate": 0.095,
+"first": "2021-11-18",
+"last": "2024-12-17"
+},
+"EURCAD|H4|M15|CISD|E5|S2|M2_T3": {
+"n": 40,
+"avg_R": -0.762,
+"win_rate": 0.1,
+"target_rate": 0.0,
+"chance_rate": 0.069,
+"first": "2021-12-22",
+"last": "2024-12-17"
+},
+"EURCAD|H4|M15|MSS|E1|S1|M1_T2": {
+"n": 2,
+"avg_R": -0.414,
+"win_rate": 0.5,
+"target_rate": 0.0,
+"chance_rate": 0.141,
+"first": "2022-10-27",
+"last": "2023-10-09"
+},
+"EURCAD|H4|M15|MSS|E1|S1|M1_T3": {
+"n": 34,
+"avg_R": 0.255,
+"win_rate": 0.471,
+"target_rate": 0.088,
+"chance_rate": 0.166,
+"first": "2021-12-09",
+"last": "2024-11-18"
+},
+"EURCAD|H4|M15|MSS|E1|S1|M2_T2": {
+"n": 2,
+"avg_R": 0.469,
+"win_rate": 1.0,
+"target_rate": 0.0,
+"chance_rate": 0.141,
+"first": "2022-10-27",
+"last": "2023-10-09"
+},
+"EURCAD|H4|M15|MSS|E1|S1|M2_T3": {
+"n": 16,
+"avg_R": -0.3,
+"win_rate": 0.562,
+"target_rate": 0.0,
+"chance_rate": 0.15,
+"first": "2022-01-06",
+"last": "2024-11-18"
+},
+"EURCAD|H4|M15|MSS|E1|S1a|M1_T2": {
+"n": 2,
+"avg_R": -0.417,
+"win_rate": 0.5,
+"target_rate": 0.0,
+"chance_rate": 0.151,
+"first": "2022-10-27",
+"last": "2023-10-09"
+},
+"EURCAD|H4|M15|MSS|E1|S1a|M1_T3": {
+"n": 30,
+"avg_R": 0.406,
+"win_rate": 0.533,
+"target_rate": 0.1,
+"chance_rate": 0.166,
+"first": "2021-12-09",
+"last": "2024-11-18"
+},
+"EURCAD|H4|M15|MSS|E1|S1a|M2_T2": {
+"n": 2,
+"avg_R": 0.435,
+"win_rate": 1.0,
+"target_rate": 0.0,
+"chance_rate": 0.151,
+"first": "2022-10-27",
+"last": "2023-10-09"
+},
+"EURCAD|H4|M15|MSS|E1|S1a|M2_T3": {
+"n": 12,
+"avg_R": -0.087,
+"win_rate": 0.75,
+"target_rate": 0.0,
+"chance_rate": 0.136,
+"first": "2022-01-06",
+"last": "2024-11-18"
+},
+"EURCAD|H4|M15|MSS|E1|S1p|M1_T2": {
+"n": 1,
+"avg_R": 0.147,
+"win_rate": 1.0,
+"target_rate": 0.0,
+"chance_rate": 0.161,
+"first": "2022-10-27",
+"last": "2022-10-27"
+},
+"EURCAD|H4|M15|MSS|E1|S1p|M1_T3": {
+"n": 20,
+"avg_R": 0.225,
+"win_rate": 0.55,
+"target_rate": 0.05,
+"chance_rate": 0.177,
+"first": "2021-12-09",
+"last": "2024-11-18"
+},
+"EURCAD|H4|M15|MSS|E1|S1p|M2_T2": {
+"n": 1,
+"avg_R": 0.147,
+"win_rate": 1.0,
+"target_rate": 0.0,
+"chance_rate": 0.161,
+"first": "2022-10-27",
+"last": "2022-10-27"
+},
+"EURCAD|H4|M15|MSS|E1|S1p|M2_T3": {
+"n": 10,
+"avg_R": -0.176,
+"win_rate": 0.7,
+"target_rate": 0.0,
+"chance_rate": 0.157,
+"first": "2022-01-06",
+"last": "2024-11-18"
+},
+"EURCAD|H4|M15|MSS|E2|S1|M1_T1": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.074,
+"first": "2024-07-02",
+"last": "2024-07-02"
+},
+"EURCAD|H4|M15|MSS|E2|S1|M1_T2": {
+"n": 3,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.131,
+"first": "2022-01-05",
+"last": "2024-07-02"
+},
+"EURCAD|H4|M15|MSS|E2|S1|M1_T3": {
+"n": 8,
+"avg_R": 1.008,
+"win_rate": 0.375,
+"target_rate": 0.125,
+"chance_rate": 0.12,
+"first": "2022-01-05",
+"last": "2024-09-16"
+},
+"EURCAD|H4|M15|MSS|E2|S1|M2_T2": {
+"n": 3,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.131,
+"first": "2022-01-05",
+"last": "2024-07-02"
+},
+"EURCAD|H4|M15|MSS|E2|S1|M2_T3": {
+"n": 7,
+"avg_R": 0.217,
+"win_rate": 0.429,
+"target_rate": 0.143,
+"chance_rate": 0.111,
+"first": "2022-01-05",
+"last": "2024-09-16"
+},
+"EURCAD|H4|M15|MSS|E2|S1a|M1_T1": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.085,
+"first": "2024-07-02",
+"last": "2024-07-02"
+},
+"EURCAD|H4|M15|MSS|E2|S1a|M1_T2": {
+"n": 2,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.11,
+"first": "2022-01-06",
+"last": "2024-07-02"
+},
+"EURCAD|H4|M15|MSS|E2|S1a|M1_T3": {
+"n": 8,
+"avg_R": 0.928,
+"win_rate": 0.375,
+"target_rate": 0.125,
+"chance_rate": 0.127,
+"first": "2022-01-05",
+"last": "2024-09-16"
+},
+"EURCAD|H4|M15|MSS|E2|S1a|M2_T2": {
+"n": 2,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.11,
+"first": "2022-01-06",
+"last": "2024-07-02"
+},
+"EURCAD|H4|M15|MSS|E2|S1a|M2_T3": {
+"n": 7,
+"avg_R": 0.346,
+"win_rate": 0.571,
+"target_rate": 0.143,
+"chance_rate": 0.119,
+"first": "2022-01-05",
+"last": "2024-09-16"
+},
+"EURCAD|H4|M15|MSS|E2|S1p|M1_T2": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.152,
+"first": "2024-07-02",
+"last": "2024-07-02"
+},
+"EURCAD|H4|M15|MSS|E2|S1p|M1_T3": {
+"n": 7,
+"avg_R": 0.684,
+"win_rate": 0.429,
+"target_rate": 0.143,
+"chance_rate": 0.153,
+"first": "2022-01-05",
+"last": "2024-09-16"
+},
+"EURCAD|H4|M15|MSS|E2|S1p|M2_T2": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.152,
+"first": "2024-07-02",
+"last": "2024-07-02"
+},
+"EURCAD|H4|M15|MSS|E2|S1p|M2_T3": {
+"n": 6,
+"avg_R": 0.119,
+"win_rate": 0.5,
+"target_rate": 0.167,
+"chance_rate": 0.146,
+"first": "2022-01-05",
+"last": "2024-09-16"
+},
+"EURCAD|H4|M15|MSS|E2|S2|M1_T1": {
+"n": 3,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.01,
+"first": "2022-01-06",
+"last": "2024-07-02"
+},
+"EURCAD|H4|M15|MSS|E2|S2|M1_T2": {
+"n": 7,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.057,
+"first": "2022-01-05",
+"last": "2024-09-16"
+},
+"EURCAD|H4|M15|MSS|E2|S2|M1_T3": {
+"n": 11,
+"avg_R": 0.906,
+"win_rate": 0.182,
+"target_rate": 0.091,
+"chance_rate": 0.042,
+"first": "2022-01-05",
+"last": "2024-09-16"
+},
+"EURCAD|H4|M15|MSS|E2|S2|M2_T2": {
+"n": 6,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.036,
+"first": "2022-01-05",
+"last": "2024-09-16"
+},
+"EURCAD|H4|M15|MSS|E2|S2|M2_T3": {
+"n": 8,
+"avg_R": 0.508,
+"win_rate": 0.25,
+"target_rate": 0.125,
+"chance_rate": 0.028,
+"first": "2022-01-05",
+"last": "2024-09-16"
+},
+"EURCAD|H4|M15|MSS|E3|S1|M1_T1": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.07,
+"first": "2024-07-02",
+"last": "2024-07-02"
+},
+"EURCAD|H4|M15|MSS|E3|S1|M1_T2": {
+"n": 3,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.114,
+"first": "2022-01-05",
+"last": "2024-07-02"
+},
+"EURCAD|H4|M15|MSS|E3|S1|M1_T3": {
+"n": 7,
+"avg_R": 0.336,
+"win_rate": 0.429,
+"target_rate": 0.0,
+"chance_rate": 0.116,
+"first": "2022-01-05",
+"last": "2024-09-16"
+},
+"EURCAD|H4|M15|MSS|E3|S1|M2_T2": {
+"n": 3,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.114,
+"first": "2022-01-05",
+"last": "2024-07-02"
+},
+"EURCAD|H4|M15|MSS|E3|S1|M2_T3": {
+"n": 7,
+"avg_R": -0.459,
+"win_rate": 0.429,
+"target_rate": 0.0,
+"chance_rate": 0.116,
+"first": "2022-01-05",
+"last": "2024-09-16"
+},
+"EURCAD|H4|M15|MSS|E3|S1a|M1_T1": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.082,
+"first": "2024-07-02",
+"last": "2024-07-02"
+},
+"EURCAD|H4|M15|MSS|E3|S1a|M1_T2": {
+"n": 3,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.13,
+"first": "2022-01-05",
+"last": "2024-07-02"
+},
+"EURCAD|H4|M15|MSS|E3|S1a|M1_T3": {
+"n": 7,
+"avg_R": 0.29,
+"win_rate": 0.429,
+"target_rate": 0.0,
+"chance_rate": 0.124,
+"first": "2022-01-05",
+"last": "2024-09-16"
+},
+"EURCAD|H4|M15|MSS|E3|S1a|M2_T2": {
+"n": 3,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.13,
+"first": "2022-01-05",
+"last": "2024-07-02"
+},
+"EURCAD|H4|M15|MSS|E3|S1a|M2_T3": {
+"n": 7,
+"avg_R": -0.285,
+"win_rate": 0.571,
+"target_rate": 0.0,
+"chance_rate": 0.124,
+"first": "2022-01-05",
+"last": "2024-09-16"
+},
+"EURCAD|H4|M15|MSS|E3|S1p|M1_T2": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.149,
+"first": "2024-07-02",
+"last": "2024-07-02"
+},
+"EURCAD|H4|M15|MSS|E3|S1p|M1_T3": {
+"n": 7,
+"avg_R": 0.186,
+"win_rate": 0.429,
+"target_rate": 0.0,
+"chance_rate": 0.159,
+"first": "2022-01-05",
+"last": "2024-09-16"
+},
+"EURCAD|H4|M15|MSS|E3|S1p|M2_T2": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.149,
+"first": "2024-07-02",
+"last": "2024-07-02"
+},
+"EURCAD|H4|M15|MSS|E3|S1p|M2_T3": {
+"n": 7,
+"avg_R": -0.318,
+"win_rate": 0.571,
+"target_rate": 0.0,
+"chance_rate": 0.159,
+"first": "2022-01-05",
+"last": "2024-09-16"
+},
+"EURCAD|H4|M15|MSS|E3|S2|M1_T1": {
+"n": 5,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.021,
+"first": "2022-01-05",
+"last": "2024-07-02"
+},
+"EURCAD|H4|M15|MSS|E3|S2|M1_T2": {
+"n": 10,
+"avg_R": -0.24,
+"win_rate": 0.1,
+"target_rate": 0.1,
+"chance_rate": 0.052,
+"first": "2022-01-05",
+"last": "2024-09-16"
+},
+"EURCAD|H4|M15|MSS|E3|S2|M1_T3": {
+"n": 10,
+"avg_R": 0.46,
+"win_rate": 0.1,
+"target_rate": 0.0,
+"chance_rate": 0.017,
+"first": "2022-01-05",
+"last": "2024-09-16"
+},
+"EURCAD|H4|M15|MSS|E3|S2|M2_T2": {
+"n": 10,
+"avg_R": -0.74,
+"win_rate": 0.1,
+"target_rate": 0.0,
+"chance_rate": 0.052,
+"first": "2022-01-05",
+"last": "2024-09-16"
+},
+"EURCAD|H4|M15|MSS|E3|S2|M2_T3": {
+"n": 9,
+"avg_R": -0.711,
+"win_rate": 0.111,
+"target_rate": 0.0,
+"chance_rate": 0.016,
+"first": "2022-01-05",
+"last": "2024-09-16"
+},
+"EURCAD|H4|M15|MSS|E4|S1|M1_T1": {
+"n": 2,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.057,
+"first": "2022-01-06",
+"last": "2024-07-02"
+},
+"EURCAD|H4|M15|MSS|E4|S1|M1_T2": {
+"n": 5,
+"avg_R": 0.333,
+"win_rate": 0.2,
+"target_rate": 0.2,
+"chance_rate": 0.098,
+"first": "2022-01-05",
+"last": "2024-07-19"
+},
+"EURCAD|H4|M15|MSS|E4|S1|M1_T3": {
+"n": 11,
+"avg_R": -0.29,
+"win_rate": 0.091,
+"target_rate": 0.091,
+"chance_rate": 0.088,
+"first": "2022-01-05",
+"last": "2024-09-16"
+},
+"EURCAD|H4|M15|MSS|E4|S1|M2_T2": {
+"n": 5,
+"avg_R": 0.033,
+"win_rate": 0.2,
+"target_rate": 0.2,
+"chance_rate": 0.098,
+"first": "2022-01-05",
+"last": "2024-07-19"
+},
+"EURCAD|H4|M15|MSS|E4|S1|M2_T3": {
+"n": 11,
+"avg_R": -0.274,
+"win_rate": 0.273,
+"target_rate": 0.091,
+"chance_rate": 0.088,
+"first": "2022-01-05",
+"last": "2024-09-16"
+},
+"EURCAD|H4|M15|MSS|E4|S1a|M1_T1": {
+"n": 2,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.071,
+"first": "2022-01-06",
+"last": "2024-07-02"
+},
+"EURCAD|H4|M15|MSS|E4|S1a|M1_T2": {
+"n": 5,
+"avg_R": 1.667,
+"win_rate": 0.4,
+"target_rate": 0.4,
+"chance_rate": 0.114,
+"first": "2022-01-05",
+"last": "2024-07-19"
+},
+"EURCAD|H4|M15|MSS|E4|S1a|M1_T3": {
+"n": 11,
+"avg_R": 0.244,
+"win_rate": 0.182,
+"target_rate": 0.091,
+"chance_rate": 0.097,
+"first": "2022-01-05",
+"last": "2024-09-16"
+},
+"EURCAD|H4|M15|MSS|E4|S1a|M2_T2": {
+"n": 5,
+"avg_R": 1.085,
+"win_rate": 0.4,
+"target_rate": 0.4,
+"chance_rate": 0.114,
+"first": "2022-01-05",
+"last": "2024-07-19"
+},
+"EURCAD|H4|M15|MSS|E4|S1a|M2_T3": {
+"n": 11,
+"avg_R": 0.328,
+"win_rate": 0.455,
+"target_rate": 0.091,
+"chance_rate": 0.097,
+"first": "2022-01-05",
+"last": "2024-09-16"
+},
+"EURCAD|H4|M15|MSS|E4|S1p|M1_T1": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.118,
+"first": "2024-07-02",
+"last": "2024-07-02"
+},
+"EURCAD|H4|M15|MSS|E4|S1p|M1_T2": {
+"n": 4,
+"avg_R": 0.25,
+"win_rate": 0.25,
+"target_rate": 0.25,
+"chance_rate": 0.165,
+"first": "2022-01-05",
+"last": "2024-07-02"
+},
+"EURCAD|H4|M15|MSS|E4|S1p|M1_T3": {
+"n": 10,
+"avg_R": -0.129,
+"win_rate": 0.2,
+"target_rate": 0.1,
+"chance_rate": 0.126,
+"first": "2022-01-05",
+"last": "2024-09-16"
+},
+"EURCAD|H4|M15|MSS|E4|S1p|M2_T2": {
+"n": 4,
+"avg_R": -0.015,
+"win_rate": 0.25,
+"target_rate": 0.25,
+"chance_rate": 0.165,
+"first": "2022-01-05",
+"last": "2024-07-02"
+},
+"EURCAD|H4|M15|MSS|E4|S1p|M2_T3": {
+"n": 10,
+"avg_R": -0.038,
+"win_rate": 0.4,
+"target_rate": 0.1,
+"chance_rate": 0.126,
+"first": "2022-01-05",
+"last": "2024-09-16"
+},
+"EURCAD|H4|M15|MSS|E4|S2|M1_T1": {
+"n": 2,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.057,
+"first": "2022-01-06",
+"last": "2024-07-02"
+},
+"EURCAD|H4|M15|MSS|E4|S2|M1_T2": {
+"n": 7,
+"avg_R": -0.048,
+"win_rate": 0.143,
+"target_rate": 0.143,
+"chance_rate": 0.121,
+"first": "2022-01-05",
+"last": "2024-09-16"
+},
+"EURCAD|H4|M15|MSS|E4|S2|M1_T3": {
+"n": 11,
+"avg_R": -0.375,
+"win_rate": 0.091,
+"target_rate": 0.091,
+"chance_rate": 0.079,
+"first": "2022-01-05",
+"last": "2024-09-16"
+},
+"EURCAD|H4|M15|MSS|E4|S2|M2_T2": {
+"n": 7,
+"avg_R": -0.262,
+"win_rate": 0.143,
+"target_rate": 0.143,
+"chance_rate": 0.121,
+"first": "2022-01-05",
+"last": "2024-09-16"
+},
+"EURCAD|H4|M15|MSS|E4|S2|M2_T3": {
+"n": 11,
+"avg_R": -0.262,
+"win_rate": 0.273,
+"target_rate": 0.091,
+"chance_rate": 0.079,
+"first": "2022-01-05",
+"last": "2024-09-16"
+},
+"EURCAD|H4|M15|MSS|E5|S1|M1_T1": {
+"n": 2,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.039,
+"first": "2022-01-06",
+"last": "2024-07-02"
+},
+"EURCAD|H4|M15|MSS|E5|S1|M1_T2": {
+"n": 8,
+"avg_R": 1.444,
+"win_rate": 0.375,
+"target_rate": 0.375,
+"chance_rate": 0.117,
+"first": "2022-01-05",
+"last": "2024-09-16"
+},
+"EURCAD|H4|M15|MSS|E5|S1|M1_T3": {
+"n": 11,
+"avg_R": -0.312,
+"win_rate": 0.091,
+"target_rate": 0.091,
+"chance_rate": 0.073,
+"first": "2022-01-05",
+"last": "2024-09-16"
+},
+"EURCAD|H4|M15|MSS|E5|S1|M2_T2": {
+"n": 8,
+"avg_R": 0.881,
+"win_rate": 0.375,
+"target_rate": 0.375,
+"chance_rate": 0.117,
+"first": "2022-01-05",
+"last": "2024-09-16"
+},
+"EURCAD|H4|M15|MSS|E5|S1|M2_T3": {
+"n": 11,
+"avg_R": -0.1,
+"win_rate": 0.273,
+"target_rate": 0.091,
+"chance_rate": 0.073,
+"first": "2022-01-05",
+"last": "2024-09-16"
+},
+"EURCAD|H4|M15|MSS|E5|S1a|M1_T1": {
+"n": 2,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.053,
+"first": "2022-01-06",
+"last": "2024-07-02"
+},
+"EURCAD|H4|M15|MSS|E5|S1a|M1_T2": {
+"n": 8,
+"avg_R": 1.174,
+"win_rate": 0.375,
+"target_rate": 0.375,
+"chance_rate": 0.135,
+"first": "2022-01-05",
+"last": "2024-09-16"
+},
+"EURCAD|H4|M15|MSS|E5|S1a|M1_T3": {
+"n": 11,
+"avg_R": 0.06,
+"win_rate": 0.182,
+"target_rate": 0.091,
+"chance_rate": 0.083,
+"first": "2022-01-05",
+"last": "2024-09-16"
+},
+"EURCAD|H4|M15|MSS|E5|S1a|M2_T2": {
+"n": 8,
+"avg_R": 0.98,
+"win_rate": 0.5,
+"target_rate": 0.375,
+"chance_rate": 0.135,
+"first": "2022-01-05",
+"last": "2024-09-16"
+},
+"EURCAD|H4|M15|MSS|E5|S1a|M2_T3": {
+"n": 11,
+"avg_R": 0.047,
+"win_rate": 0.364,
+"target_rate": 0.091,
+"chance_rate": 0.083,
+"first": "2022-01-05",
+"last": "2024-09-16"
+},
+"EURCAD|H4|M15|MSS|E5|S1p|M1_T1": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.11,
+"first": "2024-07-02",
+"last": "2024-07-02"
+},
+"EURCAD|H4|M15|MSS|E5|S1p|M1_T2": {
+"n": 4,
+"avg_R": 0.328,
+"win_rate": 0.25,
+"target_rate": 0.25,
+"chance_rate": 0.151,
+"first": "2022-01-05",
+"last": "2024-07-02"
+},
+"EURCAD|H4|M15|MSS|E5|S1p|M1_T3": {
+"n": 10,
+"avg_R": -0.077,
+"win_rate": 0.2,
+"target_rate": 0.1,
+"chance_rate": 0.11,
+"first": "2022-01-05",
+"last": "2024-09-16"
+},
+"EURCAD|H4|M15|MSS|E5|S1p|M2_T2": {
+"n": 4,
+"avg_R": 0.047,
+"win_rate": 0.25,
+"target_rate": 0.25,
+"chance_rate": 0.151,
+"first": "2022-01-05",
+"last": "2024-07-02"
+},
+"EURCAD|H4|M15|MSS|E5|S1p|M2_T3": {
+"n": 10,
+"avg_R": -0.083,
+"win_rate": 0.4,
+"target_rate": 0.1,
+"chance_rate": 0.11,
+"first": "2022-01-05",
+"last": "2024-09-16"
+},
+"EURCAD|H4|M15|MSS|E5|S2|M1_T1": {
+"n": 2,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.039,
+"first": "2022-01-06",
+"last": "2024-07-02"
+},
+"EURCAD|H4|M15|MSS|E5|S2|M1_T2": {
+"n": 11,
+"avg_R": 0.355,
+"win_rate": 0.182,
+"target_rate": 0.182,
+"chance_rate": 0.108,
+"first": "2021-11-18",
+"last": "2024-09-16"
+},
+"EURCAD|H4|M15|MSS|E5|S2|M1_T3": {
+"n": 11,
+"avg_R": -0.318,
+"win_rate": 0.091,
+"target_rate": 0.091,
+"chance_rate": 0.066,
+"first": "2022-01-05",
+"last": "2024-09-16"
+},
+"EURCAD|H4|M15|MSS|E5|S2|M2_T2": {
+"n": 11,
+"avg_R": 0.238,
+"win_rate": 0.273,
+"target_rate": 0.182,
+"chance_rate": 0.108,
+"first": "2021-11-18",
+"last": "2024-09-16"
+},
+"EURCAD|H4|M15|MSS|E5|S2|M2_T3": {
+"n": 11,
+"avg_R": -0.054,
+"win_rate": 0.273,
+"target_rate": 0.091,
+"chance_rate": 0.066,
+"first": "2022-01-05",
+"last": "2024-09-16"
+},
+"EURCAD|H4|M5|CISD|E1|S1|M1_T1": {
+"n": 3,
+"avg_R": 0.369,
+"win_rate": 0.667,
+"target_rate": 0.0,
+"chance_rate": 0.083,
+"first": "2022-10-27",
+"last": "2024-12-20"
+},
+"EURCAD|H4|M5|CISD|E1|S1|M1_T2": {
+"n": 21,
+"avg_R": -0.468,
+"win_rate": 0.238,
+"target_rate": 0.0,
+"chance_rate": 0.16,
+"first": "2021-11-16",
+"last": "2024-12-20"
+},
+"EURCAD|H4|M5|CISD|E1|S1|M1_T3": {
+"n": 102,
+"avg_R": 0.023,
+"win_rate": 0.324,
+"target_rate": 0.059,
+"chance_rate": 0.152,
+"first": "2021-11-29",
+"last": "2024-12-27"
+},
+"EURCAD|H4|M5|CISD|E1|S1|M2_T2": {
+"n": 21,
+"avg_R": -0.343,
+"win_rate": 0.333,
+"target_rate": 0.0,
+"chance_rate": 0.16,
+"first": "2021-11-16",
+"last": "2024-12-20"
+},
+"EURCAD|H4|M5|CISD|E1|S1|M2_T3": {
+"n": 85,
+"avg_R": -0.24,
+"win_rate": 0.541,
+"target_rate": 0.012,
+"chance_rate": 0.15,
+"first": "2021-11-29",
+"last": "2024-12-27"
+},
+"EURCAD|H4|M5|CISD|E1|S1a|M1_T1": {
+"n": 3,
+"avg_R": 0.323,
+"win_rate": 0.667,
+"target_rate": 0.0,
+"chance_rate": 0.092,
+"first": "2022-10-27",
+"last": "2024-12-20"
+},
+"EURCAD|H4|M5|CISD|E1|S1a|M1_T2": {
+"n": 19,
+"avg_R": -0.457,
+"win_rate": 0.263,
+"target_rate": 0.0,
+"chance_rate": 0.164,
+"first": "2021-11-16",
+"last": "2024-12-20"
+},
+"EURCAD|H4|M5|CISD|E1|S1a|M1_T3": {
+"n": 95,
+"avg_R": 0.061,
+"win_rate": 0.347,
+"target_rate": 0.063,
+"chance_rate": 0.152,
+"first": "2021-11-29",
+"last": "2024-12-27"
+},
+"EURCAD|H4|M5|CISD|E1|S1a|M2_T2": {
+"n": 19,
+"avg_R": -0.374,
+"win_rate": 0.316,
+"target_rate": 0.0,
+"chance_rate": 0.164,
+"first": "2021-11-16",
+"last": "2024-12-20"
+},
+"EURCAD|H4|M5|CISD|E1|S1a|M2_T3": {
+"n": 79,
+"avg_R": -0.246,
+"win_rate": 0.532,
+"target_rate": 0.013,
+"chance_rate": 0.151,
+"first": "2021-11-29",
+"last": "2024-12-27"
+},
+"EURCAD|H4|M5|CISD|E1|S1p|M1_T2": {
+"n": 8,
+"avg_R": -0.017,
+"win_rate": 0.5,
+"target_rate": 0.0,
+"chance_rate": 0.175,
+"first": "2022-05-19",
+"last": "2024-12-20"
+},
+"EURCAD|H4|M5|CISD|E1|S1p|M1_T3": {
+"n": 68,
+"avg_R": 0.143,
+"win_rate": 0.426,
+"target_rate": 0.059,
+"chance_rate": 0.166,
+"first": "2021-11-29",
+"last": "2024-12-27"
+},
+"EURCAD|H4|M5|CISD|E1|S1p|M2_T2": {
+"n": 8,
+"avg_R": -0.035,
+"win_rate": 0.5,
+"target_rate": 0.0,
+"chance_rate": 0.175,
+"first": "2022-05-19",
+"last": "2024-12-20"
+},
+"EURCAD|H4|M5|CISD|E1|S1p|M2_T3": {
+"n": 56,
+"avg_R": -0.184,
+"win_rate": 0.589,
+"target_rate": 0.018,
+"chance_rate": 0.165,
+"first": "2021-11-29",
+"last": "2024-12-27"
+},
+"EURCAD|H4|M5|CISD|E2|S1|M1_T1": {
+"n": 2,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.096,
+"first": "2023-05-17",
+"last": "2024-05-14"
+},
+"EURCAD|H4|M5|CISD|E2|S1|M1_T2": {
+"n": 11,
+"avg_R": 0.199,
+"win_rate": 0.273,
+"target_rate": 0.182,
+"chance_rate": 0.149,
+"first": "2021-12-22",
+"last": "2024-09-26"
+},
+"EURCAD|H4|M5|CISD|E2|S1|M1_T3": {
+"n": 41,
+"avg_R": 0.132,
+"win_rate": 0.195,
+"target_rate": 0.122,
+"chance_rate": 0.145,
+"first": "2021-12-22",
+"last": "2024-12-12"
+},
+"EURCAD|H4|M5|CISD|E2|S1|M2_T2": {
+"n": 11,
+"avg_R": 0.062,
+"win_rate": 0.273,
+"target_rate": 0.182,
+"chance_rate": 0.149,
+"first": "2021-12-22",
+"last": "2024-09-26"
+},
+"EURCAD|H4|M5|CISD|E2|S1|M2_T3": {
+"n": 39,
+"avg_R": -0.188,
+"win_rate": 0.231,
+"target_rate": 0.103,
+"chance_rate": 0.146,
+"first": "2021-12-22",
+"last": "2024-12-12"
+},
+"EURCAD|H4|M5|CISD|E2|S1a|M1_T1": {
+"n": 2,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.102,
+"first": "2023-05-17",
+"last": "2024-05-14"
+},
+"EURCAD|H4|M5|CISD|E2|S1a|M1_T2": {
+"n": 11,
+"avg_R": 0.166,
+"win_rate": 0.273,
+"target_rate": 0.182,
+"chance_rate": 0.154,
+"first": "2021-12-22",
+"last": "2024-09-26"
+},
+"EURCAD|H4|M5|CISD|E2|S1a|M1_T3": {
+"n": 39,
+"avg_R": 0.104,
+"win_rate": 0.205,
+"target_rate": 0.103,
+"chance_rate": 0.146,
+"first": "2021-12-22",
+"last": "2024-12-12"
+},
+"EURCAD|H4|M5|CISD|E2|S1a|M2_T2": {
+"n": 11,
+"avg_R": 0.032,
+"win_rate": 0.273,
+"target_rate": 0.182,
+"chance_rate": 0.154,
+"first": "2021-12-22",
+"last": "2024-09-26"
+},
+"EURCAD|H4|M5|CISD|E2|S1a|M2_T3": {
+"n": 37,
+"avg_R": -0.229,
+"win_rate": 0.243,
+"target_rate": 0.081,
+"chance_rate": 0.148,
+"first": "2021-12-22",
+"last": "2024-12-12"
+},
+"EURCAD|H4|M5|CISD|E2|S1p|M1_T2": {
+"n": 6,
+"avg_R": 0.094,
+"win_rate": 0.333,
+"target_rate": 0.167,
+"chance_rate": 0.176,
+"first": "2021-12-22",
+"last": "2024-09-26"
+},
+"EURCAD|H4|M5|CISD|E2|S1p|M1_T3": {
+"n": 27,
+"avg_R": -0.11,
+"win_rate": 0.222,
+"target_rate": 0.074,
+"chance_rate": 0.166,
+"first": "2021-12-22",
+"last": "2024-12-12"
+},
+"EURCAD|H4|M5|CISD|E2|S1p|M2_T2": {
+"n": 6,
+"avg_R": 0.431,
+"win_rate": 0.5,
+"target_rate": 0.167,
+"chance_rate": 0.176,
+"first": "2021-12-22",
+"last": "2024-09-26"
+},
+"EURCAD|H4|M5|CISD|E2|S1p|M2_T3": {
+"n": 25,
+"avg_R": -0.261,
+"win_rate": 0.32,
+"target_rate": 0.04,
+"chance_rate": 0.169,
+"first": "2021-12-22",
+"last": "2024-12-12"
+},
+"EURCAD|H4|M5|CISD|E2|S2|M1_T1": {
+"n": 37,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.034,
+"first": "2021-12-22",
+"last": "2024-12-03"
+},
+"EURCAD|H4|M5|CISD|E2|S2|M1_T2": {
+"n": 71,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.056,
+"first": "2021-12-22",
+"last": "2024-12-17"
+},
+"EURCAD|H4|M5|CISD|E2|S2|M1_T3": {
+"n": 75,
+"avg_R": -0.989,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.036,
+"first": "2021-12-22",
+"last": "2024-12-17"
+},
+"EURCAD|H4|M5|CISD|E2|S2|M2_T2": {
+"n": 70,
+"avg_R": -0.936,
+"win_rate": 0.029,
+"target_rate": 0.0,
+"chance_rate": 0.055,
+"first": "2021-12-22",
+"last": "2024-12-17"
+},
+"EURCAD|H4|M5|CISD|E2|S2|M2_T3": {
+"n": 70,
+"avg_R": -0.895,
+"win_rate": 0.057,
+"target_rate": 0.0,
+"chance_rate": 0.037,
+"first": "2021-12-22",
+"last": "2024-12-17"
+},
+"EURCAD|H4|M5|CISD|E3|S1|M1_T1": {
+"n": 5,
+"avg_R": 0.143,
+"win_rate": 0.2,
+"target_rate": 0.2,
+"chance_rate": 0.09,
+"first": "2021-12-22",
+"last": "2024-09-26"
+},
+"EURCAD|H4|M5|CISD|E3|S1|M1_T2": {
+"n": 16,
+"avg_R": -0.042,
+"win_rate": 0.188,
+"target_rate": 0.125,
+"chance_rate": 0.148,
+"first": "2021-12-22",
+"last": "2024-09-26"
+},
+"EURCAD|H4|M5|CISD|E3|S1|M1_T3": {
+"n": 43,
+"avg_R": -0.065,
+"win_rate": 0.163,
+"target_rate": 0.093,
+"chance_rate": 0.142,
+"first": "2021-12-22",
+"last": "2024-12-03"
+},
+"EURCAD|H4|M5|CISD|E3|S1|M2_T2": {
+"n": 16,
+"avg_R": -0.132,
+"win_rate": 0.188,
+"target_rate": 0.125,
+"chance_rate": 0.148,
+"first": "2021-12-22",
+"last": "2024-09-26"
+},
+"EURCAD|H4|M5|CISD|E3|S1|M2_T3": {
+"n": 43,
+"avg_R": -0.324,
+"win_rate": 0.186,
+"target_rate": 0.07,
+"chance_rate": 0.142,
+"first": "2021-12-22",
+"last": "2024-12-03"
+},
+"EURCAD|H4|M5|CISD|E3|S1a|M1_T1": {
+"n": 3,
+"avg_R": 0.804,
+"win_rate": 0.333,
+"target_rate": 0.333,
+"chance_rate": 0.094,
+"first": "2022-05-19",
+"last": "2024-05-14"
+},
+"EURCAD|H4|M5|CISD|E3|S1a|M1_T2": {
+"n": 14,
+"avg_R": 0.056,
+"win_rate": 0.214,
+"target_rate": 0.143,
+"chance_rate": 0.147,
+"first": "2021-12-22",
+"last": "2024-09-26"
+},
+"EURCAD|H4|M5|CISD|E3|S1a|M1_T3": {
+"n": 41,
+"avg_R": 0.02,
+"win_rate": 0.195,
+"target_rate": 0.098,
+"chance_rate": 0.143,
+"first": "2021-12-22",
+"last": "2024-12-03"
+},
+"EURCAD|H4|M5|CISD|E3|S1a|M2_T2": {
+"n": 14,
+"avg_R": -0.045,
+"win_rate": 0.214,
+"target_rate": 0.143,
+"chance_rate": 0.147,
+"first": "2021-12-22",
+"last": "2024-09-26"
+},
+"EURCAD|H4|M5|CISD|E3|S1a|M2_T3": {
+"n": 41,
+"avg_R": -0.278,
+"win_rate": 0.22,
+"target_rate": 0.073,
+"chance_rate": 0.143,
+"first": "2021-12-22",
+"last": "2024-12-03"
+},
+"EURCAD|H4|M5|CISD|E3|S1p|M1_T1": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.15,
+"first": "2023-05-17",
+"last": "2023-05-17"
+},
+"EURCAD|H4|M5|CISD|E3|S1p|M1_T2": {
+"n": 8,
+"avg_R": 0.526,
+"win_rate": 0.375,
+"target_rate": 0.25,
+"chance_rate": 0.174,
+"first": "2021-12-22",
+"last": "2024-09-26"
+},
+"EURCAD|H4|M5|CISD|E3|S1p|M1_T3": {
+"n": 32,
+"avg_R": -0.114,
+"win_rate": 0.219,
+"target_rate": 0.094,
+"chance_rate": 0.171,
+"first": "2021-12-22",
+"last": "2024-12-03"
+},
+"EURCAD|H4|M5|CISD|E3|S1p|M2_T2": {
+"n": 8,
+"avg_R": 0.684,
+"win_rate": 0.5,
+"target_rate": 0.25,
+"chance_rate": 0.174,
+"first": "2021-12-22",
+"last": "2024-09-26"
+},
+"EURCAD|H4|M5|CISD|E3|S1p|M2_T3": {
+"n": 32,
+"avg_R": -0.262,
+"win_rate": 0.281,
+"target_rate": 0.062,
+"chance_rate": 0.171,
+"first": "2021-12-22",
+"last": "2024-12-03"
+},
+"EURCAD|H4|M5|CISD|E3|S2|M1_T1": {
+"n": 46,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.021,
+"first": "2021-12-22",
+"last": "2024-12-03"
+},
+"EURCAD|H4|M5|CISD|E3|S2|M1_T2": {
+"n": 80,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.032,
+"first": "2021-12-22",
+"last": "2024-12-17"
+},
+"EURCAD|H4|M5|CISD|E3|S2|M1_T3": {
+"n": 77,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.02,
+"first": "2021-12-22",
+"last": "2024-12-17"
+},
+"EURCAD|H4|M5|CISD|E3|S2|M2_T2": {
+"n": 76,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.032,
+"first": "2021-12-22",
+"last": "2024-12-17"
+},
+"EURCAD|H4|M5|CISD|E3|S2|M2_T3": {
+"n": 73,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.02,
+"first": "2021-12-22",
+"last": "2024-12-17"
+},
+"EURCAD|H4|M5|CISD|E4|S1|M1_T1": {
+"n": 28,
+"avg_R": -0.824,
+"win_rate": 0.036,
+"target_rate": 0.036,
+"chance_rate": 0.083,
+"first": "2022-01-06",
+"last": "2024-12-27"
+},
+"EURCAD|H4|M5|CISD|E4|S1|M1_T2": {
+"n": 61,
+"avg_R": -0.153,
+"win_rate": 0.131,
+"target_rate": 0.082,
+"chance_rate": 0.115,
+"first": "2022-01-05",
+"last": "2024-12-27"
+},
+"EURCAD|H4|M5|CISD|E4|S1|M1_T3": {
+"n": 68,
+"avg_R": -0.301,
+"win_rate": 0.103,
+"target_rate": 0.059,
+"chance_rate": 0.088,
+"first": "2022-01-05",
+"last": "2024-12-27"
+},
+"EURCAD|H4|M5|CISD|E4|S1|M2_T2": {
+"n": 61,
+"avg_R": -0.265,
+"win_rate": 0.164,
+"target_rate": 0.082,
+"chance_rate": 0.115,
+"first": "2022-01-05",
+"last": "2024-12-27"
+},
+"EURCAD|H4|M5|CISD|E4|S1|M2_T3": {
+"n": 68,
+"avg_R": -0.352,
+"win_rate": 0.162,
+"target_rate": 0.059,
+"chance_rate": 0.088,
+"first": "2022-01-05",
+"last": "2024-12-27"
+},
+"EURCAD|H4|M5|CISD|E4|S1a|M1_T1": {
+"n": 21,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.087,
+"first": "2022-01-06",
+"last": "2024-12-03"
+},
+"EURCAD|H4|M5|CISD|E4|S1a|M1_T2": {
+"n": 58,
+"avg_R": -0.046,
+"win_rate": 0.155,
+"target_rate": 0.103,
+"chance_rate": 0.123,
+"first": "2022-01-05",
+"last": "2024-12-27"
+},
+"EURCAD|H4|M5|CISD|E4|S1a|M1_T3": {
+"n": 67,
+"avg_R": -0.23,
+"win_rate": 0.119,
+"target_rate": 0.06,
+"chance_rate": 0.093,
+"first": "2022-01-05",
+"last": "2024-12-27"
+},
+"EURCAD|H4|M5|CISD|E4|S1a|M2_T2": {
+"n": 58,
+"avg_R": -0.179,
+"win_rate": 0.19,
+"target_rate": 0.103,
+"chance_rate": 0.123,
+"first": "2022-01-05",
+"last": "2024-12-27"
+},
+"EURCAD|H4|M5|CISD|E4|S1a|M2_T3": {
+"n": 67,
+"avg_R": -0.298,
+"win_rate": 0.179,
+"target_rate": 0.06,
+"chance_rate": 0.093,
+"first": "2022-01-05",
+"last": "2024-12-27"
+},
+"EURCAD|H4|M5|CISD|E4|S1p|M1_T1": {
+"n": 4,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.123,
+"first": "2022-01-21",
+"last": "2023-10-10"
+},
+"EURCAD|H4|M5|CISD|E4|S1p|M1_T2": {
+"n": 36,
+"avg_R": -0.572,
+"win_rate": 0.083,
+"target_rate": 0.056,
+"chance_rate": 0.158,
+"first": "2022-01-05",
+"last": "2024-12-27"
+},
+"EURCAD|H4|M5|CISD|E4|S1p|M1_T3": {
+"n": 59,
+"avg_R": 0.013,
+"win_rate": 0.22,
+"target_rate": 0.119,
+"chance_rate": 0.13,
+"first": "2022-01-05",
+"last": "2024-12-27"
+},
+"EURCAD|H4|M5|CISD|E4|S1p|M2_T2": {
+"n": 36,
+"avg_R": -0.58,
+"win_rate": 0.111,
+"target_rate": 0.056,
+"chance_rate": 0.158,
+"first": "2022-01-05",
+"last": "2024-12-27"
+},
+"EURCAD|H4|M5|CISD|E4|S1p|M2_T3": {
+"n": 59,
+"avg_R": -0.176,
+"win_rate": 0.288,
+"target_rate": 0.102,
+"chance_rate": 0.13,
+"first": "2022-01-05",
+"last": "2024-12-27"
+},
+"EURCAD|H4|M5|CISD|E4|S2|M1_T1": {
+"n": 33,
+"avg_R": -0.835,
+"win_rate": 0.03,
+"target_rate": 0.03,
+"chance_rate": 0.073,
+"first": "2022-01-06",
+"last": "2024-12-27"
+},
+"EURCAD|H4|M5|CISD|E4|S2|M1_T2": {
+"n": 63,
+"avg_R": -0.302,
+"win_rate": 0.095,
+"target_rate": 0.048,
+"chance_rate": 0.1,
+"first": "2022-01-05",
+"last": "2024-12-27"
+},
+"EURCAD|H4|M5|CISD|E4|S2|M1_T3": {
+"n": 68,
+"avg_R": -0.67,
+"win_rate": 0.059,
+"target_rate": 0.015,
+"chance_rate": 0.075,
+"first": "2022-01-05",
+"last": "2024-12-27"
+},
+"EURCAD|H4|M5|CISD|E4|S2|M2_T2": {
+"n": 63,
+"avg_R": -0.433,
+"win_rate": 0.111,
+"target_rate": 0.048,
+"chance_rate": 0.1,
+"first": "2022-01-05",
+"last": "2024-12-27"
+},
+"EURCAD|H4|M5|CISD|E4|S2|M2_T3": {
+"n": 68,
+"avg_R": -0.652,
+"win_rate": 0.103,
+"target_rate": 0.015,
+"chance_rate": 0.075,
+"first": "2022-01-05",
+"last": "2024-12-27"
+},
+"EURCAD|H4|M5|CISD|E5|S1|M1_T1": {
+"n": 31,
+"avg_R": -0.813,
+"win_rate": 0.032,
+"target_rate": 0.032,
+"chance_rate": 0.066,
+"first": "2022-01-05",
+"last": "2024-12-27"
+},
+"EURCAD|H4|M5|CISD|E5|S1|M1_T2": {
+"n": 53,
+"avg_R": -0.583,
+"win_rate": 0.057,
+"target_rate": 0.038,
+"chance_rate": 0.091,
+"first": "2022-01-05",
+"last": "2024-12-27"
+},
+"EURCAD|H4|M5|CISD|E5|S1|M1_T3": {
+"n": 54,
+"avg_R": -0.512,
+"win_rate": 0.056,
+"target_rate": 0.037,
+"chance_rate": 0.065,
+"first": "2022-01-05",
+"last": "2024-12-27"
+},
+"EURCAD|H4|M5|CISD|E5|S1|M2_T2": {
+"n": 53,
+"avg_R": -0.647,
+"win_rate": 0.075,
+"target_rate": 0.038,
+"chance_rate": 0.091,
+"first": "2022-01-05",
+"last": "2024-12-27"
+},
+"EURCAD|H4|M5|CISD|E5|S1|M2_T3": {
+"n": 54,
+"avg_R": -0.614,
+"win_rate": 0.074,
+"target_rate": 0.037,
+"chance_rate": 0.065,
+"first": "2022-01-05",
+"last": "2024-12-27"
+},
+"EURCAD|H4|M5|CISD|E5|S1a|M1_T1": {
+"n": 29,
+"avg_R": -0.814,
+"win_rate": 0.034,
+"target_rate": 0.034,
+"chance_rate": 0.074,
+"first": "2022-01-05",
+"last": "2024-12-27"
+},
+"EURCAD|H4|M5|CISD|E5|S1a|M1_T2": {
+"n": 52,
+"avg_R": -0.6,
+"win_rate": 0.058,
+"target_rate": 0.038,
+"chance_rate": 0.099,
+"first": "2022-01-05",
+"last": "2024-12-27"
+},
+"EURCAD|H4|M5|CISD|E5|S1a|M1_T3": {
+"n": 54,
+"avg_R": -0.541,
+"win_rate": 0.056,
+"target_rate": 0.037,
+"chance_rate": 0.072,
+"first": "2022-01-05",
+"last": "2024-12-27"
+},
+"EURCAD|H4|M5|CISD|E5|S1a|M2_T2": {
+"n": 52,
+"avg_R": -0.661,
+"win_rate": 0.077,
+"target_rate": 0.038,
+"chance_rate": 0.099,
+"first": "2022-01-05",
+"last": "2024-12-27"
+},
+"EURCAD|H4|M5|CISD|E5|S1a|M2_T3": {
+"n": 54,
+"avg_R": -0.636,
+"win_rate": 0.074,
+"target_rate": 0.037,
+"chance_rate": 0.072,
+"first": "2022-01-05",
+"last": "2024-12-27"
+},
+"EURCAD|H4|M5|CISD|E5|S1p|M1_T1": {
+"n": 8,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.112,
+"first": "2022-01-21",
+"last": "2024-07-02"
+},
+"EURCAD|H4|M5|CISD|E5|S1p|M1_T2": {
+"n": 34,
+"avg_R": -0.207,
+"win_rate": 0.147,
+"target_rate": 0.118,
+"chance_rate": 0.145,
+"first": "2022-01-05",
+"last": "2024-12-27"
+},
+"EURCAD|H4|M5|CISD|E5|S1p|M1_T3": {
+"n": 50,
+"avg_R": -0.23,
+"win_rate": 0.12,
+"target_rate": 0.1,
+"chance_rate": 0.116,
+"first": "2022-01-05",
+"last": "2024-12-27"
+},
+"EURCAD|H4|M5|CISD|E5|S1p|M2_T2": {
+"n": 34,
+"avg_R": -0.318,
+"win_rate": 0.176,
+"target_rate": 0.118,
+"chance_rate": 0.145,
+"first": "2022-01-05",
+"last": "2024-12-27"
+},
+"EURCAD|H4|M5|CISD|E5|S1p|M2_T3": {
+"n": 50,
+"avg_R": -0.346,
+"win_rate": 0.2,
+"target_rate": 0.08,
+"chance_rate": 0.116,
+"first": "2022-01-05",
+"last": "2024-12-27"
+},
+"EURCAD|H4|M5|CISD|E5|S2|M1_T1": {
+"n": 35,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.057,
+"first": "2022-01-05",
+"last": "2024-12-27"
+},
+"EURCAD|H4|M5|CISD|E5|S2|M1_T2": {
+"n": 54,
+"avg_R": -0.749,
+"win_rate": 0.037,
+"target_rate": 0.019,
+"chance_rate": 0.077,
+"first": "2022-01-05",
+"last": "2024-12-27"
+},
+"EURCAD|H4|M5|CISD|E5|S2|M1_T3": {
+"n": 54,
+"avg_R": -0.726,
+"win_rate": 0.037,
+"target_rate": 0.019,
+"chance_rate": 0.053,
+"first": "2022-01-05",
+"last": "2024-12-27"
+},
+"EURCAD|H4|M5|CISD|E5|S2|M2_T2": {
+"n": 54,
+"avg_R": -0.842,
+"win_rate": 0.037,
+"target_rate": 0.019,
+"chance_rate": 0.077,
+"first": "2022-01-05",
+"last": "2024-12-27"
+},
+"EURCAD|H4|M5|CISD|E5|S2|M2_T3": {
+"n": 54,
+"avg_R": -0.83,
+"win_rate": 0.037,
+"target_rate": 0.019,
+"chance_rate": 0.053,
+"first": "2022-01-05",
+"last": "2024-12-27"
+},
+"EURCAD|H4|M5|MSS|E1|S1|M1_T1": {
+"n": 3,
+"avg_R": 0.369,
+"win_rate": 0.667,
+"target_rate": 0.0,
+"chance_rate": 0.083,
+"first": "2022-10-27",
+"last": "2024-12-20"
+},
+"EURCAD|H4|M5|MSS|E1|S1|M1_T2": {
+"n": 13,
+"avg_R": -0.424,
+"win_rate": 0.308,
+"target_rate": 0.0,
+"chance_rate": 0.151,
+"first": "2021-11-16",
+"last": "2024-12-20"
+},
+"EURCAD|H4|M5|MSS|E1|S1|M1_T3": {
+"n": 78,
+"avg_R": -0.084,
+"win_rate": 0.321,
+"target_rate": 0.038,
+"chance_rate": 0.158,
+"first": "2021-11-29",
+"last": "2024-12-24"
+},
+"EURCAD|H4|M5|MSS|E1|S1|M2_T2": {
+"n": 13,
+"avg_R": -0.289,
+"win_rate": 0.385,
+"target_rate": 0.0,
+"chance_rate": 0.151,
+"first": "2021-11-16",
+"last": "2024-12-20"
+},
+"EURCAD|H4|M5|MSS|E1|S1|M2_T3": {
+"n": 57,
+"avg_R": -0.298,
+"win_rate": 0.509,
+"target_rate": 0.0,
+"chance_rate": 0.153,
+"first": "2021-11-29",
+"last": "2024-12-20"
+},
+"EURCAD|H4|M5|MSS|E1|S1a|M1_T1": {
+"n": 3,
+"avg_R": 0.323,
+"win_rate": 0.667,
+"target_rate": 0.0,
+"chance_rate": 0.092,
+"first": "2022-10-27",
+"last": "2024-12-20"
+},
+"EURCAD|H4|M5|MSS|E1|S1a|M1_T2": {
+"n": 13,
+"avg_R": -0.437,
+"win_rate": 0.308,
+"target_rate": 0.0,
+"chance_rate": 0.157,
+"first": "2021-11-16",
+"last": "2024-12-20"
+},
+"EURCAD|H4|M5|MSS|E1|S1a|M1_T3": {
+"n": 74,
+"avg_R": -0.069,
+"win_rate": 0.338,
+"target_rate": 0.041,
+"chance_rate": 0.159,
+"first": "2021-11-29",
+"last": "2024-12-24"
+},
+"EURCAD|H4|M5|MSS|E1|S1a|M2_T2": {
+"n": 13,
+"avg_R": -0.304,
+"win_rate": 0.385,
+"target_rate": 0.0,
+"chance_rate": 0.157,
+"first": "2021-11-16",
+"last": "2024-12-20"
+},
+"EURCAD|H4|M5|MSS|E1|S1a|M2_T3": {
+"n": 53,
+"avg_R": -0.292,
+"win_rate": 0.509,
+"target_rate": 0.0,
+"chance_rate": 0.152,
+"first": "2021-11-29",
+"last": "2024-12-20"
+},
+"EURCAD|H4|M5|MSS|E1|S1p|M1_T2": {
+"n": 5,
+"avg_R": 0.035,
+"win_rate": 0.6,
+"target_rate": 0.0,
+"chance_rate": 0.154,
+"first": "2022-09-12",
+"last": "2024-12-20"
+},
+"EURCAD|H4|M5|MSS|E1|S1p|M1_T3": {
+"n": 54,
+"avg_R": -0.019,
+"win_rate": 0.407,
+"target_rate": 0.019,
+"chance_rate": 0.171,
+"first": "2021-11-29",
+"last": "2024-12-24"
+},
+"EURCAD|H4|M5|MSS|E1|S1p|M2_T2": {
+"n": 5,
+"avg_R": 0.035,
+"win_rate": 0.6,
+"target_rate": 0.0,
+"chance_rate": 0.154,
+"first": "2022-09-12",
+"last": "2024-12-20"
+},
+"EURCAD|H4|M5|MSS|E1|S1p|M2_T3": {
+"n": 40,
+"avg_R": -0.236,
+"win_rate": 0.575,
+"target_rate": 0.0,
+"chance_rate": 0.166,
+"first": "2021-11-29",
+"last": "2024-12-20"
+},
+"EURCAD|H4|M5|MSS|E2|S1|M1_T1": {
+"n": 2,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.096,
+"first": "2023-05-17",
+"last": "2024-05-14"
+},
+"EURCAD|H4|M5|MSS|E2|S1|M1_T2": {
+"n": 8,
+"avg_R": 0.369,
+"win_rate": 0.25,
+"target_rate": 0.25,
+"chance_rate": 0.154,
+"first": "2021-12-22",
+"last": "2024-09-10"
+},
+"EURCAD|H4|M5|MSS|E2|S1|M1_T3": {
+"n": 31,
+"avg_R": 0.244,
+"win_rate": 0.194,
+"target_rate": 0.129,
+"chance_rate": 0.152,
+"first": "2021-12-22",
+"last": "2024-12-12"
+},
+"EURCAD|H4|M5|MSS|E2|S1|M2_T2": {
+"n": 8,
+"avg_R": 0.061,
+"win_rate": 0.25,
+"target_rate": 0.25,
+"chance_rate": 0.154,
+"first": "2021-12-22",
+"last": "2024-09-10"
+},
+"EURCAD|H4|M5|MSS|E2|S1|M2_T3": {
+"n": 29,
+"avg_R": -0.109,
+"win_rate": 0.276,
+"target_rate": 0.103,
+"chance_rate": 0.151,
+"first": "2021-12-22",
+"last": "2024-12-12"
+},
+"EURCAD|H4|M5|MSS|E2|S1a|M1_T1": {
+"n": 2,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.102,
+"first": "2023-05-17",
+"last": "2024-05-14"
+},
+"EURCAD|H4|M5|MSS|E2|S1a|M1_T2": {
+"n": 8,
+"avg_R": 0.331,
+"win_rate": 0.25,
+"target_rate": 0.25,
+"chance_rate": 0.159,
+"first": "2021-12-22",
+"last": "2024-09-10"
+},
+"EURCAD|H4|M5|MSS|E2|S1a|M1_T3": {
+"n": 29,
+"avg_R": 0.376,
+"win_rate": 0.241,
+"target_rate": 0.138,
+"chance_rate": 0.154,
+"first": "2021-12-22",
+"last": "2024-12-12"
+},
+"EURCAD|H4|M5|MSS|E2|S1a|M2_T2": {
+"n": 8,
+"avg_R": 0.033,
+"win_rate": 0.25,
+"target_rate": 0.25,
+"chance_rate": 0.159,
+"first": "2021-12-22",
+"last": "2024-09-10"
+},
+"EURCAD|H4|M5|MSS|E2|S1a|M2_T3": {
+"n": 27,
+"avg_R": -0.106,
+"win_rate": 0.259,
+"target_rate": 0.111,
+"chance_rate": 0.152,
+"first": "2021-12-22",
+"last": "2024-12-12"
+},
+"EURCAD|H4|M5|MSS|E2|S1p|M1_T2": {
+"n": 4,
+"avg_R": 0.161,
+"win_rate": 0.25,
+"target_rate": 0.25,
+"chance_rate": 0.183,
+"first": "2021-12-22",
+"last": "2024-05-14"
+},
+"EURCAD|H4|M5|MSS|E2|S1p|M1_T3": {
+"n": 20,
+"avg_R": 0.106,
+"win_rate": 0.25,
+"target_rate": 0.1,
+"chance_rate": 0.175,
+"first": "2021-12-22",
+"last": "2024-12-12"
+},
+"EURCAD|H4|M5|MSS|E2|S1p|M2_T2": {
+"n": 4,
+"avg_R": 0.49,
+"win_rate": 0.5,
+"target_rate": 0.25,
+"chance_rate": 0.183,
+"first": "2021-12-22",
+"last": "2024-05-14"
+},
+"EURCAD|H4|M5|MSS|E2|S1p|M2_T3": {
+"n": 19,
+"avg_R": -0.167,
+"win_rate": 0.368,
+"target_rate": 0.053,
+"chance_rate": 0.174,
+"first": "2021-12-22",
+"last": "2024-12-12"
+},
+"EURCAD|H4|M5|MSS|E2|S2|M1_T1": {
+"n": 23,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.035,
+"first": "2021-12-22",
+"last": "2024-11-07"
+},
+"EURCAD|H4|M5|MSS|E2|S2|M1_T2": {
+"n": 51,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.064,
+"first": "2021-12-22",
+"last": "2024-12-17"
+},
+"EURCAD|H4|M5|MSS|E2|S2|M1_T3": {
+"n": 59,
+"avg_R": -0.986,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.039,
+"first": "2021-12-22",
+"last": "2024-12-17"
+},
+"EURCAD|H4|M5|MSS|E2|S2|M2_T2": {
+"n": 50,
+"avg_R": -0.91,
+"win_rate": 0.04,
+"target_rate": 0.0,
+"chance_rate": 0.062,
+"first": "2021-12-22",
+"last": "2024-12-17"
+},
+"EURCAD|H4|M5|MSS|E2|S2|M2_T3": {
+"n": 52,
+"avg_R": -0.893,
+"win_rate": 0.058,
+"target_rate": 0.0,
+"chance_rate": 0.04,
+"first": "2021-12-22",
+"last": "2024-12-17"
+},
+"EURCAD|H4|M5|MSS|E3|S1|M1_T1": {
+"n": 3,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.091,
+"first": "2021-12-22",
+"last": "2024-05-14"
+},
+"EURCAD|H4|M5|MSS|E3|S1|M1_T2": {
+"n": 11,
+"avg_R": 0.112,
+"win_rate": 0.182,
+"target_rate": 0.182,
+"chance_rate": 0.147,
+"first": "2021-12-22",
+"last": "2024-09-10"
+},
+"EURCAD|H4|M5|MSS|E3|S1|M1_T3": {
+"n": 35,
+"avg_R": -0.081,
+"win_rate": 0.143,
+"target_rate": 0.086,
+"chance_rate": 0.15,
+"first": "2021-12-22",
+"last": "2024-11-07"
+},
+"EURCAD|H4|M5|MSS|E3|S1|M2_T2": {
+"n": 11,
+"avg_R": -0.139,
+"win_rate": 0.182,
+"target_rate": 0.182,
+"chance_rate": 0.147,
+"first": "2021-12-22",
+"last": "2024-09-10"
+},
+"EURCAD|H4|M5|MSS|E3|S1|M2_T3": {
+"n": 34,
+"avg_R": -0.317,
+"win_rate": 0.235,
+"target_rate": 0.059,
+"chance_rate": 0.149,
+"first": "2021-12-22",
+"last": "2024-11-07"
+},
+"EURCAD|H4|M5|MSS|E3|S1a|M1_T1": {
+"n": 2,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.092,
+"first": "2023-05-17",
+"last": "2024-05-14"
+},
+"EURCAD|H4|M5|MSS|E3|S1a|M1_T2": {
+"n": 11,
+"avg_R": 0.075,
+"win_rate": 0.182,
+"target_rate": 0.182,
+"chance_rate": 0.152,
+"first": "2021-12-22",
+"last": "2024-09-10"
+},
+"EURCAD|H4|M5|MSS|E3|S1a|M1_T3": {
+"n": 33,
+"avg_R": 0.03,
+"win_rate": 0.182,
+"target_rate": 0.091,
+"chance_rate": 0.15,
+"first": "2021-12-22",
+"last": "2024-11-07"
+},
+"EURCAD|H4|M5|MSS|E3|S1a|M2_T2": {
+"n": 11,
+"avg_R": -0.165,
+"win_rate": 0.182,
+"target_rate": 0.182,
+"chance_rate": 0.152,
+"first": "2021-12-22",
+"last": "2024-09-10"
+},
+"EURCAD|H4|M5|MSS|E3|S1a|M2_T3": {
+"n": 32,
+"avg_R": -0.249,
+"win_rate": 0.281,
+"target_rate": 0.062,
+"chance_rate": 0.149,
+"first": "2021-12-22",
+"last": "2024-11-07"
+},
+"EURCAD|H4|M5|MSS|E3|S1p|M1_T1": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.15,
+"first": "2023-05-17",
+"last": "2023-05-17"
+},
+"EURCAD|H4|M5|MSS|E3|S1p|M1_T2": {
+"n": 6,
+"avg_R": 0.631,
+"win_rate": 0.333,
+"target_rate": 0.333,
+"chance_rate": 0.185,
+"first": "2021-12-22",
+"last": "2024-05-14"
+},
+"EURCAD|H4|M5|MSS|E3|S1p|M1_T3": {
+"n": 24,
+"avg_R": 0.081,
+"win_rate": 0.25,
+"target_rate": 0.125,
+"chance_rate": 0.173,
+"first": "2021-12-22",
+"last": "2024-11-07"
+},
+"EURCAD|H4|M5|MSS|E3|S1p|M2_T2": {
+"n": 6,
+"avg_R": 0.695,
+"win_rate": 0.5,
+"target_rate": 0.333,
+"chance_rate": 0.185,
+"first": "2021-12-22",
+"last": "2024-05-14"
+},
+"EURCAD|H4|M5|MSS|E3|S1p|M2_T3": {
+"n": 24,
+"avg_R": -0.154,
+"win_rate": 0.333,
+"target_rate": 0.083,
+"chance_rate": 0.173,
+"first": "2021-12-22",
+"last": "2024-11-07"
+},
+"EURCAD|H4|M5|MSS|E3|S2|M1_T1": {
+"n": 31,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.024,
+"first": "2021-12-22",
+"last": "2024-11-07"
+},
+"EURCAD|H4|M5|MSS|E3|S2|M1_T2": {
+"n": 58,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.034,
+"first": "2021-12-22",
+"last": "2024-12-17"
+},
+"EURCAD|H4|M5|MSS|E3|S2|M1_T3": {
+"n": 60,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.019,
+"first": "2021-12-22",
+"last": "2024-12-17"
+},
+"EURCAD|H4|M5|MSS|E3|S2|M2_T2": {
+"n": 54,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.034,
+"first": "2021-12-22",
+"last": "2024-12-17"
+},
+"EURCAD|H4|M5|MSS|E3|S2|M2_T3": {
+"n": 53,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.02,
+"first": "2021-12-22",
+"last": "2024-12-17"
+},
+"EURCAD|H4|M5|MSS|E4|S1|M1_T1": {
+"n": 21,
+"avg_R": -0.766,
+"win_rate": 0.048,
+"target_rate": 0.048,
+"chance_rate": 0.087,
+"first": "2022-01-06",
+"last": "2024-10-01"
+},
+"EURCAD|H4|M5|MSS|E4|S1|M1_T2": {
+"n": 45,
+"avg_R": -0.105,
+"win_rate": 0.133,
+"target_rate": 0.067,
+"chance_rate": 0.115,
+"first": "2022-01-05",
+"last": "2024-12-17"
+},
+"EURCAD|H4|M5|MSS|E4|S1|M1_T3": {
+"n": 48,
+"avg_R": -0.311,
+"win_rate": 0.104,
+"target_rate": 0.042,
+"chance_rate": 0.083,
+"first": "2022-01-05",
+"last": "2024-12-17"
+},
+"EURCAD|H4|M5|MSS|E4|S1|M2_T2": {
+"n": 45,
+"avg_R": -0.275,
+"win_rate": 0.156,
+"target_rate": 0.067,
+"chance_rate": 0.115,
+"first": "2022-01-05",
+"last": "2024-12-17"
+},
+"EURCAD|H4|M5|MSS|E4|S1|M2_T3": {
+"n": 48,
+"avg_R": -0.369,
+"win_rate": 0.167,
+"target_rate": 0.042,
+"chance_rate": 0.083,
+"first": "2022-01-05",
+"last": "2024-12-17"
+},
+"EURCAD|H4|M5|MSS|E4|S1a|M1_T1": {
+"n": 16,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.091,
+"first": "2022-01-06",
+"last": "2024-10-01"
+},
+"EURCAD|H4|M5|MSS|E4|S1a|M1_T2": {
+"n": 42,
+"avg_R": 0.057,
+"win_rate": 0.167,
+"target_rate": 0.095,
+"chance_rate": 0.122,
+"first": "2022-01-05",
+"last": "2024-12-17"
+},
+"EURCAD|H4|M5|MSS|E4|S1a|M1_T3": {
+"n": 47,
+"avg_R": -0.198,
+"win_rate": 0.128,
+"target_rate": 0.043,
+"chance_rate": 0.087,
+"first": "2022-01-05",
+"last": "2024-12-17"
+},
+"EURCAD|H4|M5|MSS|E4|S1a|M2_T2": {
+"n": 42,
+"avg_R": -0.144,
+"win_rate": 0.19,
+"target_rate": 0.095,
+"chance_rate": 0.122,
+"first": "2022-01-05",
+"last": "2024-12-17"
+},
+"EURCAD|H4|M5|MSS|E4|S1a|M2_T3": {
+"n": 47,
+"avg_R": -0.279,
+"win_rate": 0.191,
+"target_rate": 0.043,
+"chance_rate": 0.087,
+"first": "2022-01-05",
+"last": "2024-12-17"
+},
+"EURCAD|H4|M5|MSS|E4|S1p|M1_T1": {
+"n": 3,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.12,
+"first": "2022-01-21",
+"last": "2023-07-24"
+},
+"EURCAD|H4|M5|MSS|E4|S1p|M1_T2": {
+"n": 28,
+"avg_R": -0.45,
+"win_rate": 0.107,
+"target_rate": 0.071,
+"chance_rate": 0.159,
+"first": "2022-01-05",
+"last": "2024-12-17"
+},
+"EURCAD|H4|M5|MSS|E4|S1p|M1_T3": {
+"n": 44,
+"avg_R": -0.023,
+"win_rate": 0.227,
+"target_rate": 0.091,
+"chance_rate": 0.127,
+"first": "2022-01-05",
+"last": "2024-12-17"
+},
+"EURCAD|H4|M5|MSS|E4|S1p|M2_T2": {
+"n": 28,
+"avg_R": -0.46,
+"win_rate": 0.143,
+"target_rate": 0.071,
+"chance_rate": 0.159,
+"first": "2022-01-05",
+"last": "2024-12-17"
+},
+"EURCAD|H4|M5|MSS|E4|S1p|M2_T3": {
+"n": 44,
+"avg_R": -0.121,
+"win_rate": 0.318,
+"target_rate": 0.091,
+"chance_rate": 0.127,
+"first": "2022-01-05",
+"last": "2024-12-17"
+},
+"EURCAD|H4|M5|MSS|E4|S2|M1_T1": {
+"n": 24,
+"avg_R": -0.774,
+"win_rate": 0.042,
+"target_rate": 0.042,
+"chance_rate": 0.074,
+"first": "2022-01-06",
+"last": "2024-10-09"
+},
+"EURCAD|H4|M5|MSS|E4|S2|M1_T2": {
+"n": 47,
+"avg_R": -0.173,
+"win_rate": 0.106,
+"target_rate": 0.043,
+"chance_rate": 0.102,
+"first": "2022-01-05",
+"last": "2024-12-17"
+},
+"EURCAD|H4|M5|MSS|E4|S2|M1_T3": {
+"n": 48,
+"avg_R": -0.659,
+"win_rate": 0.062,
+"target_rate": 0.0,
+"chance_rate": 0.074,
+"first": "2022-01-05",
+"last": "2024-12-17"
+},
+"EURCAD|H4|M5|MSS|E4|S2|M2_T2": {
+"n": 47,
+"avg_R": -0.329,
+"win_rate": 0.128,
+"target_rate": 0.043,
+"chance_rate": 0.102,
+"first": "2022-01-05",
+"last": "2024-12-17"
+},
+"EURCAD|H4|M5|MSS|E4|S2|M2_T3": {
+"n": 48,
+"avg_R": -0.604,
+"win_rate": 0.125,
+"target_rate": 0.0,
+"chance_rate": 0.074,
+"first": "2022-01-05",
+"last": "2024-12-17"
+},
+"EURCAD|H4|M5|MSS|E5|S1|M1_T1": {
+"n": 23,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.067,
+"first": "2022-01-05",
+"last": "2024-10-01"
+},
+"EURCAD|H4|M5|MSS|E5|S1|M1_T2": {
+"n": 37,
+"avg_R": -0.825,
+"win_rate": 0.027,
+"target_rate": 0.0,
+"chance_rate": 0.089,
+"first": "2022-01-05",
+"last": "2024-10-09"
+},
+"EURCAD|H4|M5|MSS|E5|S1|M1_T3": {
+"n": 36,
+"avg_R": -0.82,
+"win_rate": 0.028,
+"target_rate": 0.0,
+"chance_rate": 0.059,
+"first": "2022-01-05",
+"last": "2024-10-09"
+},
+"EURCAD|H4|M5|MSS|E5|S1|M2_T2": {
+"n": 37,
+"avg_R": -0.924,
+"win_rate": 0.027,
+"target_rate": 0.0,
+"chance_rate": 0.089,
+"first": "2022-01-05",
+"last": "2024-10-09"
+},
+"EURCAD|H4|M5|MSS|E5|S1|M2_T3": {
+"n": 36,
+"avg_R": -0.922,
+"win_rate": 0.028,
+"target_rate": 0.0,
+"chance_rate": 0.059,
+"first": "2022-01-05",
+"last": "2024-10-09"
+},
+"EURCAD|H4|M5|MSS|E5|S1a|M1_T1": {
+"n": 22,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.074,
+"first": "2022-01-05",
+"last": "2024-10-01"
+},
+"EURCAD|H4|M5|MSS|E5|S1a|M1_T2": {
+"n": 36,
+"avg_R": -0.832,
+"win_rate": 0.028,
+"target_rate": 0.0,
+"chance_rate": 0.096,
+"first": "2022-01-05",
+"last": "2024-10-09"
+},
+"EURCAD|H4|M5|MSS|E5|S1a|M1_T3": {
+"n": 36,
+"avg_R": -0.832,
+"win_rate": 0.028,
+"target_rate": 0.0,
+"chance_rate": 0.065,
+"first": "2022-01-05",
+"last": "2024-10-09"
+},
+"EURCAD|H4|M5|MSS|E5|S1a|M2_T2": {
+"n": 36,
+"avg_R": -0.926,
+"win_rate": 0.028,
+"target_rate": 0.0,
+"chance_rate": 0.096,
+"first": "2022-01-05",
+"last": "2024-10-09"
+},
+"EURCAD|H4|M5|MSS|E5|S1a|M2_T3": {
+"n": 36,
+"avg_R": -0.926,
+"win_rate": 0.028,
+"target_rate": 0.0,
+"chance_rate": 0.065,
+"first": "2022-01-05",
+"last": "2024-10-09"
+},
+"EURCAD|H4|M5|MSS|E5|S1p|M1_T1": {
+"n": 7,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.112,
+"first": "2022-01-21",
+"last": "2024-07-02"
+},
+"EURCAD|H4|M5|MSS|E5|S1p|M1_T2": {
+"n": 26,
+"avg_R": -0.371,
+"win_rate": 0.115,
+"target_rate": 0.077,
+"chance_rate": 0.145,
+"first": "2022-01-05",
+"last": "2024-10-01"
+},
+"EURCAD|H4|M5|MSS|E5|S1p|M1_T3": {
+"n": 33,
+"avg_R": -0.459,
+"win_rate": 0.091,
+"target_rate": 0.061,
+"chance_rate": 0.105,
+"first": "2022-01-05",
+"last": "2024-10-09"
+},
+"EURCAD|H4|M5|MSS|E5|S1p|M2_T2": {
+"n": 26,
+"avg_R": -0.451,
+"win_rate": 0.154,
+"target_rate": 0.077,
+"chance_rate": 0.145,
+"first": "2022-01-05",
+"last": "2024-10-01"
+},
+"EURCAD|H4|M5|MSS|E5|S1p|M2_T3": {
+"n": 33,
+"avg_R": -0.439,
+"win_rate": 0.182,
+"target_rate": 0.061,
+"chance_rate": 0.105,
+"first": "2022-01-05",
+"last": "2024-10-09"
+},
+"EURCAD|H4|M5|MSS|E5|S2|M1_T1": {
+"n": 26,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.059,
+"first": "2022-01-05",
+"last": "2024-10-09"
+},
+"EURCAD|H4|M5|MSS|E5|S2|M1_T2": {
+"n": 37,
+"avg_R": -0.825,
+"win_rate": 0.027,
+"target_rate": 0.0,
+"chance_rate": 0.075,
+"first": "2022-01-05",
+"last": "2024-10-09"
+},
+"EURCAD|H4|M5|MSS|E5|S2|M1_T3": {
+"n": 36,
+"avg_R": -0.82,
+"win_rate": 0.028,
+"target_rate": 0.0,
+"chance_rate": 0.051,
+"first": "2022-01-05",
+"last": "2024-10-09"
+},
+"EURCAD|H4|M5|MSS|E5|S2|M2_T2": {
+"n": 37,
+"avg_R": -0.924,
+"win_rate": 0.027,
+"target_rate": 0.0,
+"chance_rate": 0.075,
+"first": "2022-01-05",
+"last": "2024-10-09"
+},
+"EURCAD|H4|M5|MSS|E5|S2|M2_T3": {
+"n": 36,
+"avg_R": -0.922,
+"win_rate": 0.028,
+"target_rate": 0.0,
+"chance_rate": 0.051,
+"first": "2022-01-05",
+"last": "2024-10-09"
+},
+"EURNZD|D1|H1|CISD|E1|S1|M1_T3": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.236,
+"first": "2024-10-14",
+"last": "2024-10-14"
+},
+"EURNZD|D1|H1|CISD|E1|S1|M2_T3": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.236,
+"first": "2024-10-14",
+"last": "2024-10-14"
+},
+"EURNZD|D1|H1|CISD|E4|S1|M1_T1": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.052,
+"first": "2024-10-14",
+"last": "2024-10-14"
+},
+"EURNZD|D1|H1|CISD|E4|S1|M1_T2": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.052,
+"first": "2024-10-14",
+"last": "2024-10-14"
+},
+"EURNZD|D1|H1|CISD|E4|S1|M1_T3": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.038,
+"first": "2024-10-14",
+"last": "2024-10-14"
+},
+"EURNZD|D1|H1|CISD|E4|S1|M2_T2": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.052,
+"first": "2024-10-14",
+"last": "2024-10-14"
+},
+"EURNZD|D1|H1|CISD|E4|S1|M2_T3": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.038,
+"first": "2024-10-14",
+"last": "2024-10-14"
+},
+"EURNZD|D1|H1|CISD|E4|S1a|M1_T1": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.061,
+"first": "2024-10-14",
+"last": "2024-10-14"
+},
+"EURNZD|D1|H1|CISD|E4|S1a|M1_T2": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.061,
+"first": "2024-10-14",
+"last": "2024-10-14"
+},
+"EURNZD|D1|H1|CISD|E4|S1a|M1_T3": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.045,
+"first": "2024-10-14",
+"last": "2024-10-14"
+},
+"EURNZD|D1|H1|CISD|E4|S1a|M2_T2": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.061,
+"first": "2024-10-14",
+"last": "2024-10-14"
+},
+"EURNZD|D1|H1|CISD|E4|S1a|M2_T3": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.045,
+"first": "2024-10-14",
+"last": "2024-10-14"
+},
+"EURNZD|D1|H1|CISD|E4|S1p|M1_T1": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.084,
+"first": "2024-10-14",
+"last": "2024-10-14"
+},
+"EURNZD|D1|H1|CISD|E4|S1p|M1_T2": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.084,
+"first": "2024-10-14",
+"last": "2024-10-14"
+},
+"EURNZD|D1|H1|CISD|E4|S1p|M1_T3": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.062,
+"first": "2024-10-14",
+"last": "2024-10-14"
+},
+"EURNZD|D1|H1|CISD|E4|S1p|M2_T2": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.084,
+"first": "2024-10-14",
+"last": "2024-10-14"
+},
+"EURNZD|D1|H1|CISD|E4|S1p|M2_T3": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.062,
+"first": "2024-10-14",
+"last": "2024-10-14"
+},
+"EURNZD|D1|H1|CISD|E4|S2|M1_T1": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.052,
+"first": "2024-10-14",
+"last": "2024-10-14"
+},
+"EURNZD|D1|H1|CISD|E4|S2|M1_T2": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.052,
+"first": "2024-10-14",
+"last": "2024-10-14"
+},
+"EURNZD|D1|H1|CISD|E4|S2|M1_T3": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.038,
+"first": "2024-10-14",
+"last": "2024-10-14"
+},
+"EURNZD|D1|H1|CISD|E4|S2|M2_T2": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.052,
+"first": "2024-10-14",
+"last": "2024-10-14"
+},
+"EURNZD|D1|H1|CISD|E4|S2|M2_T3": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.038,
+"first": "2024-10-14",
+"last": "2024-10-14"
+},
+"EURNZD|D1|H1|MSS|E1|S1|M1_T3": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.205,
+"first": "2022-07-21",
+"last": "2022-07-21"
+},
+"EURNZD|D1|H1|MSS|E1|S1a|M1_T3": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.209,
+"first": "2022-07-21",
+"last": "2022-07-21"
+},
+"EURNZD|D1|H1|MSS|E1|S1p|M1_T3": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.213,
+"first": "2022-07-21",
+"last": "2022-07-21"
+},
+"EURNZD|D1|M15|MSS|E1|S1|M1_T3": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.106,
+"first": "2023-10-23",
+"last": "2023-10-23"
+},
+"EURNZD|D1|M15|MSS|E1|S1a|M1_T3": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.107,
+"first": "2023-10-23",
+"last": "2023-10-23"
+},
+"EURNZD|D1|M15|MSS|E1|S1p|M1_T3": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.119,
+"first": "2023-10-23",
+"last": "2023-10-23"
+},
+"EURNZD|D1|M15|MSS|E2|S1|M1_T3": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.21,
+"first": "2024-10-14",
+"last": "2024-10-14"
+},
+"EURNZD|D1|M15|MSS|E2|S1|M2_T3": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.21,
+"first": "2024-10-14",
+"last": "2024-10-14"
+},
+"EURNZD|D1|M15|MSS|E2|S1a|M1_T3": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.213,
+"first": "2024-10-14",
+"last": "2024-10-14"
+},
+"EURNZD|D1|M15|MSS|E2|S1a|M2_T3": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.213,
+"first": "2024-10-14",
+"last": "2024-10-14"
+},
+"EURNZD|D1|M15|MSS|E2|S1p|M1_T3": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.23,
+"first": "2024-10-14",
+"last": "2024-10-14"
+},
+"EURNZD|D1|M15|MSS|E2|S1p|M2_T3": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.23,
+"first": "2024-10-14",
+"last": "2024-10-14"
+},
+"EURNZD|D1|M15|MSS|E2|S2|M1_T1": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.041,
+"first": "2024-10-14",
+"last": "2024-10-14"
+},
+"EURNZD|D1|M15|MSS|E2|S2|M1_T2": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.041,
+"first": "2024-10-14",
+"last": "2024-10-14"
+},
+"EURNZD|D1|M15|MSS|E2|S2|M1_T3": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.027,
+"first": "2024-10-14",
+"last": "2024-10-14"
+},
+"EURNZD|D1|M15|MSS|E2|S2|M2_T2": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.041,
+"first": "2024-10-14",
+"last": "2024-10-14"
+},
+"EURNZD|D1|M15|MSS|E2|S2|M2_T3": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.027,
+"first": "2024-10-14",
+"last": "2024-10-14"
+},
+"EURNZD|D1|M15|MSS|E3|S1|M1_T3": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.199,
+"first": "2024-10-14",
+"last": "2024-10-14"
+},
+"EURNZD|D1|M15|MSS|E3|S1|M2_T3": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.199,
+"first": "2024-10-14",
+"last": "2024-10-14"
+},
+"EURNZD|D1|M15|MSS|E3|S1a|M1_T3": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.202,
+"first": "2024-10-14",
+"last": "2024-10-14"
+},
+"EURNZD|D1|M15|MSS|E3|S1a|M2_T3": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.202,
+"first": "2024-10-14",
+"last": "2024-10-14"
+},
+"EURNZD|D1|M15|MSS|E3|S1p|M1_T3": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.22,
+"first": "2024-10-14",
+"last": "2024-10-14"
+},
+"EURNZD|D1|M15|MSS|E3|S1p|M2_T3": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.22,
+"first": "2024-10-14",
+"last": "2024-10-14"
+},
+"EURNZD|D1|M15|MSS|E3|S2|M1_T1": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.02,
+"first": "2024-10-14",
+"last": "2024-10-14"
+},
+"EURNZD|D1|M15|MSS|E3|S2|M1_T2": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.02,
+"first": "2024-10-14",
+"last": "2024-10-14"
+},
+"EURNZD|D1|M15|MSS|E3|S2|M1_T3": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.014,
+"first": "2024-10-14",
+"last": "2024-10-14"
+},
+"EURNZD|D1|M15|MSS|E3|S2|M2_T2": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.02,
+"first": "2024-10-14",
+"last": "2024-10-14"
+},
+"EURNZD|D1|M15|MSS|E3|S2|M2_T3": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.014,
+"first": "2024-10-14",
+"last": "2024-10-14"
+},
+"EURNZD|D1|M15|MSS|E4|S1|M1_T1": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.051,
+"first": "2024-10-14",
+"last": "2024-10-14"
+},
+"EURNZD|D1|M15|MSS|E4|S1|M1_T2": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.051,
+"first": "2024-10-14",
+"last": "2024-10-14"
+},
+"EURNZD|D1|M15|MSS|E4|S1|M1_T3": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.037,
+"first": "2024-10-14",
+"last": "2024-10-14"
+},
+"EURNZD|D1|M15|MSS|E4|S1|M2_T2": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.051,
+"first": "2024-10-14",
+"last": "2024-10-14"
+},
+"EURNZD|D1|M15|MSS|E4|S1|M2_T3": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.037,
+"first": "2024-10-14",
+"last": "2024-10-14"
+},
+"EURNZD|D1|M15|MSS|E4|S1a|M1_T1": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.055,
+"first": "2024-10-14",
+"last": "2024-10-14"
+},
+"EURNZD|D1|M15|MSS|E4|S1a|M1_T2": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.055,
+"first": "2024-10-14",
+"last": "2024-10-14"
+},
+"EURNZD|D1|M15|MSS|E4|S1a|M1_T3": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.041,
+"first": "2024-10-14",
+"last": "2024-10-14"
+},
+"EURNZD|D1|M15|MSS|E4|S1a|M2_T2": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.055,
+"first": "2024-10-14",
+"last": "2024-10-14"
+},
+"EURNZD|D1|M15|MSS|E4|S1a|M2_T3": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.041,
+"first": "2024-10-14",
+"last": "2024-10-14"
+},
+"EURNZD|D1|M15|MSS|E4|S1p|M1_T1": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.083,
+"first": "2024-10-14",
+"last": "2024-10-14"
+},
+"EURNZD|D1|M15|MSS|E4|S1p|M1_T2": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.083,
+"first": "2024-10-14",
+"last": "2024-10-14"
+},
+"EURNZD|D1|M15|MSS|E4|S1p|M1_T3": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.061,
+"first": "2024-10-14",
+"last": "2024-10-14"
+},
+"EURNZD|D1|M15|MSS|E4|S1p|M2_T2": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.083,
+"first": "2024-10-14",
+"last": "2024-10-14"
+},
+"EURNZD|D1|M15|MSS|E4|S1p|M2_T3": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.061,
+"first": "2024-10-14",
+"last": "2024-10-14"
+},
+"EURNZD|D1|M15|MSS|E4|S2|M1_T1": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.036,
+"first": "2024-10-14",
+"last": "2024-10-14"
+},
+"EURNZD|D1|M15|MSS|E4|S2|M1_T2": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.036,
+"first": "2024-10-14",
+"last": "2024-10-14"
+},
+"EURNZD|D1|M15|MSS|E4|S2|M1_T3": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.026,
+"first": "2024-10-14",
+"last": "2024-10-14"
+},
+"EURNZD|D1|M15|MSS|E4|S2|M2_T2": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.036,
+"first": "2024-10-14",
+"last": "2024-10-14"
+},
+"EURNZD|D1|M15|MSS|E4|S2|M2_T3": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.026,
+"first": "2024-10-14",
+"last": "2024-10-14"
+},
+"EURNZD|H4|M15|CISD|E1|S1|M1_T2": {
+"n": 12,
+"avg_R": -0.634,
+"win_rate": 0.167,
+"target_rate": 0.0,
+"chance_rate": 0.172,
+"first": "2022-01-17",
+"last": "2024-09-13"
+},
+"EURNZD|H4|M15|CISD|E1|S1|M1_T3": {
+"n": 98,
+"avg_R": -0.022,
+"win_rate": 0.306,
+"target_rate": 0.071,
+"chance_rate": 0.164,
+"first": "2021-11-03",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M15|CISD|E1|S1|M2_T2": {
+"n": 12,
+"avg_R": -0.5,
+"win_rate": 0.25,
+"target_rate": 0.0,
+"chance_rate": 0.172,
+"first": "2022-01-17",
+"last": "2024-09-13"
+},
+"EURNZD|H4|M15|CISD|E1|S1|M2_T3": {
+"n": 85,
+"avg_R": -0.148,
+"win_rate": 0.588,
+"target_rate": 0.047,
+"chance_rate": 0.16,
+"first": "2021-11-03",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M15|CISD|E1|S1a|M1_T2": {
+"n": 12,
+"avg_R": -0.641,
+"win_rate": 0.167,
+"target_rate": 0.0,
+"chance_rate": 0.182,
+"first": "2022-01-17",
+"last": "2024-09-13"
+},
+"EURNZD|H4|M15|CISD|E1|S1a|M1_T3": {
+"n": 93,
+"avg_R": -0.042,
+"win_rate": 0.301,
+"target_rate": 0.075,
+"chance_rate": 0.168,
+"first": "2021-11-03",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M15|CISD|E1|S1a|M2_T2": {
+"n": 12,
+"avg_R": -0.51,
+"win_rate": 0.25,
+"target_rate": 0.0,
+"chance_rate": 0.182,
+"first": "2022-01-17",
+"last": "2024-09-13"
+},
+"EURNZD|H4|M15|CISD|E1|S1a|M2_T3": {
+"n": 81,
+"avg_R": -0.134,
+"win_rate": 0.605,
+"target_rate": 0.049,
+"chance_rate": 0.164,
+"first": "2021-11-03",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M15|CISD|E1|S1p|M1_T2": {
+"n": 4,
+"avg_R": -0.135,
+"win_rate": 0.25,
+"target_rate": 0.0,
+"chance_rate": 0.205,
+"first": "2022-08-15",
+"last": "2023-09-13"
+},
+"EURNZD|H4|M15|CISD|E1|S1p|M1_T3": {
+"n": 67,
+"avg_R": 0.16,
+"win_rate": 0.388,
+"target_rate": 0.075,
+"chance_rate": 0.18,
+"first": "2021-11-10",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M15|CISD|E1|S1p|M2_T2": {
+"n": 4,
+"avg_R": -0.262,
+"win_rate": 0.25,
+"target_rate": 0.0,
+"chance_rate": 0.205,
+"first": "2022-08-15",
+"last": "2023-09-13"
+},
+"EURNZD|H4|M15|CISD|E1|S1p|M2_T3": {
+"n": 59,
+"avg_R": -0.102,
+"win_rate": 0.627,
+"target_rate": 0.034,
+"chance_rate": 0.177,
+"first": "2021-11-10",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M15|CISD|E2|S1|M1_T2": {
+"n": 13,
+"avg_R": -0.127,
+"win_rate": 0.154,
+"target_rate": 0.154,
+"chance_rate": 0.188,
+"first": "2022-04-25",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M15|CISD|E2|S1|M1_T3": {
+"n": 33,
+"avg_R": 0.395,
+"win_rate": 0.273,
+"target_rate": 0.091,
+"chance_rate": 0.143,
+"first": "2022-03-07",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M15|CISD|E2|S1|M2_T2": {
+"n": 13,
+"avg_R": -0.137,
+"win_rate": 0.231,
+"target_rate": 0.154,
+"chance_rate": 0.188,
+"first": "2022-04-25",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M15|CISD|E2|S1|M2_T3": {
+"n": 33,
+"avg_R": 0.098,
+"win_rate": 0.485,
+"target_rate": 0.03,
+"chance_rate": 0.143,
+"first": "2022-03-07",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M15|CISD|E2|S1a|M1_T2": {
+"n": 10,
+"avg_R": -0.33,
+"win_rate": 0.1,
+"target_rate": 0.1,
+"chance_rate": 0.189,
+"first": "2022-04-25",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M15|CISD|E2|S1a|M1_T3": {
+"n": 31,
+"avg_R": 0.427,
+"win_rate": 0.29,
+"target_rate": 0.097,
+"chance_rate": 0.144,
+"first": "2022-03-07",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M15|CISD|E2|S1a|M2_T2": {
+"n": 10,
+"avg_R": -0.267,
+"win_rate": 0.2,
+"target_rate": 0.1,
+"chance_rate": 0.189,
+"first": "2022-04-25",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M15|CISD|E2|S1a|M2_T3": {
+"n": 31,
+"avg_R": 0.095,
+"win_rate": 0.484,
+"target_rate": 0.032,
+"chance_rate": 0.144,
+"first": "2022-03-07",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M15|CISD|E2|S1p|M1_T2": {
+"n": 2,
+"avg_R": 1.466,
+"win_rate": 0.5,
+"target_rate": 0.5,
+"chance_rate": 0.189,
+"first": "2023-04-13",
+"last": "2023-05-11"
+},
+"EURNZD|H4|M15|CISD|E2|S1p|M1_T3": {
+"n": 27,
+"avg_R": 0.804,
+"win_rate": 0.407,
+"target_rate": 0.111,
+"chance_rate": 0.162,
+"first": "2022-03-07",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M15|CISD|E2|S1p|M2_T2": {
+"n": 2,
+"avg_R": 0.959,
+"win_rate": 0.5,
+"target_rate": 0.5,
+"chance_rate": 0.189,
+"first": "2023-04-13",
+"last": "2023-05-11"
+},
+"EURNZD|H4|M15|CISD|E2|S1p|M2_T3": {
+"n": 27,
+"avg_R": 0.405,
+"win_rate": 0.63,
+"target_rate": 0.037,
+"chance_rate": 0.162,
+"first": "2022-03-07",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M15|CISD|E2|S2|M1_T1": {
+"n": 21,
+"avg_R": -0.593,
+"win_rate": 0.048,
+"target_rate": 0.048,
+"chance_rate": 0.037,
+"first": "2022-03-07",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M15|CISD|E2|S2|M1_T2": {
+"n": 48,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.069,
+"first": "2022-03-07",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M15|CISD|E2|S2|M1_T3": {
+"n": 52,
+"avg_R": -0.883,
+"win_rate": 0.019,
+"target_rate": 0.0,
+"chance_rate": 0.05,
+"first": "2022-03-07",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M15|CISD|E2|S2|M2_T2": {
+"n": 48,
+"avg_R": -0.87,
+"win_rate": 0.042,
+"target_rate": 0.0,
+"chance_rate": 0.069,
+"first": "2022-03-07",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M15|CISD|E2|S2|M2_T3": {
+"n": 51,
+"avg_R": -0.81,
+"win_rate": 0.098,
+"target_rate": 0.0,
+"chance_rate": 0.049,
+"first": "2022-03-07",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M15|CISD|E3|S1|M1_T2": {
+"n": 19,
+"avg_R": 0.741,
+"win_rate": 0.316,
+"target_rate": 0.316,
+"chance_rate": 0.178,
+"first": "2022-04-21",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M15|CISD|E3|S1|M1_T3": {
+"n": 34,
+"avg_R": 0.219,
+"win_rate": 0.206,
+"target_rate": 0.059,
+"chance_rate": 0.133,
+"first": "2022-03-07",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M15|CISD|E3|S1|M2_T2": {
+"n": 19,
+"avg_R": 0.272,
+"win_rate": 0.368,
+"target_rate": 0.211,
+"chance_rate": 0.178,
+"first": "2022-04-21",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M15|CISD|E3|S1|M2_T3": {
+"n": 34,
+"avg_R": 0.096,
+"win_rate": 0.412,
+"target_rate": 0.029,
+"chance_rate": 0.133,
+"first": "2022-03-07",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M15|CISD|E3|S1a|M1_T2": {
+"n": 16,
+"avg_R": 0.07,
+"win_rate": 0.188,
+"target_rate": 0.188,
+"chance_rate": 0.184,
+"first": "2022-04-21",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M15|CISD|E3|S1a|M1_T3": {
+"n": 34,
+"avg_R": 0.161,
+"win_rate": 0.206,
+"target_rate": 0.059,
+"chance_rate": 0.14,
+"first": "2022-03-07",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M15|CISD|E3|S1a|M2_T2": {
+"n": 16,
+"avg_R": -0.136,
+"win_rate": 0.25,
+"target_rate": 0.125,
+"chance_rate": 0.184,
+"first": "2022-04-21",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M15|CISD|E3|S1a|M2_T3": {
+"n": 34,
+"avg_R": 0.097,
+"win_rate": 0.441,
+"target_rate": 0.029,
+"chance_rate": 0.14,
+"first": "2022-03-07",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M15|CISD|E3|S1p|M1_T2": {
+"n": 7,
+"avg_R": -0.134,
+"win_rate": 0.143,
+"target_rate": 0.143,
+"chance_rate": 0.201,
+"first": "2022-05-03",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M15|CISD|E3|S1p|M1_T3": {
+"n": 29,
+"avg_R": 0.668,
+"win_rate": 0.414,
+"target_rate": 0.069,
+"chance_rate": 0.155,
+"first": "2022-03-07",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M15|CISD|E3|S1p|M2_T2": {
+"n": 7,
+"avg_R": -0.012,
+"win_rate": 0.286,
+"target_rate": 0.143,
+"chance_rate": 0.201,
+"first": "2022-05-03",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M15|CISD|E3|S1p|M2_T3": {
+"n": 29,
+"avg_R": 0.438,
+"win_rate": 0.586,
+"target_rate": 0.034,
+"chance_rate": 0.155,
+"first": "2022-03-07",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M15|CISD|E3|S2|M1_T1": {
+"n": 31,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.03,
+"first": "2022-03-07",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M15|CISD|E3|S2|M1_T2": {
+"n": 50,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.041,
+"first": "2022-03-07",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M15|CISD|E3|S2|M1_T3": {
+"n": 48,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.026,
+"first": "2022-03-07",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M15|CISD|E3|S2|M2_T2": {
+"n": 50,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.041,
+"first": "2022-03-07",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M15|CISD|E3|S2|M2_T3": {
+"n": 47,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.025,
+"first": "2022-03-07",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M15|CISD|E4|S1|M1_T1": {
+"n": 12,
+"avg_R": 0.196,
+"win_rate": 0.25,
+"target_rate": 0.167,
+"chance_rate": 0.089,
+"first": "2022-03-07",
+"last": "2024-10-22"
+},
+"EURNZD|H4|M15|CISD|E4|S1|M1_T2": {
+"n": 34,
+"avg_R": -0.325,
+"win_rate": 0.147,
+"target_rate": 0.118,
+"chance_rate": 0.133,
+"first": "2022-03-07",
+"last": "2024-10-25"
+},
+"EURNZD|H4|M15|CISD|E4|S1|M1_T3": {
+"n": 39,
+"avg_R": -0.485,
+"win_rate": 0.154,
+"target_rate": 0.026,
+"chance_rate": 0.093,
+"first": "2022-01-13",
+"last": "2024-12-23"
+},
+"EURNZD|H4|M15|CISD|E4|S1|M2_T2": {
+"n": 34,
+"avg_R": -0.164,
+"win_rate": 0.235,
+"target_rate": 0.118,
+"chance_rate": 0.133,
+"first": "2022-03-07",
+"last": "2024-10-25"
+},
+"EURNZD|H4|M15|CISD|E4|S1|M2_T3": {
+"n": 39,
+"avg_R": -0.312,
+"win_rate": 0.282,
+"target_rate": 0.0,
+"chance_rate": 0.093,
+"first": "2022-01-13",
+"last": "2024-12-23"
+},
+"EURNZD|H4|M15|CISD|E4|S1a|M1_T1": {
+"n": 8,
+"avg_R": -0.187,
+"win_rate": 0.125,
+"target_rate": 0.125,
+"chance_rate": 0.091,
+"first": "2022-03-07",
+"last": "2024-10-22"
+},
+"EURNZD|H4|M15|CISD|E4|S1a|M1_T2": {
+"n": 31,
+"avg_R": -0.256,
+"win_rate": 0.161,
+"target_rate": 0.129,
+"chance_rate": 0.137,
+"first": "2022-03-07",
+"last": "2024-10-25"
+},
+"EURNZD|H4|M15|CISD|E4|S1a|M1_T3": {
+"n": 39,
+"avg_R": -0.508,
+"win_rate": 0.154,
+"target_rate": 0.026,
+"chance_rate": 0.1,
+"first": "2022-01-13",
+"last": "2024-12-23"
+},
+"EURNZD|H4|M15|CISD|E4|S1a|M2_T2": {
+"n": 31,
+"avg_R": -0.105,
+"win_rate": 0.258,
+"target_rate": 0.129,
+"chance_rate": 0.137,
+"first": "2022-03-07",
+"last": "2024-10-25"
+},
+"EURNZD|H4|M15|CISD|E4|S1a|M2_T3": {
+"n": 39,
+"avg_R": -0.29,
+"win_rate": 0.308,
+"target_rate": 0.0,
+"chance_rate": 0.1,
+"first": "2022-01-13",
+"last": "2024-12-23"
+},
+"EURNZD|H4|M15|CISD|E4|S1p|M1_T1": {
+"n": 2,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.111,
+"first": "2023-05-11",
+"last": "2024-10-22"
+},
+"EURNZD|H4|M15|CISD|E4|S1p|M1_T2": {
+"n": 22,
+"avg_R": -0.642,
+"win_rate": 0.136,
+"target_rate": 0.045,
+"chance_rate": 0.163,
+"first": "2022-03-07",
+"last": "2024-10-22"
+},
+"EURNZD|H4|M15|CISD|E4|S1p|M1_T3": {
+"n": 36,
+"avg_R": -0.176,
+"win_rate": 0.25,
+"target_rate": 0.028,
+"chance_rate": 0.123,
+"first": "2022-01-13",
+"last": "2024-10-25"
+},
+"EURNZD|H4|M15|CISD|E4|S1p|M2_T2": {
+"n": 22,
+"avg_R": -0.445,
+"win_rate": 0.227,
+"target_rate": 0.045,
+"chance_rate": 0.163,
+"first": "2022-03-07",
+"last": "2024-10-22"
+},
+"EURNZD|H4|M15|CISD|E4|S1p|M2_T3": {
+"n": 36,
+"avg_R": -0.049,
+"win_rate": 0.389,
+"target_rate": 0.0,
+"chance_rate": 0.123,
+"first": "2022-01-13",
+"last": "2024-10-25"
+},
+"EURNZD|H4|M15|CISD|E4|S2|M1_T1": {
+"n": 15,
+"avg_R": -0.043,
+"win_rate": 0.2,
+"target_rate": 0.133,
+"chance_rate": 0.079,
+"first": "2022-03-07",
+"last": "2024-10-22"
+},
+"EURNZD|H4|M15|CISD|E4|S2|M1_T2": {
+"n": 38,
+"avg_R": -0.371,
+"win_rate": 0.132,
+"target_rate": 0.105,
+"chance_rate": 0.122,
+"first": "2022-01-13",
+"last": "2024-10-25"
+},
+"EURNZD|H4|M15|CISD|E4|S2|M1_T3": {
+"n": 41,
+"avg_R": -0.63,
+"win_rate": 0.122,
+"target_rate": 0.0,
+"chance_rate": 0.085,
+"first": "2022-01-13",
+"last": "2024-12-23"
+},
+"EURNZD|H4|M15|CISD|E4|S2|M2_T2": {
+"n": 38,
+"avg_R": -0.218,
+"win_rate": 0.211,
+"target_rate": 0.105,
+"chance_rate": 0.122,
+"first": "2022-01-13",
+"last": "2024-10-25"
+},
+"EURNZD|H4|M15|CISD|E4|S2|M2_T3": {
+"n": 41,
+"avg_R": -0.292,
+"win_rate": 0.293,
+"target_rate": 0.0,
+"chance_rate": 0.085,
+"first": "2022-01-13",
+"last": "2024-12-23"
+},
+"EURNZD|H4|M15|CISD|E5|S1|M1_T1": {
+"n": 19,
+"avg_R": 0.004,
+"win_rate": 0.158,
+"target_rate": 0.105,
+"chance_rate": 0.079,
+"first": "2022-04-13",
+"last": "2024-10-22"
+},
+"EURNZD|H4|M15|CISD|E5|S1|M1_T2": {
+"n": 41,
+"avg_R": -0.247,
+"win_rate": 0.146,
+"target_rate": 0.098,
+"chance_rate": 0.115,
+"first": "2021-12-14",
+"last": "2024-12-23"
+},
+"EURNZD|H4|M15|CISD|E5|S1|M1_T3": {
+"n": 43,
+"avg_R": -0.172,
+"win_rate": 0.163,
+"target_rate": 0.047,
+"chance_rate": 0.083,
+"first": "2021-12-14",
+"last": "2024-12-23"
+},
+"EURNZD|H4|M15|CISD|E5|S1|M2_T2": {
+"n": 41,
+"avg_R": -0.164,
+"win_rate": 0.22,
+"target_rate": 0.073,
+"chance_rate": 0.115,
+"first": "2021-12-14",
+"last": "2024-12-23"
+},
+"EURNZD|H4|M15|CISD|E5|S1|M2_T3": {
+"n": 43,
+"avg_R": -0.038,
+"win_rate": 0.326,
+"target_rate": 0.023,
+"chance_rate": 0.083,
+"first": "2021-12-14",
+"last": "2024-12-23"
+},
+"EURNZD|H4|M15|CISD|E5|S1a|M1_T1": {
+"n": 15,
+"avg_R": 0.089,
+"win_rate": 0.2,
+"target_rate": 0.133,
+"chance_rate": 0.085,
+"first": "2022-04-13",
+"last": "2024-10-22"
+},
+"EURNZD|H4|M15|CISD|E5|S1a|M1_T2": {
+"n": 39,
+"avg_R": -0.096,
+"win_rate": 0.154,
+"target_rate": 0.128,
+"chance_rate": 0.125,
+"first": "2021-12-14",
+"last": "2024-10-25"
+},
+"EURNZD|H4|M15|CISD|E5|S1a|M1_T3": {
+"n": 42,
+"avg_R": -0.177,
+"win_rate": 0.19,
+"target_rate": 0.048,
+"chance_rate": 0.089,
+"first": "2021-12-14",
+"last": "2024-12-23"
+},
+"EURNZD|H4|M15|CISD|E5|S1a|M2_T2": {
+"n": 39,
+"avg_R": -0.076,
+"win_rate": 0.231,
+"target_rate": 0.103,
+"chance_rate": 0.125,
+"first": "2021-12-14",
+"last": "2024-10-25"
+},
+"EURNZD|H4|M15|CISD|E5|S1a|M2_T3": {
+"n": 42,
+"avg_R": 0.032,
+"win_rate": 0.381,
+"target_rate": 0.024,
+"chance_rate": 0.089,
+"first": "2021-12-14",
+"last": "2024-12-23"
+},
+"EURNZD|H4|M15|CISD|E5|S1p|M1_T1": {
+"n": 6,
+"avg_R": -0.083,
+"win_rate": 0.167,
+"target_rate": 0.167,
+"chance_rate": 0.107,
+"first": "2022-05-03",
+"last": "2024-10-22"
+},
+"EURNZD|H4|M15|CISD|E5|S1p|M1_T2": {
+"n": 27,
+"avg_R": 0.504,
+"win_rate": 0.333,
+"target_rate": 0.222,
+"chance_rate": 0.151,
+"first": "2021-12-14",
+"last": "2024-10-22"
+},
+"EURNZD|H4|M15|CISD|E5|S1p|M1_T3": {
+"n": 39,
+"avg_R": 0.355,
+"win_rate": 0.359,
+"target_rate": 0.051,
+"chance_rate": 0.114,
+"first": "2021-12-14",
+"last": "2024-12-23"
+},
+"EURNZD|H4|M15|CISD|E5|S1p|M2_T2": {
+"n": 27,
+"avg_R": 0.372,
+"win_rate": 0.37,
+"target_rate": 0.222,
+"chance_rate": 0.151,
+"first": "2021-12-14",
+"last": "2024-10-22"
+},
+"EURNZD|H4|M15|CISD|E5|S1p|M2_T3": {
+"n": 39,
+"avg_R": 0.316,
+"win_rate": 0.487,
+"target_rate": 0.026,
+"chance_rate": 0.114,
+"first": "2021-12-14",
+"last": "2024-12-23"
+},
+"EURNZD|H4|M15|CISD|E5|S2|M1_T1": {
+"n": 24,
+"avg_R": -0.205,
+"win_rate": 0.125,
+"target_rate": 0.083,
+"chance_rate": 0.068,
+"first": "2022-04-13",
+"last": "2024-10-22"
+},
+"EURNZD|H4|M15|CISD|E5|S2|M1_T2": {
+"n": 45,
+"avg_R": -0.167,
+"win_rate": 0.156,
+"target_rate": 0.111,
+"chance_rate": 0.102,
+"first": "2021-12-14",
+"last": "2024-12-23"
+},
+"EURNZD|H4|M15|CISD|E5|S2|M1_T3": {
+"n": 46,
+"avg_R": -0.103,
+"win_rate": 0.152,
+"target_rate": 0.043,
+"chance_rate": 0.074,
+"first": "2021-12-14",
+"last": "2024-12-23"
+},
+"EURNZD|H4|M15|CISD|E5|S2|M2_T2": {
+"n": 45,
+"avg_R": -0.051,
+"win_rate": 0.222,
+"target_rate": 0.111,
+"chance_rate": 0.102,
+"first": "2021-12-14",
+"last": "2024-12-23"
+},
+"EURNZD|H4|M15|CISD|E5|S2|M2_T3": {
+"n": 46,
+"avg_R": 0.084,
+"win_rate": 0.304,
+"target_rate": 0.043,
+"chance_rate": 0.074,
+"first": "2021-12-14",
+"last": "2024-12-23"
+},
+"EURNZD|H4|M15|MSS|E1|S1|M1_T2": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.167,
+"first": "2023-09-13",
+"last": "2023-09-13"
+},
+"EURNZD|H4|M15|MSS|E1|S1|M1_T3": {
+"n": 42,
+"avg_R": 0.041,
+"win_rate": 0.333,
+"target_rate": 0.071,
+"chance_rate": 0.18,
+"first": "2021-11-03",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M15|MSS|E1|S1|M2_T2": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.167,
+"first": "2023-09-13",
+"last": "2023-09-13"
+},
+"EURNZD|H4|M15|MSS|E1|S1|M2_T3": {
+"n": 30,
+"avg_R": -0.181,
+"win_rate": 0.6,
+"target_rate": 0.033,
+"chance_rate": 0.174,
+"first": "2021-11-03",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M15|MSS|E1|S1a|M1_T2": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.173,
+"first": "2023-09-13",
+"last": "2023-09-13"
+},
+"EURNZD|H4|M15|MSS|E1|S1a|M1_T3": {
+"n": 37,
+"avg_R": 0.089,
+"win_rate": 0.351,
+"target_rate": 0.081,
+"chance_rate": 0.179,
+"first": "2021-11-03",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M15|MSS|E1|S1a|M2_T2": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.173,
+"first": "2023-09-13",
+"last": "2023-09-13"
+},
+"EURNZD|H4|M15|MSS|E1|S1a|M2_T3": {
+"n": 27,
+"avg_R": -0.138,
+"win_rate": 0.63,
+"target_rate": 0.037,
+"chance_rate": 0.175,
+"first": "2021-11-03",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M15|MSS|E1|S1p|M1_T2": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.215,
+"first": "2023-09-13",
+"last": "2023-09-13"
+},
+"EURNZD|H4|M15|MSS|E1|S1p|M1_T3": {
+"n": 26,
+"avg_R": 0.146,
+"win_rate": 0.423,
+"target_rate": 0.077,
+"chance_rate": 0.186,
+"first": "2022-02-17",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M15|MSS|E1|S1p|M2_T2": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.215,
+"first": "2023-09-13",
+"last": "2023-09-13"
+},
+"EURNZD|H4|M15|MSS|E1|S1p|M2_T3": {
+"n": 19,
+"avg_R": -0.189,
+"win_rate": 0.579,
+"target_rate": 0.053,
+"chance_rate": 0.184,
+"first": "2022-02-17",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M15|MSS|E2|S1|M1_T2": {
+"n": 4,
+"avg_R": -0.812,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.184,
+"first": "2022-08-15",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M15|MSS|E2|S1|M1_T3": {
+"n": 10,
+"avg_R": 0.784,
+"win_rate": 0.3,
+"target_rate": 0.2,
+"chance_rate": 0.146,
+"first": "2022-04-21",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M15|MSS|E2|S1|M2_T2": {
+"n": 4,
+"avg_R": -0.812,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.184,
+"first": "2022-08-15",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M15|MSS|E2|S1|M2_T3": {
+"n": 10,
+"avg_R": 0.117,
+"win_rate": 0.4,
+"target_rate": 0.1,
+"chance_rate": 0.146,
+"first": "2022-04-21",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M15|MSS|E2|S1a|M1_T2": {
+"n": 3,
+"avg_R": -0.744,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.183,
+"first": "2023-06-02",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M15|MSS|E2|S1a|M1_T3": {
+"n": 10,
+"avg_R": 0.709,
+"win_rate": 0.3,
+"target_rate": 0.2,
+"chance_rate": 0.153,
+"first": "2022-04-21",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M15|MSS|E2|S1a|M2_T2": {
+"n": 3,
+"avg_R": -0.744,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.183,
+"first": "2023-06-02",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M15|MSS|E2|S1a|M2_T3": {
+"n": 10,
+"avg_R": 0.088,
+"win_rate": 0.4,
+"target_rate": 0.1,
+"chance_rate": 0.153,
+"first": "2022-04-21",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M15|MSS|E2|S1p|M1_T3": {
+"n": 8,
+"avg_R": 1.25,
+"win_rate": 0.5,
+"target_rate": 0.25,
+"chance_rate": 0.168,
+"first": "2022-08-15",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M15|MSS|E2|S1p|M2_T3": {
+"n": 8,
+"avg_R": 0.446,
+"win_rate": 0.625,
+"target_rate": 0.125,
+"chance_rate": 0.168,
+"first": "2022-08-15",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M15|MSS|E2|S2|M1_T1": {
+"n": 5,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.045,
+"first": "2022-08-15",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M15|MSS|E2|S2|M1_T2": {
+"n": 14,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.093,
+"first": "2022-04-21",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M15|MSS|E2|S2|M1_T3": {
+"n": 21,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.07,
+"first": "2022-04-21",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M15|MSS|E2|S2|M2_T2": {
+"n": 14,
+"avg_R": -0.896,
+"win_rate": 0.071,
+"target_rate": 0.0,
+"chance_rate": 0.093,
+"first": "2022-04-21",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M15|MSS|E2|S2|M2_T3": {
+"n": 20,
+"avg_R": -0.808,
+"win_rate": 0.15,
+"target_rate": 0.0,
+"chance_rate": 0.071,
+"first": "2022-04-21",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M15|MSS|E3|S1|M1_T2": {
+"n": 8,
+"avg_R": 0.475,
+"win_rate": 0.25,
+"target_rate": 0.25,
+"chance_rate": 0.175,
+"first": "2022-04-21",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M15|MSS|E3|S1|M1_T3": {
+"n": 12,
+"avg_R": 0.846,
+"win_rate": 0.25,
+"target_rate": 0.167,
+"chance_rate": 0.136,
+"first": "2022-04-21",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M15|MSS|E3|S1|M2_T2": {
+"n": 8,
+"avg_R": -0.111,
+"win_rate": 0.25,
+"target_rate": 0.125,
+"chance_rate": 0.175,
+"first": "2022-04-21",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M15|MSS|E3|S1|M2_T3": {
+"n": 12,
+"avg_R": 0.141,
+"win_rate": 0.333,
+"target_rate": 0.083,
+"chance_rate": 0.136,
+"first": "2022-04-21",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M15|MSS|E3|S1a|M1_T2": {
+"n": 7,
+"avg_R": -0.086,
+"win_rate": 0.143,
+"target_rate": 0.143,
+"chance_rate": 0.182,
+"first": "2022-04-21",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M15|MSS|E3|S1a|M1_T3": {
+"n": 12,
+"avg_R": 0.748,
+"win_rate": 0.25,
+"target_rate": 0.167,
+"chance_rate": 0.143,
+"first": "2022-04-21",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M15|MSS|E3|S1a|M2_T2": {
+"n": 7,
+"avg_R": -0.546,
+"win_rate": 0.143,
+"target_rate": 0.0,
+"chance_rate": 0.182,
+"first": "2022-04-21",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M15|MSS|E3|S1a|M2_T3": {
+"n": 12,
+"avg_R": 0.1,
+"win_rate": 0.333,
+"target_rate": 0.083,
+"chance_rate": 0.143,
+"first": "2022-04-21",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M15|MSS|E3|S1p|M1_T2": {
+"n": 3,
+"avg_R": -0.667,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.199,
+"first": "2023-06-02",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M15|MSS|E3|S1p|M1_T3": {
+"n": 10,
+"avg_R": 1.243,
+"win_rate": 0.5,
+"target_rate": 0.2,
+"chance_rate": 0.157,
+"first": "2022-04-21",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M15|MSS|E3|S1p|M2_T2": {
+"n": 3,
+"avg_R": -0.036,
+"win_rate": 0.333,
+"target_rate": 0.0,
+"chance_rate": 0.199,
+"first": "2023-06-02",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M15|MSS|E3|S1p|M2_T3": {
+"n": 10,
+"avg_R": 0.518,
+"win_rate": 0.6,
+"target_rate": 0.1,
+"chance_rate": 0.157,
+"first": "2022-04-21",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M15|MSS|E3|S2|M1_T1": {
+"n": 10,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.039,
+"first": "2022-04-21",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M15|MSS|E3|S2|M1_T2": {
+"n": 17,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.059,
+"first": "2022-04-21",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M15|MSS|E3|S2|M1_T3": {
+"n": 19,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.041,
+"first": "2022-04-21",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M15|MSS|E3|S2|M2_T2": {
+"n": 17,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.059,
+"first": "2022-04-21",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M15|MSS|E3|S2|M2_T3": {
+"n": 18,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.039,
+"first": "2022-04-21",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M15|MSS|E4|S1|M1_T1": {
+"n": 3,
+"avg_R": -0.508,
+"win_rate": 0.333,
+"target_rate": 0.0,
+"chance_rate": 0.104,
+"first": "2023-06-02",
+"last": "2023-07-24"
+},
+"EURNZD|H4|M15|MSS|E4|S1|M1_T2": {
+"n": 9,
+"avg_R": -0.836,
+"win_rate": 0.111,
+"target_rate": 0.0,
+"chance_rate": 0.137,
+"first": "2022-04-21",
+"last": "2024-10-01"
+},
+"EURNZD|H4|M15|MSS|E4|S1|M1_T3": {
+"n": 12,
+"avg_R": -0.351,
+"win_rate": 0.167,
+"target_rate": 0.083,
+"chance_rate": 0.099,
+"first": "2022-04-21",
+"last": "2024-10-01"
+},
+"EURNZD|H4|M15|MSS|E4|S1|M2_T2": {
+"n": 9,
+"avg_R": -0.836,
+"win_rate": 0.111,
+"target_rate": 0.0,
+"chance_rate": 0.137,
+"first": "2022-04-21",
+"last": "2024-10-01"
+},
+"EURNZD|H4|M15|MSS|E4|S1|M2_T3": {
+"n": 12,
+"avg_R": -0.719,
+"win_rate": 0.167,
+"target_rate": 0.0,
+"chance_rate": 0.099,
+"first": "2022-04-21",
+"last": "2024-10-01"
+},
+"EURNZD|H4|M15|MSS|E4|S1a|M1_T1": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.112,
+"first": "2023-07-24",
+"last": "2023-07-24"
+},
+"EURNZD|H4|M15|MSS|E4|S1a|M1_T2": {
+"n": 7,
+"avg_R": -0.796,
+"win_rate": 0.143,
+"target_rate": 0.0,
+"chance_rate": 0.133,
+"first": "2022-04-21",
+"last": "2024-10-01"
+},
+"EURNZD|H4|M15|MSS|E4|S1a|M1_T3": {
+"n": 12,
+"avg_R": -0.384,
+"win_rate": 0.167,
+"target_rate": 0.083,
+"chance_rate": 0.107,
+"first": "2022-04-21",
+"last": "2024-10-01"
+},
+"EURNZD|H4|M15|MSS|E4|S1a|M2_T2": {
+"n": 7,
+"avg_R": -0.796,
+"win_rate": 0.143,
+"target_rate": 0.0,
+"chance_rate": 0.133,
+"first": "2022-04-21",
+"last": "2024-10-01"
+},
+"EURNZD|H4|M15|MSS|E4|S1a|M2_T3": {
+"n": 12,
+"avg_R": -0.728,
+"win_rate": 0.167,
+"target_rate": 0.0,
+"chance_rate": 0.107,
+"first": "2022-04-21",
+"last": "2024-10-01"
+},
+"EURNZD|H4|M15|MSS|E4|S1p|M1_T2": {
+"n": 6,
+"avg_R": -0.571,
+"win_rate": 0.333,
+"target_rate": 0.0,
+"chance_rate": 0.166,
+"first": "2022-04-21",
+"last": "2024-10-01"
+},
+"EURNZD|H4|M15|MSS|E4|S1p|M1_T3": {
+"n": 12,
+"avg_R": -0.278,
+"win_rate": 0.333,
+"target_rate": 0.083,
+"chance_rate": 0.14,
+"first": "2022-04-21",
+"last": "2024-10-01"
+},
+"EURNZD|H4|M15|MSS|E4|S1p|M2_T2": {
+"n": 6,
+"avg_R": -0.485,
+"win_rate": 0.333,
+"target_rate": 0.0,
+"chance_rate": 0.166,
+"first": "2022-04-21",
+"last": "2024-10-01"
+},
+"EURNZD|H4|M15|MSS|E4|S1p|M2_T3": {
+"n": 12,
+"avg_R": -0.33,
+"win_rate": 0.417,
+"target_rate": 0.0,
+"chance_rate": 0.14,
+"first": "2022-04-21",
+"last": "2024-10-01"
+},
+"EURNZD|H4|M15|MSS|E4|S2|M1_T1": {
+"n": 6,
+"avg_R": -0.754,
+"win_rate": 0.167,
+"target_rate": 0.0,
+"chance_rate": 0.084,
+"first": "2022-04-21",
+"last": "2024-08-28"
+},
+"EURNZD|H4|M15|MSS|E4|S2|M1_T2": {
+"n": 10,
+"avg_R": -0.852,
+"win_rate": 0.1,
+"target_rate": 0.0,
+"chance_rate": 0.109,
+"first": "2022-04-21",
+"last": "2024-10-01"
+},
+"EURNZD|H4|M15|MSS|E4|S2|M1_T3": {
+"n": 13,
+"avg_R": -0.886,
+"win_rate": 0.077,
+"target_rate": 0.0,
+"chance_rate": 0.087,
+"first": "2022-04-21",
+"last": "2024-10-01"
+},
+"EURNZD|H4|M15|MSS|E4|S2|M2_T2": {
+"n": 10,
+"avg_R": -0.852,
+"win_rate": 0.1,
+"target_rate": 0.0,
+"chance_rate": 0.109,
+"first": "2022-04-21",
+"last": "2024-10-01"
+},
+"EURNZD|H4|M15|MSS|E4|S2|M2_T3": {
+"n": 13,
+"avg_R": -0.752,
+"win_rate": 0.154,
+"target_rate": 0.0,
+"chance_rate": 0.087,
+"first": "2022-04-21",
+"last": "2024-10-01"
+},
+"EURNZD|H4|M15|MSS|E5|S1|M1_T1": {
+"n": 4,
+"avg_R": -0.489,
+"win_rate": 0.25,
+"target_rate": 0.0,
+"chance_rate": 0.072,
+"first": "2022-08-15",
+"last": "2023-07-24"
+},
+"EURNZD|H4|M15|MSS|E5|S1|M1_T2": {
+"n": 13,
+"avg_R": 0.087,
+"win_rate": 0.231,
+"target_rate": 0.154,
+"chance_rate": 0.118,
+"first": "2022-04-21",
+"last": "2024-10-01"
+},
+"EURNZD|H4|M15|MSS|E5|S1|M1_T3": {
+"n": 15,
+"avg_R": 0.259,
+"win_rate": 0.2,
+"target_rate": 0.133,
+"chance_rate": 0.08,
+"first": "2022-04-21",
+"last": "2024-10-01"
+},
+"EURNZD|H4|M15|MSS|E5|S1|M2_T2": {
+"n": 13,
+"avg_R": -0.286,
+"win_rate": 0.231,
+"target_rate": 0.077,
+"chance_rate": 0.118,
+"first": "2022-04-21",
+"last": "2024-10-01"
+},
+"EURNZD|H4|M15|MSS|E5|S1|M2_T3": {
+"n": 15,
+"avg_R": -0.119,
+"win_rate": 0.333,
+"target_rate": 0.067,
+"chance_rate": 0.08,
+"first": "2022-04-21",
+"last": "2024-10-01"
+},
+"EURNZD|H4|M15|MSS|E5|S1a|M1_T1": {
+"n": 4,
+"avg_R": -0.524,
+"win_rate": 0.25,
+"target_rate": 0.0,
+"chance_rate": 0.082,
+"first": "2022-08-15",
+"last": "2023-07-24"
+},
+"EURNZD|H4|M15|MSS|E5|S1a|M1_T2": {
+"n": 13,
+"avg_R": -0.0,
+"win_rate": 0.231,
+"target_rate": 0.154,
+"chance_rate": 0.131,
+"first": "2022-04-21",
+"last": "2024-10-01"
+},
+"EURNZD|H4|M15|MSS|E5|S1a|M1_T3": {
+"n": 15,
+"avg_R": 0.174,
+"win_rate": 0.2,
+"target_rate": 0.133,
+"chance_rate": 0.089,
+"first": "2022-04-21",
+"last": "2024-10-01"
+},
+"EURNZD|H4|M15|MSS|E5|S1a|M2_T2": {
+"n": 13,
+"avg_R": -0.339,
+"win_rate": 0.231,
+"target_rate": 0.077,
+"chance_rate": 0.131,
+"first": "2022-04-21",
+"last": "2024-10-01"
+},
+"EURNZD|H4|M15|MSS|E5|S1a|M2_T3": {
+"n": 15,
+"avg_R": -0.165,
+"win_rate": 0.333,
+"target_rate": 0.067,
+"chance_rate": 0.089,
+"first": "2022-04-21",
+"last": "2024-10-01"
+},
+"EURNZD|H4|M15|MSS|E5|S1p|M1_T1": {
+"n": 2,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.104,
+"first": "2023-07-12",
+"last": "2023-07-24"
+},
+"EURNZD|H4|M15|MSS|E5|S1p|M1_T2": {
+"n": 8,
+"avg_R": 0.567,
+"win_rate": 0.5,
+"target_rate": 0.25,
+"chance_rate": 0.153,
+"first": "2022-04-21",
+"last": "2024-10-01"
+},
+"EURNZD|H4|M15|MSS|E5|S1p|M1_T3": {
+"n": 15,
+"avg_R": 0.11,
+"win_rate": 0.333,
+"target_rate": 0.133,
+"chance_rate": 0.121,
+"first": "2022-04-21",
+"last": "2024-10-01"
+},
+"EURNZD|H4|M15|MSS|E5|S1p|M2_T2": {
+"n": 8,
+"avg_R": 0.44,
+"win_rate": 0.5,
+"target_rate": 0.25,
+"chance_rate": 0.153,
+"first": "2022-04-21",
+"last": "2024-10-01"
+},
+"EURNZD|H4|M15|MSS|E5|S1p|M2_T3": {
+"n": 15,
+"avg_R": 0.127,
+"win_rate": 0.533,
+"target_rate": 0.067,
+"chance_rate": 0.121,
+"first": "2022-04-21",
+"last": "2024-10-01"
+},
+"EURNZD|H4|M15|MSS|E5|S2|M1_T1": {
+"n": 8,
+"avg_R": -0.745,
+"win_rate": 0.125,
+"target_rate": 0.0,
+"chance_rate": 0.059,
+"first": "2022-04-21",
+"last": "2024-08-28"
+},
+"EURNZD|H4|M15|MSS|E5|S2|M1_T2": {
+"n": 14,
+"avg_R": 0.047,
+"win_rate": 0.214,
+"target_rate": 0.143,
+"chance_rate": 0.092,
+"first": "2022-04-21",
+"last": "2024-10-01"
+},
+"EURNZD|H4|M15|MSS|E5|S2|M1_T3": {
+"n": 16,
+"avg_R": 0.318,
+"win_rate": 0.188,
+"target_rate": 0.125,
+"chance_rate": 0.063,
+"first": "2022-04-21",
+"last": "2024-10-01"
+},
+"EURNZD|H4|M15|MSS|E5|S2|M2_T2": {
+"n": 14,
+"avg_R": -0.116,
+"win_rate": 0.214,
+"target_rate": 0.143,
+"chance_rate": 0.092,
+"first": "2022-04-21",
+"last": "2024-10-01"
+},
+"EURNZD|H4|M15|MSS|E5|S2|M2_T3": {
+"n": 16,
+"avg_R": 0.168,
+"win_rate": 0.312,
+"target_rate": 0.125,
+"chance_rate": 0.063,
+"first": "2022-04-21",
+"last": "2024-10-01"
+},
+"EURNZD|H4|M5|CISD|E1|S1|M1_T2": {
+"n": 20,
+"avg_R": -0.511,
+"win_rate": 0.2,
+"target_rate": 0.05,
+"chance_rate": 0.174,
+"first": "2022-01-17",
+"last": "2024-10-07"
+},
+"EURNZD|H4|M5|CISD|E1|S1|M1_T3": {
+"n": 122,
+"avg_R": -0.144,
+"win_rate": 0.27,
+"target_rate": 0.066,
+"chance_rate": 0.16,
+"first": "2021-11-03",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M5|CISD|E1|S1|M2_T2": {
+"n": 20,
+"avg_R": -0.299,
+"win_rate": 0.35,
+"target_rate": 0.05,
+"chance_rate": 0.174,
+"first": "2022-01-17",
+"last": "2024-10-07"
+},
+"EURNZD|H4|M5|CISD|E1|S1|M2_T3": {
+"n": 110,
+"avg_R": -0.18,
+"win_rate": 0.555,
+"target_rate": 0.045,
+"chance_rate": 0.157,
+"first": "2021-11-03",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M5|CISD|E1|S1a|M1_T2": {
+"n": 18,
+"avg_R": -0.684,
+"win_rate": 0.167,
+"target_rate": 0.0,
+"chance_rate": 0.177,
+"first": "2022-01-17",
+"last": "2024-09-13"
+},
+"EURNZD|H4|M5|CISD|E1|S1a|M1_T3": {
+"n": 117,
+"avg_R": -0.173,
+"win_rate": 0.256,
+"target_rate": 0.068,
+"chance_rate": 0.162,
+"first": "2021-11-03",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M5|CISD|E1|S1a|M2_T2": {
+"n": 18,
+"avg_R": -0.504,
+"win_rate": 0.278,
+"target_rate": 0.0,
+"chance_rate": 0.177,
+"first": "2022-01-17",
+"last": "2024-09-13"
+},
+"EURNZD|H4|M5|CISD|E1|S1a|M2_T3": {
+"n": 106,
+"avg_R": -0.197,
+"win_rate": 0.547,
+"target_rate": 0.047,
+"chance_rate": 0.159,
+"first": "2021-11-03",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M5|CISD|E1|S1p|M1_T2": {
+"n": 6,
+"avg_R": -0.206,
+"win_rate": 0.333,
+"target_rate": 0.0,
+"chance_rate": 0.21,
+"first": "2022-05-25",
+"last": "2023-11-28"
+},
+"EURNZD|H4|M5|CISD|E1|S1p|M1_T3": {
+"n": 85,
+"avg_R": 0.044,
+"win_rate": 0.353,
+"target_rate": 0.071,
+"chance_rate": 0.176,
+"first": "2021-11-10",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M5|CISD|E1|S1p|M2_T2": {
+"n": 6,
+"avg_R": -0.29,
+"win_rate": 0.333,
+"target_rate": 0.0,
+"chance_rate": 0.21,
+"first": "2022-05-25",
+"last": "2023-11-28"
+},
+"EURNZD|H4|M5|CISD|E1|S1p|M2_T3": {
+"n": 78,
+"avg_R": -0.131,
+"win_rate": 0.603,
+"target_rate": 0.038,
+"chance_rate": 0.175,
+"first": "2021-11-10",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M5|CISD|E2|S1|M1_T1": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.096,
+"first": "2023-09-13",
+"last": "2023-09-13"
+},
+"EURNZD|H4|M5|CISD|E2|S1|M1_T2": {
+"n": 21,
+"avg_R": -0.08,
+"win_rate": 0.19,
+"target_rate": 0.143,
+"chance_rate": 0.176,
+"first": "2021-11-11",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M5|CISD|E2|S1|M1_T3": {
+"n": 64,
+"avg_R": -0.234,
+"win_rate": 0.219,
+"target_rate": 0.031,
+"chance_rate": 0.146,
+"first": "2021-11-03",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M5|CISD|E2|S1|M2_T2": {
+"n": 21,
+"avg_R": 0.075,
+"win_rate": 0.333,
+"target_rate": 0.143,
+"chance_rate": 0.176,
+"first": "2021-11-11",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M5|CISD|E2|S1|M2_T3": {
+"n": 64,
+"avg_R": -0.083,
+"win_rate": 0.484,
+"target_rate": 0.016,
+"chance_rate": 0.146,
+"first": "2021-11-03",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M5|CISD|E2|S1a|M1_T2": {
+"n": 18,
+"avg_R": 0.042,
+"win_rate": 0.222,
+"target_rate": 0.167,
+"chance_rate": 0.177,
+"first": "2021-11-11",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M5|CISD|E2|S1a|M1_T3": {
+"n": 63,
+"avg_R": -0.239,
+"win_rate": 0.222,
+"target_rate": 0.032,
+"chance_rate": 0.149,
+"first": "2021-11-03",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M5|CISD|E2|S1a|M2_T2": {
+"n": 18,
+"avg_R": 0.22,
+"win_rate": 0.389,
+"target_rate": 0.167,
+"chance_rate": 0.177,
+"first": "2021-11-11",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M5|CISD|E2|S1a|M2_T3": {
+"n": 63,
+"avg_R": -0.083,
+"win_rate": 0.492,
+"target_rate": 0.016,
+"chance_rate": 0.149,
+"first": "2021-11-03",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M5|CISD|E2|S1p|M1_T2": {
+"n": 5,
+"avg_R": 0.25,
+"win_rate": 0.4,
+"target_rate": 0.2,
+"chance_rate": 0.179,
+"first": "2022-04-25",
+"last": "2023-09-13"
+},
+"EURNZD|H4|M5|CISD|E2|S1p|M1_T3": {
+"n": 49,
+"avg_R": -0.028,
+"win_rate": 0.306,
+"target_rate": 0.02,
+"chance_rate": 0.166,
+"first": "2021-11-03",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M5|CISD|E2|S1p|M2_T2": {
+"n": 5,
+"avg_R": 0.166,
+"win_rate": 0.4,
+"target_rate": 0.2,
+"chance_rate": 0.179,
+"first": "2022-04-25",
+"last": "2023-09-13"
+},
+"EURNZD|H4|M5|CISD|E2|S1p|M2_T3": {
+"n": 49,
+"avg_R": -0.041,
+"win_rate": 0.51,
+"target_rate": 0.0,
+"chance_rate": 0.166,
+"first": "2021-11-03",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M5|CISD|E2|S2|M1_T1": {
+"n": 45,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.035,
+"first": "2021-11-11",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M5|CISD|E2|S2|M1_T2": {
+"n": 99,
+"avg_R": -0.926,
+"win_rate": 0.01,
+"target_rate": 0.01,
+"chance_rate": 0.052,
+"first": "2021-11-03",
+"last": "2024-12-23"
+},
+"EURNZD|H4|M5|CISD|E2|S2|M1_T3": {
+"n": 96,
+"avg_R": -0.855,
+"win_rate": 0.021,
+"target_rate": 0.01,
+"chance_rate": 0.032,
+"first": "2021-11-03",
+"last": "2024-12-23"
+},
+"EURNZD|H4|M5|CISD|E2|S2|M2_T2": {
+"n": 98,
+"avg_R": -0.98,
+"win_rate": 0.01,
+"target_rate": 0.0,
+"chance_rate": 0.052,
+"first": "2021-11-03",
+"last": "2024-12-23"
+},
+"EURNZD|H4|M5|CISD|E2|S2|M2_T3": {
+"n": 93,
+"avg_R": -0.946,
+"win_rate": 0.032,
+"target_rate": 0.0,
+"chance_rate": 0.03,
+"first": "2021-11-03",
+"last": "2024-12-23"
+},
+"EURNZD|H4|M5|CISD|E3|S1|M1_T1": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.088,
+"first": "2023-09-13",
+"last": "2023-09-13"
+},
+"EURNZD|H4|M5|CISD|E3|S1|M1_T2": {
+"n": 28,
+"avg_R": 0.463,
+"win_rate": 0.25,
+"target_rate": 0.25,
+"chance_rate": 0.167,
+"first": "2021-11-11",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M5|CISD|E3|S1|M1_T3": {
+"n": 66,
+"avg_R": -0.09,
+"win_rate": 0.212,
+"target_rate": 0.061,
+"chance_rate": 0.139,
+"first": "2021-11-03",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M5|CISD|E3|S1|M2_T2": {
+"n": 28,
+"avg_R": 0.321,
+"win_rate": 0.393,
+"target_rate": 0.179,
+"chance_rate": 0.167,
+"first": "2021-11-11",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M5|CISD|E3|S1|M2_T3": {
+"n": 66,
+"avg_R": -0.045,
+"win_rate": 0.439,
+"target_rate": 0.03,
+"chance_rate": 0.139,
+"first": "2021-11-03",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M5|CISD|E3|S1a|M1_T1": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.093,
+"first": "2023-09-13",
+"last": "2023-09-13"
+},
+"EURNZD|H4|M5|CISD|E3|S1a|M1_T2": {
+"n": 26,
+"avg_R": 0.322,
+"win_rate": 0.231,
+"target_rate": 0.231,
+"chance_rate": 0.172,
+"first": "2021-11-11",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M5|CISD|E3|S1a|M1_T3": {
+"n": 63,
+"avg_R": -0.217,
+"win_rate": 0.19,
+"target_rate": 0.032,
+"chance_rate": 0.139,
+"first": "2021-11-03",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M5|CISD|E3|S1a|M2_T2": {
+"n": 26,
+"avg_R": 0.148,
+"win_rate": 0.346,
+"target_rate": 0.154,
+"chance_rate": 0.172,
+"first": "2021-11-11",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M5|CISD|E3|S1a|M2_T3": {
+"n": 63,
+"avg_R": -0.1,
+"win_rate": 0.429,
+"target_rate": 0.016,
+"chance_rate": 0.139,
+"first": "2021-11-03",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M5|CISD|E3|S1p|M1_T2": {
+"n": 9,
+"avg_R": 0.627,
+"win_rate": 0.333,
+"target_rate": 0.333,
+"chance_rate": 0.193,
+"first": "2022-04-25",
+"last": "2024-08-07"
+},
+"EURNZD|H4|M5|CISD|E3|S1p|M1_T3": {
+"n": 53,
+"avg_R": 0.033,
+"win_rate": 0.321,
+"target_rate": 0.019,
+"chance_rate": 0.161,
+"first": "2021-11-03",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M5|CISD|E3|S1p|M2_T2": {
+"n": 9,
+"avg_R": 0.322,
+"win_rate": 0.333,
+"target_rate": 0.333,
+"chance_rate": 0.193,
+"first": "2022-04-25",
+"last": "2024-08-07"
+},
+"EURNZD|H4|M5|CISD|E3|S1p|M2_T3": {
+"n": 53,
+"avg_R": 0.038,
+"win_rate": 0.528,
+"target_rate": 0.0,
+"chance_rate": 0.161,
+"first": "2021-11-03",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M5|CISD|E3|S2|M1_T1": {
+"n": 70,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.024,
+"first": "2021-11-11",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M5|CISD|E3|S2|M1_T2": {
+"n": 103,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.031,
+"first": "2021-11-03",
+"last": "2024-12-23"
+},
+"EURNZD|H4|M5|CISD|E3|S2|M1_T3": {
+"n": 95,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.018,
+"first": "2021-11-03",
+"last": "2024-12-23"
+},
+"EURNZD|H4|M5|CISD|E3|S2|M2_T2": {
+"n": 100,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.03,
+"first": "2021-11-03",
+"last": "2024-12-23"
+},
+"EURNZD|H4|M5|CISD|E3|S2|M2_T3": {
+"n": 92,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.017,
+"first": "2021-11-03",
+"last": "2024-12-23"
+},
+"EURNZD|H4|M5|CISD|E4|S1|M1_T1": {
+"n": 35,
+"avg_R": 0.275,
+"win_rate": 0.2,
+"target_rate": 0.171,
+"chance_rate": 0.072,
+"first": "2022-02-15",
+"last": "2024-10-22"
+},
+"EURNZD|H4|M5|CISD|E4|S1|M1_T2": {
+"n": 70,
+"avg_R": -0.464,
+"win_rate": 0.1,
+"target_rate": 0.043,
+"chance_rate": 0.101,
+"first": "2021-11-17",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M5|CISD|E4|S1|M1_T3": {
+"n": 73,
+"avg_R": -0.46,
+"win_rate": 0.096,
+"target_rate": 0.027,
+"chance_rate": 0.075,
+"first": "2021-11-17",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M5|CISD|E4|S1|M2_T2": {
+"n": 70,
+"avg_R": -0.381,
+"win_rate": 0.143,
+"target_rate": 0.029,
+"chance_rate": 0.101,
+"first": "2021-11-17",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M5|CISD|E4|S1|M2_T3": {
+"n": 73,
+"avg_R": -0.348,
+"win_rate": 0.178,
+"target_rate": 0.014,
+"chance_rate": 0.075,
+"first": "2021-11-17",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M5|CISD|E4|S1a|M1_T1": {
+"n": 29,
+"avg_R": 0.1,
+"win_rate": 0.172,
+"target_rate": 0.138,
+"chance_rate": 0.073,
+"first": "2022-04-13",
+"last": "2024-10-22"
+},
+"EURNZD|H4|M5|CISD|E4|S1a|M1_T2": {
+"n": 69,
+"avg_R": -0.494,
+"win_rate": 0.101,
+"target_rate": 0.043,
+"chance_rate": 0.108,
+"first": "2021-11-17",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M5|CISD|E4|S1a|M1_T3": {
+"n": 73,
+"avg_R": -0.496,
+"win_rate": 0.096,
+"target_rate": 0.027,
+"chance_rate": 0.081,
+"first": "2021-11-17",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M5|CISD|E4|S1a|M2_T2": {
+"n": 69,
+"avg_R": -0.327,
+"win_rate": 0.174,
+"target_rate": 0.029,
+"chance_rate": 0.108,
+"first": "2021-11-17",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M5|CISD|E4|S1a|M2_T3": {
+"n": 73,
+"avg_R": -0.304,
+"win_rate": 0.205,
+"target_rate": 0.014,
+"chance_rate": 0.081,
+"first": "2021-11-17",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M5|CISD|E4|S1p|M1_T1": {
+"n": 11,
+"avg_R": 0.117,
+"win_rate": 0.273,
+"target_rate": 0.182,
+"chance_rate": 0.106,
+"first": "2022-05-03",
+"last": "2024-10-22"
+},
+"EURNZD|H4|M5|CISD|E4|S1p|M1_T2": {
+"n": 48,
+"avg_R": 0.367,
+"win_rate": 0.292,
+"target_rate": 0.167,
+"chance_rate": 0.148,
+"first": "2021-12-14",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M5|CISD|E4|S1p|M1_T3": {
+"n": 67,
+"avg_R": 0.086,
+"win_rate": 0.224,
+"target_rate": 0.045,
+"chance_rate": 0.116,
+"first": "2021-11-17",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M5|CISD|E4|S1p|M2_T2": {
+"n": 48,
+"avg_R": 0.366,
+"win_rate": 0.375,
+"target_rate": 0.146,
+"chance_rate": 0.148,
+"first": "2021-12-14",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M5|CISD|E4|S1p|M2_T3": {
+"n": 67,
+"avg_R": 0.155,
+"win_rate": 0.358,
+"target_rate": 0.03,
+"chance_rate": 0.116,
+"first": "2021-11-17",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M5|CISD|E4|S2|M1_T1": {
+"n": 40,
+"avg_R": -0.034,
+"win_rate": 0.15,
+"target_rate": 0.125,
+"chance_rate": 0.065,
+"first": "2022-01-10",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M5|CISD|E4|S2|M1_T2": {
+"n": 75,
+"avg_R": -0.637,
+"win_rate": 0.08,
+"target_rate": 0.027,
+"chance_rate": 0.095,
+"first": "2021-11-17",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M5|CISD|E4|S2|M1_T3": {
+"n": 73,
+"avg_R": -0.657,
+"win_rate": 0.082,
+"target_rate": 0.014,
+"chance_rate": 0.066,
+"first": "2021-11-17",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M5|CISD|E4|S2|M2_T2": {
+"n": 75,
+"avg_R": -0.44,
+"win_rate": 0.133,
+"target_rate": 0.027,
+"chance_rate": 0.095,
+"first": "2021-11-17",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M5|CISD|E4|S2|M2_T3": {
+"n": 73,
+"avg_R": -0.415,
+"win_rate": 0.151,
+"target_rate": 0.014,
+"chance_rate": 0.066,
+"first": "2021-11-17",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M5|CISD|E5|S1|M1_T1": {
+"n": 48,
+"avg_R": -0.582,
+"win_rate": 0.062,
+"target_rate": 0.062,
+"chance_rate": 0.065,
+"first": "2022-02-15",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M5|CISD|E5|S1|M1_T2": {
+"n": 69,
+"avg_R": -0.815,
+"win_rate": 0.043,
+"target_rate": 0.014,
+"chance_rate": 0.08,
+"first": "2021-12-14",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M5|CISD|E5|S1|M1_T3": {
+"n": 65,
+"avg_R": -0.838,
+"win_rate": 0.046,
+"target_rate": 0.015,
+"chance_rate": 0.055,
+"first": "2021-12-14",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M5|CISD|E5|S1|M2_T2": {
+"n": 69,
+"avg_R": -0.721,
+"win_rate": 0.058,
+"target_rate": 0.014,
+"chance_rate": 0.08,
+"first": "2021-12-14",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M5|CISD|E5|S1|M2_T3": {
+"n": 65,
+"avg_R": -0.704,
+"win_rate": 0.092,
+"target_rate": 0.0,
+"chance_rate": 0.055,
+"first": "2021-12-14",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M5|CISD|E5|S1a|M1_T1": {
+"n": 40,
+"avg_R": -0.576,
+"win_rate": 0.05,
+"target_rate": 0.05,
+"chance_rate": 0.067,
+"first": "2022-04-13",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M5|CISD|E5|S1a|M1_T2": {
+"n": 68,
+"avg_R": -0.826,
+"win_rate": 0.044,
+"target_rate": 0.015,
+"chance_rate": 0.087,
+"first": "2021-12-14",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M5|CISD|E5|S1a|M1_T3": {
+"n": 64,
+"avg_R": -0.927,
+"win_rate": 0.031,
+"target_rate": 0.0,
+"chance_rate": 0.059,
+"first": "2021-12-14",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M5|CISD|E5|S1a|M2_T2": {
+"n": 68,
+"avg_R": -0.621,
+"win_rate": 0.088,
+"target_rate": 0.015,
+"chance_rate": 0.087,
+"first": "2021-12-14",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M5|CISD|E5|S1a|M2_T3": {
+"n": 64,
+"avg_R": -0.62,
+"win_rate": 0.109,
+"target_rate": 0.0,
+"chance_rate": 0.059,
+"first": "2021-12-14",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M5|CISD|E5|S1p|M1_T1": {
+"n": 13,
+"avg_R": -0.105,
+"win_rate": 0.154,
+"target_rate": 0.154,
+"chance_rate": 0.099,
+"first": "2022-05-03",
+"last": "2024-10-22"
+},
+"EURNZD|H4|M5|CISD|E5|S1p|M1_T2": {
+"n": 52,
+"avg_R": 0.165,
+"win_rate": 0.212,
+"target_rate": 0.135,
+"chance_rate": 0.137,
+"first": "2021-12-14",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M5|CISD|E5|S1p|M1_T3": {
+"n": 62,
+"avg_R": -0.108,
+"win_rate": 0.161,
+"target_rate": 0.016,
+"chance_rate": 0.101,
+"first": "2021-12-14",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M5|CISD|E5|S1p|M2_T2": {
+"n": 52,
+"avg_R": 0.156,
+"win_rate": 0.269,
+"target_rate": 0.135,
+"chance_rate": 0.137,
+"first": "2021-12-14",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M5|CISD|E5|S1p|M2_T3": {
+"n": 62,
+"avg_R": 0.05,
+"win_rate": 0.29,
+"target_rate": 0.016,
+"chance_rate": 0.101,
+"first": "2021-12-14",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M5|CISD|E5|S2|M1_T1": {
+"n": 54,
+"avg_R": -0.61,
+"win_rate": 0.056,
+"target_rate": 0.056,
+"chance_rate": 0.056,
+"first": "2022-01-10",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M5|CISD|E5|S2|M1_T2": {
+"n": 71,
+"avg_R": -0.709,
+"win_rate": 0.056,
+"target_rate": 0.028,
+"chance_rate": 0.067,
+"first": "2021-12-14",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M5|CISD|E5|S2|M1_T3": {
+"n": 65,
+"avg_R": -0.921,
+"win_rate": 0.031,
+"target_rate": 0.0,
+"chance_rate": 0.045,
+"first": "2021-12-14",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M5|CISD|E5|S2|M2_T2": {
+"n": 71,
+"avg_R": -0.642,
+"win_rate": 0.07,
+"target_rate": 0.028,
+"chance_rate": 0.067,
+"first": "2021-12-14",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M5|CISD|E5|S2|M2_T3": {
+"n": 65,
+"avg_R": -0.713,
+"win_rate": 0.077,
+"target_rate": 0.0,
+"chance_rate": 0.045,
+"first": "2021-12-14",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M5|MSS|E1|S1|M1_T2": {
+"n": 13,
+"avg_R": -0.766,
+"win_rate": 0.154,
+"target_rate": 0.0,
+"chance_rate": 0.184,
+"first": "2022-01-17",
+"last": "2024-10-07"
+},
+"EURNZD|H4|M5|MSS|E1|S1|M1_T3": {
+"n": 90,
+"avg_R": -0.002,
+"win_rate": 0.311,
+"target_rate": 0.078,
+"chance_rate": 0.168,
+"first": "2021-11-03",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M5|MSS|E1|S1|M2_T2": {
+"n": 13,
+"avg_R": -0.362,
+"win_rate": 0.385,
+"target_rate": 0.0,
+"chance_rate": 0.184,
+"first": "2022-01-17",
+"last": "2024-10-07"
+},
+"EURNZD|H4|M5|MSS|E1|S1|M2_T3": {
+"n": 77,
+"avg_R": -0.192,
+"win_rate": 0.571,
+"target_rate": 0.039,
+"chance_rate": 0.163,
+"first": "2021-11-03",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M5|MSS|E1|S1a|M1_T2": {
+"n": 11,
+"avg_R": -0.725,
+"win_rate": 0.182,
+"target_rate": 0.0,
+"chance_rate": 0.186,
+"first": "2022-01-17",
+"last": "2023-09-13"
+},
+"EURNZD|H4|M5|MSS|E1|S1a|M1_T3": {
+"n": 85,
+"avg_R": -0.029,
+"win_rate": 0.294,
+"target_rate": 0.082,
+"chance_rate": 0.169,
+"first": "2021-11-03",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M5|MSS|E1|S1a|M2_T2": {
+"n": 11,
+"avg_R": -0.416,
+"win_rate": 0.364,
+"target_rate": 0.0,
+"chance_rate": 0.186,
+"first": "2022-01-17",
+"last": "2023-09-13"
+},
+"EURNZD|H4|M5|MSS|E1|S1a|M2_T3": {
+"n": 73,
+"avg_R": -0.213,
+"win_rate": 0.562,
+"target_rate": 0.041,
+"chance_rate": 0.164,
+"first": "2021-11-03",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M5|MSS|E1|S1p|M1_T2": {
+"n": 4,
+"avg_R": 0.191,
+"win_rate": 0.5,
+"target_rate": 0.0,
+"chance_rate": 0.212,
+"first": "2022-05-25",
+"last": "2023-09-13"
+},
+"EURNZD|H4|M5|MSS|E1|S1p|M1_T3": {
+"n": 63,
+"avg_R": 0.183,
+"win_rate": 0.397,
+"target_rate": 0.063,
+"chance_rate": 0.182,
+"first": "2021-11-10",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M5|MSS|E1|S1p|M2_T2": {
+"n": 4,
+"avg_R": 0.065,
+"win_rate": 0.5,
+"target_rate": 0.0,
+"chance_rate": 0.212,
+"first": "2022-05-25",
+"last": "2023-09-13"
+},
+"EURNZD|H4|M5|MSS|E1|S1p|M2_T3": {
+"n": 55,
+"avg_R": -0.132,
+"win_rate": 0.636,
+"target_rate": 0.018,
+"chance_rate": 0.179,
+"first": "2021-11-10",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M5|MSS|E2|S1|M1_T1": {
+"n": 2,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.1,
+"first": "2023-07-24",
+"last": "2023-09-13"
+},
+"EURNZD|H4|M5|MSS|E2|S1|M1_T2": {
+"n": 19,
+"avg_R": -0.399,
+"win_rate": 0.158,
+"target_rate": 0.105,
+"chance_rate": 0.176,
+"first": "2021-11-11",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M5|MSS|E2|S1|M1_T3": {
+"n": 51,
+"avg_R": -0.123,
+"win_rate": 0.235,
+"target_rate": 0.039,
+"chance_rate": 0.147,
+"first": "2021-11-03",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M5|MSS|E2|S1|M2_T2": {
+"n": 19,
+"avg_R": -0.139,
+"win_rate": 0.316,
+"target_rate": 0.105,
+"chance_rate": 0.176,
+"first": "2021-11-11",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M5|MSS|E2|S1|M2_T3": {
+"n": 51,
+"avg_R": 0.014,
+"win_rate": 0.529,
+"target_rate": 0.02,
+"chance_rate": 0.147,
+"first": "2021-11-03",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M5|MSS|E2|S1a|M1_T1": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.108,
+"first": "2023-07-24",
+"last": "2023-07-24"
+},
+"EURNZD|H4|M5|MSS|E2|S1a|M1_T2": {
+"n": 16,
+"avg_R": -0.3,
+"win_rate": 0.188,
+"target_rate": 0.125,
+"chance_rate": 0.176,
+"first": "2021-11-11",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M5|MSS|E2|S1a|M1_T3": {
+"n": 50,
+"avg_R": -0.125,
+"win_rate": 0.24,
+"target_rate": 0.04,
+"chance_rate": 0.15,
+"first": "2021-11-03",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M5|MSS|E2|S1a|M2_T2": {
+"n": 16,
+"avg_R": -0.001,
+"win_rate": 0.375,
+"target_rate": 0.125,
+"chance_rate": 0.176,
+"first": "2021-11-11",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M5|MSS|E2|S1a|M2_T3": {
+"n": 50,
+"avg_R": 0.019,
+"win_rate": 0.54,
+"target_rate": 0.02,
+"chance_rate": 0.15,
+"first": "2021-11-03",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M5|MSS|E2|S1p|M1_T2": {
+"n": 4,
+"avg_R": -0.629,
+"win_rate": 0.25,
+"target_rate": 0.0,
+"chance_rate": 0.161,
+"first": "2022-04-25",
+"last": "2023-09-13"
+},
+"EURNZD|H4|M5|MSS|E2|S1p|M1_T3": {
+"n": 38,
+"avg_R": 0.157,
+"win_rate": 0.342,
+"target_rate": 0.026,
+"chance_rate": 0.165,
+"first": "2021-11-03",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M5|MSS|E2|S1p|M2_T2": {
+"n": 4,
+"avg_R": -0.49,
+"win_rate": 0.25,
+"target_rate": 0.0,
+"chance_rate": 0.161,
+"first": "2022-04-25",
+"last": "2023-09-13"
+},
+"EURNZD|H4|M5|MSS|E2|S1p|M2_T3": {
+"n": 38,
+"avg_R": 0.073,
+"win_rate": 0.553,
+"target_rate": 0.0,
+"chance_rate": 0.165,
+"first": "2021-11-03",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M5|MSS|E2|S2|M1_T1": {
+"n": 38,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.036,
+"first": "2021-11-11",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M5|MSS|E2|S2|M1_T2": {
+"n": 79,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.05,
+"first": "2021-11-03",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M5|MSS|E2|S2|M1_T3": {
+"n": 78,
+"avg_R": -0.922,
+"win_rate": 0.013,
+"target_rate": 0.0,
+"chance_rate": 0.033,
+"first": "2021-11-03",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M5|MSS|E2|S2|M2_T2": {
+"n": 77,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.05,
+"first": "2021-11-03",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M5|MSS|E2|S2|M2_T3": {
+"n": 73,
+"avg_R": -0.958,
+"win_rate": 0.027,
+"target_rate": 0.0,
+"chance_rate": 0.031,
+"first": "2021-11-03",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M5|MSS|E3|S1|M1_T1": {
+"n": 2,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.08,
+"first": "2023-07-24",
+"last": "2023-09-13"
+},
+"EURNZD|H4|M5|MSS|E3|S1|M1_T2": {
+"n": 25,
+"avg_R": 0.253,
+"win_rate": 0.24,
+"target_rate": 0.24,
+"chance_rate": 0.167,
+"first": "2021-11-11",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M5|MSS|E3|S1|M1_T3": {
+"n": 53,
+"avg_R": 0.046,
+"win_rate": 0.226,
+"target_rate": 0.075,
+"chance_rate": 0.139,
+"first": "2021-11-03",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M5|MSS|E3|S1|M2_T2": {
+"n": 25,
+"avg_R": 0.175,
+"win_rate": 0.4,
+"target_rate": 0.16,
+"chance_rate": 0.167,
+"first": "2021-11-11",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M5|MSS|E3|S1|M2_T3": {
+"n": 53,
+"avg_R": 0.05,
+"win_rate": 0.472,
+"target_rate": 0.038,
+"chance_rate": 0.139,
+"first": "2021-11-03",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M5|MSS|E3|S1a|M1_T1": {
+"n": 2,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.085,
+"first": "2023-07-24",
+"last": "2023-09-13"
+},
+"EURNZD|H4|M5|MSS|E3|S1a|M1_T2": {
+"n": 23,
+"avg_R": 0.097,
+"win_rate": 0.217,
+"target_rate": 0.217,
+"chance_rate": 0.171,
+"first": "2021-11-11",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M5|MSS|E3|S1a|M1_T3": {
+"n": 50,
+"avg_R": -0.103,
+"win_rate": 0.2,
+"target_rate": 0.04,
+"chance_rate": 0.139,
+"first": "2021-11-03",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M5|MSS|E3|S1a|M2_T2": {
+"n": 23,
+"avg_R": -0.017,
+"win_rate": 0.348,
+"target_rate": 0.13,
+"chance_rate": 0.171,
+"first": "2021-11-11",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M5|MSS|E3|S1a|M2_T3": {
+"n": 50,
+"avg_R": -0.01,
+"win_rate": 0.46,
+"target_rate": 0.02,
+"chance_rate": 0.139,
+"first": "2021-11-03",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M5|MSS|E3|S1p|M1_T1": {
+"n": 1,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.108,
+"first": "2023-07-24",
+"last": "2023-07-24"
+},
+"EURNZD|H4|M5|MSS|E3|S1p|M1_T2": {
+"n": 7,
+"avg_R": -0.376,
+"win_rate": 0.143,
+"target_rate": 0.143,
+"chance_rate": 0.183,
+"first": "2022-04-25",
+"last": "2024-08-07"
+},
+"EURNZD|H4|M5|MSS|E3|S1p|M1_T3": {
+"n": 42,
+"avg_R": 0.212,
+"win_rate": 0.357,
+"target_rate": 0.024,
+"chance_rate": 0.161,
+"first": "2021-11-03",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M5|MSS|E3|S1p|M2_T2": {
+"n": 7,
+"avg_R": -0.477,
+"win_rate": 0.143,
+"target_rate": 0.143,
+"chance_rate": 0.183,
+"first": "2022-04-25",
+"last": "2024-08-07"
+},
+"EURNZD|H4|M5|MSS|E3|S1p|M2_T3": {
+"n": 42,
+"avg_R": 0.155,
+"win_rate": 0.571,
+"target_rate": 0.0,
+"chance_rate": 0.161,
+"first": "2021-11-03",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M5|MSS|E3|S2|M1_T1": {
+"n": 61,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.025,
+"first": "2021-11-10",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M5|MSS|E3|S2|M1_T2": {
+"n": 82,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.031,
+"first": "2021-11-03",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M5|MSS|E3|S2|M1_T3": {
+"n": 75,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.019,
+"first": "2021-11-03",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M5|MSS|E3|S2|M2_T2": {
+"n": 80,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.03,
+"first": "2021-11-03",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M5|MSS|E3|S2|M2_T3": {
+"n": 73,
+"avg_R": -1.0,
+"win_rate": 0.0,
+"target_rate": 0.0,
+"chance_rate": 0.018,
+"first": "2021-11-03",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M5|MSS|E4|S1|M1_T1": {
+"n": 27,
+"avg_R": 0.216,
+"win_rate": 0.222,
+"target_rate": 0.185,
+"chance_rate": 0.074,
+"first": "2022-02-15",
+"last": "2024-10-22"
+},
+"EURNZD|H4|M5|MSS|E4|S1|M1_T2": {
+"n": 51,
+"avg_R": -0.308,
+"win_rate": 0.118,
+"target_rate": 0.059,
+"chance_rate": 0.099,
+"first": "2021-12-14",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M5|MSS|E4|S1|M1_T3": {
+"n": 51,
+"avg_R": -0.383,
+"win_rate": 0.098,
+"target_rate": 0.02,
+"chance_rate": 0.074,
+"first": "2021-12-14",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M5|MSS|E4|S1|M2_T2": {
+"n": 51,
+"avg_R": -0.38,
+"win_rate": 0.137,
+"target_rate": 0.039,
+"chance_rate": 0.099,
+"first": "2021-12-14",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M5|MSS|E4|S1|M2_T3": {
+"n": 51,
+"avg_R": -0.418,
+"win_rate": 0.157,
+"target_rate": 0.0,
+"chance_rate": 0.074,
+"first": "2021-12-14",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M5|MSS|E4|S1a|M1_T1": {
+"n": 23,
+"avg_R": -0.094,
+"win_rate": 0.174,
+"target_rate": 0.13,
+"chance_rate": 0.075,
+"first": "2022-04-13",
+"last": "2024-10-22"
+},
+"EURNZD|H4|M5|MSS|E4|S1a|M1_T2": {
+"n": 50,
+"avg_R": -0.345,
+"win_rate": 0.12,
+"target_rate": 0.06,
+"chance_rate": 0.105,
+"first": "2021-12-14",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M5|MSS|E4|S1a|M1_T3": {
+"n": 51,
+"avg_R": -0.429,
+"win_rate": 0.098,
+"target_rate": 0.02,
+"chance_rate": 0.08,
+"first": "2021-12-14",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M5|MSS|E4|S1a|M2_T2": {
+"n": 50,
+"avg_R": -0.292,
+"win_rate": 0.18,
+"target_rate": 0.04,
+"chance_rate": 0.105,
+"first": "2021-12-14",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M5|MSS|E4|S1a|M2_T3": {
+"n": 51,
+"avg_R": -0.34,
+"win_rate": 0.196,
+"target_rate": 0.0,
+"chance_rate": 0.08,
+"first": "2021-12-14",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M5|MSS|E4|S1p|M1_T1": {
+"n": 9,
+"avg_R": -0.246,
+"win_rate": 0.222,
+"target_rate": 0.111,
+"chance_rate": 0.107,
+"first": "2022-12-23",
+"last": "2024-10-22"
+},
+"EURNZD|H4|M5|MSS|E4|S1p|M1_T2": {
+"n": 38,
+"avg_R": 0.676,
+"win_rate": 0.342,
+"target_rate": 0.211,
+"chance_rate": 0.146,
+"first": "2021-12-14",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M5|MSS|E4|S1p|M1_T3": {
+"n": 47,
+"avg_R": 0.287,
+"win_rate": 0.255,
+"target_rate": 0.021,
+"chance_rate": 0.114,
+"first": "2021-12-14",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M5|MSS|E4|S1p|M2_T2": {
+"n": 38,
+"avg_R": 0.51,
+"win_rate": 0.395,
+"target_rate": 0.184,
+"chance_rate": 0.146,
+"first": "2021-12-14",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M5|MSS|E4|S1p|M2_T3": {
+"n": 47,
+"avg_R": 0.238,
+"win_rate": 0.362,
+"target_rate": 0.0,
+"chance_rate": 0.114,
+"first": "2021-12-14",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M5|MSS|E4|S2|M1_T1": {
+"n": 30,
+"avg_R": -0.105,
+"win_rate": 0.167,
+"target_rate": 0.133,
+"chance_rate": 0.068,
+"first": "2022-02-15",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M5|MSS|E4|S2|M1_T2": {
+"n": 54,
+"avg_R": -0.539,
+"win_rate": 0.093,
+"target_rate": 0.037,
+"chance_rate": 0.093,
+"first": "2021-12-14",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M5|MSS|E4|S2|M1_T3": {
+"n": 51,
+"avg_R": -0.666,
+"win_rate": 0.078,
+"target_rate": 0.0,
+"chance_rate": 0.065,
+"first": "2021-12-14",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M5|MSS|E4|S2|M2_T2": {
+"n": 54,
+"avg_R": -0.479,
+"win_rate": 0.111,
+"target_rate": 0.037,
+"chance_rate": 0.093,
+"first": "2021-12-14",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M5|MSS|E4|S2|M2_T3": {
+"n": 51,
+"avg_R": -0.516,
+"win_rate": 0.118,
+"target_rate": 0.0,
+"chance_rate": 0.065,
+"first": "2021-12-14",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M5|MSS|E5|S1|M1_T1": {
+"n": 38,
+"avg_R": -0.473,
+"win_rate": 0.079,
+"target_rate": 0.079,
+"chance_rate": 0.064,
+"first": "2022-02-15",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M5|MSS|E5|S1|M1_T2": {
+"n": 51,
+"avg_R": -0.749,
+"win_rate": 0.059,
+"target_rate": 0.02,
+"chance_rate": 0.079,
+"first": "2021-12-14",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M5|MSS|E5|S1|M1_T3": {
+"n": 47,
+"avg_R": -0.892,
+"win_rate": 0.043,
+"target_rate": 0.0,
+"chance_rate": 0.055,
+"first": "2021-12-14",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M5|MSS|E5|S1|M2_T2": {
+"n": 51,
+"avg_R": -0.623,
+"win_rate": 0.078,
+"target_rate": 0.02,
+"chance_rate": 0.079,
+"first": "2021-12-14",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M5|MSS|E5|S1|M2_T3": {
+"n": 47,
+"avg_R": -0.625,
+"win_rate": 0.106,
+"target_rate": 0.0,
+"chance_rate": 0.055,
+"first": "2021-12-14",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M5|MSS|E5|S1a|M1_T1": {
+"n": 32,
+"avg_R": -0.469,
+"win_rate": 0.062,
+"target_rate": 0.062,
+"chance_rate": 0.066,
+"first": "2022-04-13",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M5|MSS|E5|S1a|M1_T2": {
+"n": 50,
+"avg_R": -0.763,
+"win_rate": 0.06,
+"target_rate": 0.02,
+"chance_rate": 0.085,
+"first": "2021-12-14",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M5|MSS|E5|S1a|M1_T3": {
+"n": 47,
+"avg_R": -0.9,
+"win_rate": 0.043,
+"target_rate": 0.0,
+"chance_rate": 0.061,
+"first": "2021-12-14",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M5|MSS|E5|S1a|M2_T2": {
+"n": 50,
+"avg_R": -0.485,
+"win_rate": 0.12,
+"target_rate": 0.02,
+"chance_rate": 0.085,
+"first": "2021-12-14",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M5|MSS|E5|S1a|M2_T3": {
+"n": 47,
+"avg_R": -0.483,
+"win_rate": 0.149,
+"target_rate": 0.0,
+"chance_rate": 0.061,
+"first": "2021-12-14",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M5|MSS|E5|S1p|M1_T1": {
+"n": 12,
+"avg_R": -0.03,
+"win_rate": 0.167,
+"target_rate": 0.167,
+"chance_rate": 0.101,
+"first": "2022-06-01",
+"last": "2024-10-22"
+},
+"EURNZD|H4|M5|MSS|E5|S1p|M1_T2": {
+"n": 40,
+"avg_R": 0.386,
+"win_rate": 0.25,
+"target_rate": 0.15,
+"chance_rate": 0.133,
+"first": "2021-12-14",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M5|MSS|E5|S1p|M1_T3": {
+"n": 46,
+"avg_R": 0.026,
+"win_rate": 0.196,
+"target_rate": 0.0,
+"chance_rate": 0.102,
+"first": "2021-12-14",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M5|MSS|E5|S1p|M2_T2": {
+"n": 40,
+"avg_R": 0.33,
+"win_rate": 0.3,
+"target_rate": 0.15,
+"chance_rate": 0.133,
+"first": "2021-12-14",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M5|MSS|E5|S1p|M2_T3": {
+"n": 46,
+"avg_R": 0.233,
+"win_rate": 0.348,
+"target_rate": 0.0,
+"chance_rate": 0.102,
+"first": "2021-12-14",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M5|MSS|E5|S2|M1_T1": {
+"n": 41,
+"avg_R": -0.487,
+"win_rate": 0.073,
+"target_rate": 0.073,
+"chance_rate": 0.058,
+"first": "2022-01-13",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M5|MSS|E5|S2|M1_T2": {
+"n": 52,
+"avg_R": -0.753,
+"win_rate": 0.058,
+"target_rate": 0.019,
+"chance_rate": 0.068,
+"first": "2021-12-14",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M5|MSS|E5|S2|M1_T3": {
+"n": 47,
+"avg_R": -0.89,
+"win_rate": 0.043,
+"target_rate": 0.0,
+"chance_rate": 0.046,
+"first": "2021-12-14",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M5|MSS|E5|S2|M2_T2": {
+"n": 52,
+"avg_R": -0.62,
+"win_rate": 0.077,
+"target_rate": 0.019,
+"chance_rate": 0.068,
+"first": "2021-12-14",
+"last": "2024-12-12"
+},
+"EURNZD|H4|M5|MSS|E5|S2|M2_T3": {
+"n": 47,
+"avg_R": -0.651,
+"win_rate": 0.085,
+"target_rate": 0.0,
+"chance_rate": 0.046,
+"first": "2021-12-14",
+"last": "2024-12-12"
 },
 "EURUSD|D1|H1|CISD|E1|S1|M1_T3": {
 "n": 2,

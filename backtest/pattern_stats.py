@@ -33,8 +33,8 @@ def key(row) -> str:
 
 def main() -> int:
     parts = []
-    files = [ROOT / "backtest" / "out" / f"trades_{per}{x}.csv" for per in ("design", "check") for x in ("", "_extra")]
-    for f in files:                                   # _extra: live pairs added 28 Nov 2026 (EUR/USD, USD/CHF, ...)
+    files = [ROOT / "backtest" / "out" / f"trades_{per}{x}.csv" for per in ("design", "check") for x in ("", "_extra", "_extra2")]
+    for f in files:                                   # _extra: live pairs added 28 Nov 2026 (EUR/USD, USD/CHF, ...)  _extra2: EUR/NZD, EUR/CAD (29 Nov)
         if not f.exists():
             continue
         d = pd.read_csv(f, low_memory=False, parse_dates=["decision_time"])

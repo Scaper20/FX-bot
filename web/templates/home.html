@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "_macros.html" import summary_card, dir_pill with context %}
+{% from "_macros.html" import summary_card, dir_pill, watch_pill with context %}
 {% block content %}
 {% if pinfo %}
 <section class="note" style="margin-bottom:12px" aria-label="Prop account">
@@ -21,6 +21,10 @@
       · data credits today {{ credits }}/{{ settings.daily_credit_limit }} ({{ calls }} per scan)
     </span>
   </form>
+  {% set wl = pairs | select('in', watch_pairs) | list %}
+  {% if wl %}<details class="small" style="margin-top:8px"><summary><span class="pill warn">⚠ watch closely</span> {% for pr in wl %}{{ pair_name(pr) }}{{ ', ' if not loop.last }}{% endfor %}: added on your decision, did not pass their prop-plan test</summary>
+    <ul>{% for pr in wl %}<li><b>{{ pair_name(pr) }}</b>: {{ watch_pairs[pr] }}</li>{% endfor %}</ul>
+    <p class="muted">The flag records a test result, not a prediction. The live record on Performance is what counts.</p></details>{% endif %}
   {% if last_any and not last_any.ok %}<p class="flash error small">Last scan attempt failed: {{ last_any.message }}</p>{% endif %}
   {% if d.last and d.last.result and d.last.result.errors %}<p class="flash error small">{{ d.last.result.errors | join('; ') }}</p>{% endif %}
 </section>
@@ -55,7 +59,7 @@
 {% if d.armed %}
 <ul class="card list">
 {% for a in d.armed %}
-  <li><b>{{ a.pair }}</b> {{ dir_pill(a.direction) }} <span class="pill">{{ a.range_tf }} range {{ loc(a.range_open, '%a %H:%M') }}, sweep on candle +{{ a.k }}</span><br>
+  <li><b>{{ a.pair }}</b>{{ watch_pill(a.pair) }} {{ dir_pill(a.direction) }} <span class="pill">{{ a.range_tf }} range {{ loc(a.range_open, '%a %H:%M') }}, sweep on candle +{{ a.k }}</span><br>
     Range <span class="mono">{{ price(a.pair, a.range_low) }} – {{ price(a.pair, a.range_high) }}</span>, swept to <span class="mono">{{ price(a.pair, a.sweep_extreme) }}</span>.
     <span class="muted">Waiting for a CISD or MSS until {{ loc(a.window_end) }}.</span></li>
 {% endfor %}
@@ -67,7 +71,7 @@
 <ul class="card list">
 {% for w in d.watch %}
   {% set lvl = w.range_high if w.direction == 'short' else w.range_low %}
-  <li><b>{{ w.pair }}</b> {{ dir_pill(w.direction) }} <span class="pill">{{ w.range_tf }}{% if w.k == 2 %}, second candle{% endif %}</span><br>
+  <li><b>{{ w.pair }}</b>{{ watch_pill(w.pair) }} {{ dir_pill(w.direction) }} <span class="pill">{{ w.range_tf }}{% if w.k == 2 %}, second candle{% endif %}</span><br>
     The forming {{ w.range_tf }} candle went {{ 'above' if w.direction == 'short' else 'below' }} the previous {{ 'high' if w.direction == 'short' else 'low' }}
     <span class="mono">{{ price(w.pair, lvl) }}</span> (to <span class="mono">{{ price(w.pair, w.extreme) }}</span>).
     Price now <span class="mono">{{ price(w.pair, w.price) }}</span>, {{ '<b>back inside its body</b>' | safe if w.back_inside else 'not back inside its body yet' }}.
@@ -85,7 +89,7 @@
 {% if ws %}
 <ul class="card list">
 {% for w in ws %}
-  <li><b>{{ w.pair }}</b> <span class="pill strat">{{ strategies[w.strategy].name }}</span> {% if w.direction %}{{ dir_pill(w.direction) }}{% endif %}
+  <li><b>{{ w.pair }}</b>{{ watch_pill(w.pair) }} <span class="pill strat">{{ strategies[w.strategy].name }}</span> {% if w.direction %}{{ dir_pill(w.direction) }}{% endif %}
     <span class="pill">{{ w.bias }}</span><br>
     <span class="pill {{ 'warn' if w.beyond_now else '' }}">Step {{ w.step }} of {{ w.steps }}: {{ w.title }}</span>
     {{ w.text }}

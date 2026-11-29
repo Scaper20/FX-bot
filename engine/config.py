@@ -24,13 +24,31 @@ LIVE_PAIRS = {
     # 28 Nov 2026, Ore: add GBP/AUD and AUD/JPY (spec v34 interim). Spreads assumed (2.5 / 2.0 pips) until Ore gives his.
     "GBPAUD": {"spread": 0.00025, "pip": 0.0001, "file": "data/td/gbpaud-m5.csv.gz"},
     "AUDJPY": {"spread": 0.020, "pip": 0.01, "file": "data/td/audjpy-m5.csv.gz"},
+    # 29 Nov 2026, Ore: add EUR/NZD and EUR/CAD (spec v34 did not select them). Spreads assumed (3.5 / 2.5 pips).
+    "EURNZD": {"spread": 0.00035, "pip": 0.0001, "file": "data/td/eurnzd-m5.csv.gz"},
+    "EURCAD": {"spread": 0.00025, "pip": 0.0001, "file": "data/td/eurcad-m5.csv.gz"},
 }
 PAID_PLAN_PAIRS = {
     "XAGUSD": {"spread": 0.025, "pip": 0.01, "file": "data/xagusd-m1-bid-2021-11-01-2026-11-19.zip"},
 }
 NAMES = {"GBPUSD": "GBP/USD", "XAUUSD": "Gold", "EURUSD": "EUR/USD", "XAGUSD": "Silver", "USDCHF": "USD/CHF",
-         "GBPAUD": "GBP/AUD", "AUDJPY": "AUD/JPY"}
+         "GBPAUD": "GBP/AUD", "AUDJPY": "AUD/JPY", "EURNZD": "EUR/NZD", "EURCAD": "EUR/CAD"}
 METALS = ("XAU", "XAG", "XPT")
+
+# Pairs to watch closely (Ore, 29 Nov 2026): live pairs added on Ore's decision that did NOT pass their
+# pre-registered prop-plan test. Fact only, not a prediction; the live record decides. GBP/AUD passed v34.
+WATCH_PAIRS = {
+    "EURUSD": "Did not pass spec v32: adding it to the prop plan raised the pass rate (31.9% to 36.3%) but lowered "
+              "the funded payout ($170 to $166). Added on your decision.",
+    "USDCHF": "Did not pass spec v33: its own trades made +11.5R, but adding it lowered the prop pass rate "
+              "(36.3% to 25.5%). Added on your decision.",
+    "AUDJPY": "Did not pass spec v34: its own trades made +11.0R, but adding it lowered the prop pass rate "
+              "(25.5% to 21.6%). Added on your decision.",
+    "EURNZD": "Did not pass spec v34: its own trades made +13.5R, but adding it lowered the prop pass rate "
+              "(25.5% to 19.1%). Added on your decision.",
+    "EURCAD": "Did not pass spec v34: its own trades made +13.2R, but adding it lowered the prop pass rate "
+              "(25.5% to 23.5%). Added on your decision.",
+}
 
 
 def pair_name(pair: str) -> str:
@@ -91,6 +109,10 @@ def usd_rates_from_prices(px: dict) -> dict:
         r["AUD"] = r["GBP"] / px["GBPAUD"]
     if r.get("AUD") and px.get("AUDJPY"):
         r["JPY"] = r["AUD"] / px["AUDJPY"]
+    if r.get("EUR") and px.get("EURNZD"):
+        r["NZD"] = r["EUR"] / px["EURNZD"]
+    if r.get("EUR") and px.get("EURCAD"):
+        r["CAD"] = r["EUR"] / px["EURCAD"]
     return {k: float(v) for k, v in r.items()}
 
 
