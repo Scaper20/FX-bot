@@ -27,6 +27,9 @@ DEFAULTS = {
     "strategies": ["ore_poi", "irl_erl"],
     "news_min": 2,                       # no opening or closing within this many minutes of high-impact news
     "reset": "22:00 London",
+    # risk plan switch (spec v35, 29 Nov 2026): a preset sets the account rules, risk and protection rules at once
+    "risk_plan": "1s_fast", "account": "1step", "phase": "1",
+    "halve": False, "taper": False, "max_open": 0, "static_max": False,
     # tracker (Ore types these in on the Prop page)
     "balance": 5000.0, "peak": 5000.0, "day_start": 5000.0, "days_traded": 0, "started": "",
 }
@@ -39,10 +42,64 @@ CURRENCIES = {"GBPUSD": {"USD", "GBP"}, "XAUUSD": {"USD"}, "EURUSD": {"USD", "EU
 # USD news affects every pair (firm rule); a pair's own currencies are added for FX pairs
 
 
+# Equity Edge Swift 5K accounts (rules page dated 24 Feb 2026, read 29 Nov 2026)
+ACCOUNTS = {
+    "1step": {"name": "1-Step Swift", "targets": {"1": 8.0}, "daily_pct": 3.0, "max_pct": 5.0, "static": False,
+              "fee": 19},
+    "2step": {"name": "2-Step Swift", "targets": {"1": 8.0, "2": 5.0}, "daily_pct": 4.0, "max_pct": 8.0,
+              "static": True, "fee": 22},
+}
+HALVE_AT = 2.5          # % below the highest balance/equity at which the risk is halved
+TAPER_MIN = 0.25        # % of the account: the smallest risk when lowering it near the target
+# Presets from spec v35 (docs/spec-v35-risk-management.md): pass = share of simulated accounts funded within a
+# year (Jun 2022 - Nov 2025 starts, 8 live pairs, Ore's model + IRL/ERL); days = median days to funded.
+RISK_PLANS = {
+    "1s_fast": {"label": "1-Step · fast", "account": "1step", "risk_pct": 1.5, "halve": False, "taper": False,
+                "max_open": 0, "pass": 30, "days": 28, "rules": "1.5% on every setup"},
+    "1s_protect": {"label": "1-Step · fast with protection", "account": "1step", "risk_pct": 1.5, "halve": True,
+                   "taper": True, "max_open": 0, "pass": 51, "days": 49,
+                   "rules": "1.5%, halved while 2.5% below your high, lowered near the target"},
+    "1s_safe": {"label": "1-Step · safe", "account": "1step", "risk_pct": 1.0, "halve": True, "taper": True,
+                "max_open": 0, "pass": 74, "days": 107,
+                "rules": "1.0%, halved while 2.5% below your high, lowered near the target"},
+    "2s_one": {"label": "2-Step · one trade at a time", "account": "2step", "risk_pct": 1.5, "halve": False,
+               "taper": False, "max_open": 1, "pass": 92, "days": 165,
+               "rules": "1.5%, never more than one trade open"},
+}
+PHASES = {"1": "Phase 1", "2": "Phase 2", "funded": "Funded"}
+
+
 def plan(settings: dict) -> dict:
     p = {**DEFAULTS, **(settings.get("prop") or {})}
     p["leverage"] = {k: int(v) for k, v in {**DEFAULTS["leverage"], **(p.get("leverage") or {})}.items()}
+    rp = RISK_PLANS.get(p.get("risk_plan"))
+    if rp:                                                   # a preset: its account rules, risk and protection
+        p.update({k: rp[k] for k in ("account", "risk_pct", "halve", "taper", "max_open")})
+        acc = ACCOUNTS[p["account"]]
+        phase = p["phase"] if p["phase"] in acc["targets"] or p["phase"] == "funded" else "1"
+        p.update({"phase": phase, "firm": f"Equity Edge · {acc['name']}", "daily_pct": acc["daily_pct"],
+                  "trailing_pct": acc["max_pct"], "static_max": acc["static"],
+                  "target_pct": acc["targets"].get(phase, 0.0)})
+    else:
+        p["risk_plan"] = "custom"
     return p
+
+
+def risk_now(p: dict) -> tuple[float, list[str]]:
+    """Dollars to risk on the next trade under the plan's protection rules, and why it differs from the usual."""
+    size, bal = float(p["size"]), float(p["balance"])
+    high = max(float(p["peak"]), bal)
+    r, why = size * float(p["risk_pct"]) / 100, []
+    if p.get("halve") and high - bal >= size * HALVE_AT / 100:
+        r /= 2
+        why.append(f"halved: {HALVE_AT}% or more below your high")
+    if p.get("taper") and float(p["target_pct"]) > 0:
+        need = (size * (1 + float(p["target_pct"]) / 100) - bal) / 3          # what one 3R win needs
+        low = max(need, size * TAPER_MIN / 100)
+        if low < r:
+            r = low
+            why.append("lowered: one 3R win reaches the target")
+    return r, why
 
 
 def in_plan(settings: dict, strategy: str) -> bool:
@@ -54,7 +111,7 @@ def lot(settings: dict, pair: str, entry: float, stop: float) -> dict:
     p = plan(settings)
     contract = float(settings["contract"][pair])
     bal = float(p["balance"]) or float(p["size"])
-    risk_amt = float(p["size"]) * float(p["risk_pct"]) / 100.0
+    risk_amt = risk_now(p)[0]
     rates = settings.get("usd_rates")
     per_lot = K.to_usd(pair, abs(entry - stop) * contract, entry, rates) if entry > 0 else 0.0
     if per_lot <= 0 or entry <= 0:
@@ -68,23 +125,29 @@ def lot(settings: dict, pair: str, entry: float, stop: float) -> dict:
 
 
 def status(settings: dict) -> dict:
-    """The challenge in numbers, from what Ore entered: room to the target, the daily limit and the trailing floor."""
+    """The challenge in numbers, from what Ore entered: room to the target, the daily limit and the max-loss floor
+    (trailing for the 1-Step, fixed at the start for the 2-Step), and what the next trade may risk under the plan."""
     p = plan(settings)
     size, bal, peak, day0 = float(p["size"]), float(p["balance"]), float(p["peak"]), float(p["day_start"])
-    target = size * (1 + p["target_pct"] / 100)
+    funded = p["phase"] == "funded" or float(p["target_pct"]) <= 0
+    target = None if funded else size * (1 + p["target_pct"] / 100)
     daily_floor = day0 - size * p["daily_pct"] / 100
-    trail_floor = max(peak, bal) - size * p["trailing_pct"] / 100
+    trail_floor = (size if p.get("static_max") else max(peak, bal)) - size * p["trailing_pct"] / 100
     floor = max(daily_floor, trail_floor)
-    risk_amt = size * p["risk_pct"] / 100
+    usual = size * p["risk_pct"] / 100
+    risk_amt, why = risk_now(p)
     room = bal - floor
-    out = {"target": round(target, 2), "to_target": round(target - bal, 2), "daily_floor": round(daily_floor, 2),
-           "daily_room": round(bal - daily_floor, 2), "trail_floor": round(trail_floor, 2),
-           "trail_room": round(bal - trail_floor, 2), "binding": "daily" if daily_floor >= trail_floor else "trailing",
-           "room": round(room, 2), "risk_amt": round(risk_amt, 2),
+    out = {"target": round(target, 2) if target else None, "to_target": round(target - bal, 2) if target else 0.0,
+           "daily_floor": round(daily_floor, 2), "daily_room": round(bal - daily_floor, 2),
+           "trail_floor": round(trail_floor, 2), "trail_room": round(bal - trail_floor, 2),
+           "static": bool(p.get("static_max")),
+           "binding": "daily" if daily_floor >= trail_floor else ("max loss" if p.get("static_max") else "trailing"),
+           "room": round(room, 2), "risk_amt": round(usual, 2), "plan_risk": round(risk_amt, 2), "why": why,
            "next_risk": round(max(0.0, min(risk_amt, room * 0.9)), 2),           # keep 10% of the room as a buffer
            "losses_left": int(room // risk_amt) if risk_amt > 0 else 0,
-           "progress": max(0.0, min(1.0, (bal - size) / (target - size))) if target > size else 0.0,
-           "days_traded": int(p["days_traded"]), "passed": bal >= target and int(p["days_traded"]) >= 2}
+           "progress": max(0.0, min(1.0, (bal - size) / (target - size))) if target and target > size else 0.0,
+           "days_traded": int(p["days_traded"]), "funded": funded, "max_open": int(p.get("max_open") or 0),
+           "passed": bool(target) and bal >= target and int(p["days_traded"]) >= 2}
     out["warn"] = (out["next_risk"] < risk_amt * 0.999)
     return out
 

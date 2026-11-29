@@ -122,7 +122,7 @@ def create_app(store=None, feed=None, now_fn=None) -> Flask:
                     labels=service.LABELS, reasons=service.REASONS, strategies=STRATEGIES, strategy_of=strategy_of, trigger_label=TRIGGER_LABEL,
                     engine_version=ENGINE_VERSION, clock=session_clock(now(), tz), nav=request.endpoint,
                     lot_size=lambda pair, e, s: service.lot_size(st_r(), pair, e, s), dev=app.config["DEV"],
-                    prop_plan=prop.plan(st), prop_lot=lambda pair, e, s: prop.lot(st_r(), pair, e, s))
+                    prop_plan=prop.plan(st), prop_risk_label=(prop.RISK_PLANS.get(prop.plan(st)["risk_plan"]) or {}).get("label", ""), prop_lot=lambda pair, e, s: prop.lot(st_r(), pair, e, s))
 
     # ------------------------------------------------------------ auth
     @app.route("/login", methods=["GET", "POST"])
@@ -395,7 +395,14 @@ def create_app(store=None, feed=None, now_fn=None) -> Flask:
             check_csrf()
             f = request.form
             new = dict(p)
-            if f.get("what") == "plan":
+            if f.get("what") == "risk_plan":                 # the switch: a preset (or custom) + the phase
+                rp = f.get("risk_plan", "")
+                new.update({"risk_plan": rp if rp in prop.RISK_PLANS or rp == "custom" else p["risk_plan"],
+                            "phase": f.get("phase") if f.get("phase") in prop.PHASES else p["phase"]})
+                ok = True
+            elif f.get("what") == "plan":
+                new.update({"halve": bool(f.get("halve")), "taper": bool(f.get("taper")),
+                            "max_open": int(_num(f.get("max_open"), 0)), "static_max": bool(f.get("static_max"))})
                 new.update({"on": bool(f.get("on")), "firm": (f.get("firm") or p["firm"])[:80],
                             "size": _num(f.get("size"), p["size"]), "target_pct": _num(f.get("target_pct"), p["target_pct"]),
                             "daily_pct": _num(f.get("daily_pct"), p["daily_pct"]),
@@ -406,14 +413,17 @@ def create_app(store=None, feed=None, now_fn=None) -> Flask:
                             "strategies": [s for s in f.getlist("strategies") if s in STRATEGIES],
                             "news_min": int(_num(f.get("news_min"), 2))})
                 ok = (new["size"] > 0 and 0 < new["risk_pct"] <= 5 and 0 < new["daily_pct"] <= 20
-                      and 0 < new["trailing_pct"] <= 30 and 0 < new["target_pct"] <= 50)
+                      and 0 < new["trailing_pct"] <= 30 and 0 <= new["target_pct"] <= 50)
+                rules = ("risk_pct", "target_pct", "daily_pct", "trailing_pct", "halve", "taper", "max_open", "static_max")
+                if any(new[k] != p[k] for k in rules):         # hand-edited rules: the plan becomes "custom"
+                    new["risk_plan"] = "custom"
             else:
                 new.update({"balance": _num(f.get("balance"), p["balance"]), "peak": _num(f.get("peak"), p["peak"]),
                             "day_start": _num(f.get("day_start"), p["day_start"]),
                             "days_traded": int(_num(f.get("days_traded"), p["days_traded"]))})
                 if f.get("what") == "reset":
                     new.update({"balance": new["size"], "peak": new["size"], "day_start": new["size"], "days_traded": 0,
-                                "started": now().date().isoformat()})
+                                "started": now().date().isoformat(), "phase": "1"})
                 new["peak"] = max(new["peak"], new["balance"])
                 ok = new["balance"] > 0 and new["day_start"] > 0
             if ok:
@@ -423,6 +433,8 @@ def create_app(store=None, feed=None, now_fn=None) -> Flask:
                 flash("Some values look wrong; nothing saved.", "error")
             return redirect(url_for("prop_page"))
         return render_template("prop.html", p=p, s=prop.status(st), news=prop.upcoming(store(), now(), hours=72),
+                               risk_plans=prop.RISK_PLANS, accounts=prop.ACCOUNTS, phases=prop.PHASES,
+                               halve_at=prop.HALVE_AT,
                                news_fetched=prop.news_fetched(store()), nav="prop",
                                news_currencies=", ".join(sorted(set().union(*(prop.CURRENCIES.get(x, {"USD"}) for x in K.LIVE_PAIRS)))))
 

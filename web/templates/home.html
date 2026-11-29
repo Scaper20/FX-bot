@@ -3,7 +3,7 @@
 {% block content %}
 {% if pinfo %}
 <section class="note" style="margin-bottom:12px" aria-label="Prop account">
-  <b>Prop mode</b> · {{ prop_plan.firm }} · balance ${{ '%.2f' % prop_plan.balance }}, ${{ '%.2f' % (pinfo.s.to_target if pinfo.s.to_target > 0 else 0) }} to the target ·
+  <b>Prop mode</b> · {{ prop_plan.firm }}{% if prop_plan.risk_plan != 'custom' %} · {{ prop_risk_label }}{% endif %} · balance ${{ '%.2f' % prop_plan.balance }}, ${{ '%.2f' % (pinfo.s.to_target if pinfo.s.to_target > 0 else 0) }} to the target ·
   next trade risk at most <b>${{ '%.2f' % pinfo.s.next_risk }}</b>{% if pinfo.s.warn %} (a limit is close){% endif %} ·
   only {% for sid in prop_plan.strategies %}{{ strategies[sid].name if sid in strategies else sid }}{{ ', ' if not loop.last }}{% endfor %}.
   {% for e in pinfo.news %}<br><span class="pill warn">News</span> {{ e.currency }} {{ e.title }} at {{ loc(e.time, '%H:%M') }} GMT+0 (in {{ e.in_min }} min): no fills or exits {{ prop_plan.news_min }} min either side.{% endfor %}

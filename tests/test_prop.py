@@ -112,3 +112,53 @@ def test_prop_mode_emails_only_plan_strategies(monkeypatch):
                 "range_tf": "H1", "options": [op]}
     note = alerts.send_scan_alert(store, s, [card("crt", "a"), card("ore_poi", "b")], [], "https://x")
     assert note and len(sent) == 1 and "Ore's model" in sent[0] and "CRT" not in sent[0]
+
+
+def test_risk_plans_protection_and_two_step():
+    """Spec v35 presets: halve below -2.5%, lower near the target, 2-Step fixed max loss and phases."""
+    safe = prop.status(st(risk_plan="1s_safe", balance=4850.0, peak=5000.0, day_start=4900.0))
+    assert safe["risk_amt"] == 50.0 and safe["plan_risk"] == 25.0 and "halved" in safe["why"][0]   # 1% halved
+    near = prop.status(st(risk_plan="1s_safe", balance=5340.0, peak=5340.0, day_start=5340.0))
+    assert near["plan_risk"] == 20.0 and "lowered" in near["why"][0]      # (5400 - 5340) / 3 = $20
+    floor = prop.status(st(risk_plan="1s_safe", balance=5395.0, peak=5395.0, day_start=5395.0))
+    assert floor["plan_risk"] == 12.5                                   # never below 0.25% of $5,000
+    fast = prop.status(st(risk_plan="1s_fast", balance=4850.0, peak=5000.0, day_start=4900.0))
+    assert fast["plan_risk"] == 75.0 and not fast["why"]
+    two = prop.status(st(risk_plan="2s_one", balance=5300.0, peak=5390.0, day_start=5300.0))
+    assert two["static"] and two["trail_floor"] == 4600.0               # 8% below the $5,000 start, not the high
+    assert two["daily_floor"] == 5100.0 and two["target"] == 5400.0 and two["max_open"] == 1
+    p2 = prop.status(st(risk_plan="2s_one", phase="2"))
+    assert p2["target"] == 5250.0                                        # phase 2: 5%
+    funded = prop.status(st(risk_plan="2s_one", phase="funded"))
+    assert funded["target"] is None and funded["funded"] and not funded["passed"]
+    assert prop.status(st(risk_plan="1s_fast", phase="2"))["target"] == 5400.0   # 1-Step has no phase 2
+    lots = prop.lot(st(risk_plan="1s_safe", balance=4850.0, peak=5000.0), "GBPUSD", 1.3200, 1.3180)
+    assert lots["target_risk"] == 25.0 and lots["lots"] == 0.12          # $25 over 20 pips at $10/pip/lot
+
+
+def test_prop_page_switches_risk_plan(env):
+    app, store, clock = env
+    c = app.test_client()
+    login(c)
+    tok = csrf(c, "/prop")
+    c.post("/prop", data={"csrf": tok, "what": "risk_plan", "risk_plan": "2s_one", "phase": "2"})
+    p = prop.plan(store.get_settings())
+    assert p["risk_plan"] == "2s_one" and p["phase"] == "2" and p["target_pct"] == 5.0 and p["static_max"]
+    page = c.get("/prop").get_data(as_text=True)
+    assert "2-Step · one trade at a time" in page and "in use" in page and "fixed" in page
+    # turning prop mode on with the same numbers keeps the preset
+    c.post("/prop", data={"csrf": tok, "what": "plan", "on": "1", "firm": p["firm"], "size": "5000", "target_pct": "5",
+                          "daily_pct": "4", "trailing_pct": "8", "risk_pct": "1.5", "max_open": "1", "static_max": "1",
+                          "strategies": ["ore_poi", "irl_erl"], "news_min": "2"})
+    assert prop.plan(store.get_settings())["risk_plan"] == "2s_one" and prop.plan(store.get_settings())["on"]
+    home = c.get("/").get_data(as_text=True)
+    assert "2-Step · one trade at a time" in home
+    # a hand-edited rule makes it custom
+    c.post("/prop", data={"csrf": tok, "what": "plan", "on": "1", "firm": "x", "size": "5000", "target_pct": "8",
+                          "daily_pct": "3", "trailing_pct": "5", "risk_pct": "0.75", "max_open": "0",
+                          "strategies": ["ore_poi", "irl_erl"], "news_min": "2"})
+    p = prop.plan(store.get_settings())
+    assert p["risk_plan"] == "custom" and p["risk_pct"] == 0.75
+    c.post("/prop", data={"csrf": tok, "what": "risk_plan", "risk_plan": "1s_safe", "phase": "1"})
+    p = prop.plan(store.get_settings())
+    assert p["risk_plan"] == "1s_safe" and p["risk_pct"] == 1.0 and p["halve"] and p["taper"] and not p["static_max"]

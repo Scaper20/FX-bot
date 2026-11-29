@@ -5,7 +5,34 @@
   <h1>Prop account</h1>
   <span class="small">{% if p.on %}<span class="pill ok">prop mode on</span>{% else %}<span class="pill">prop mode off</span>{% endif %} · {{ p.firm }}</span>
 </div>
-<p class="muted">Your challenge in one place: how far you are from the target and from each limit, the most the next trade may risk, and news windows to avoid. The plan (spec v29): trade only {% for sid in p.strategies %}{{ strategies[sid].name if sid in strategies else sid }}{{ ' and ' if not loop.last }}{% else %}no strategy chosen{% endfor %} at {{ p.risk_pct }}% risk. In the 2022–2026 simulation (corrected 29 Nov 2026) the 8 live pairs passed about 30% of challenges at 1.5% risk and 56% at 1.0% risk: expect several attempts, and the sample behind it is small.</p>
+<p class="muted">Your challenge in one place: how far you are from the target and from each limit, the most the next trade may risk, and news windows to avoid. Plan: trade only {% for sid in p.strategies %}{{ strategies[sid].name if sid in strategies else sid }}{{ ' and ' if not loop.last }}{% else %}no strategy chosen{% endfor %}{% if risk_plans.get(p.risk_plan) %}, <b>{{ risk_plans[p.risk_plan].label }}</b> ({{ risk_plans[p.risk_plan].rules }}){% else %}, custom rules at {{ p.risk_pct }}% risk{% endif %}.</p>
+
+<section class="card" aria-labelledby="rp-h">
+  <h2 id="rp-h">Risk plan</h2>
+  <p class="small muted">Switch any time. A plan sets the account rules, the risk per trade and the protection rules; prop lot sizes and the tracker follow it. Figures from the spec v35 simulation (8 live pairs, Jun 2022 – Nov 2025 starts): share of accounts funded within a year and the typical days it took. Small samples on the same history the strategies were picked on: a guide, not a promise.</p>
+  <form method="post" action="{{ url_for('prop_page') }}">
+    <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+    <input type="hidden" name="what" value="risk_plan">
+    <div style="display:grid;gap:8px">
+      {% for key, rp in risk_plans.items() %}{% set acc = accounts[rp.account] %}
+      <label class="card" style="margin:0;padding:10px 12px;display:flex;gap:10px;align-items:flex-start;cursor:pointer;color:inherit{% if p.risk_plan == key %};outline:2px solid var(--ink){% endif %}">
+        <input type="radio" name="risk_plan" value="{{ key }}" style="width:auto;margin-top:4px" {{ 'checked' if p.risk_plan == key }}>
+        <span><b>{{ rp.label }}</b>{% if p.risk_plan == key %} <span class="pill ok">in use</span>{% endif %}<br>
+          <span class="small">{{ rp.rules }}. {{ acc.name }} (about ${{ acc.fee }}): target {% for t in acc.targets.values() %}{{ t | int }}%{{ ' then ' if not loop.last }}{% endfor %}, daily loss {{ acc.daily_pct | int }}%, max loss {{ acc.max_pct | int }}% {{ 'fixed from the start' if acc.static else 'trailing your high' }}.</span><br>
+          <span class="small muted">Simulation: about {{ rp.pass }}% of accounts funded, typically in {{ rp.days }} days</span></span>
+      </label>{% endfor %}
+      <label class="card" style="margin:0;padding:10px 12px;display:flex;gap:10px;align-items:flex-start;cursor:pointer;color:inherit{% if p.risk_plan == 'custom' %};outline:2px solid var(--ink){% endif %}">
+        <input type="radio" name="risk_plan" value="custom" style="width:auto;margin-top:4px" {{ 'checked' if p.risk_plan == 'custom' }}>
+        <span><b>Custom</b>{% if p.risk_plan == 'custom' %} <span class="pill ok">in use</span>{% endif %}<br><span class="small">Your own numbers from "Account and plan" below.</span></span>
+      </label>
+    </div>
+    <div class="row" style="gap:8px;align-items:flex-end;margin-top:8px">
+      <label>Stage of this account<select name="phase">{% for k, v in phases.items() %}<option value="{{ k }}" {{ 'selected' if p.phase == k }}>{{ v }}</option>{% endfor %}</select></label>
+      <button class="btn" type="submit">Switch</button>
+    </div>
+    <p class="small muted">2-Step: Phase 1 needs 8%, then Phase 2 needs 5% on a fresh account. On a 1-Step plan Phase 2 counts as Phase 1. Funded: no target, same loss limits.</p>
+  </form>
+</section>
 
 {% if p.on %}
 <section class="card">
@@ -13,18 +40,21 @@
   <div class="bar" aria-hidden="true"><i style="width:{{ (100 * s.progress) | round(1) }}%"></i></div>
   <div class="kv">
     <div><span>Balance</span><b>${{ '%.2f' % p.balance }}</b></div>
-    <div><span>Target</span><b>${{ '%.2f' % s.target }}</b></div>
+    <div><span>Stage</span><b>{{ phases.get(p.phase, p.phase) }}</b></div>
+    {% if s.target %}<div><span>Target</span><b>${{ '%.2f' % s.target }}</b></div>
     <div><span>Still to make</span><b>${{ '%.2f' % s.to_target if s.to_target > 0 else 0 }}</b></div>
-    <div><span>Trading days</span><b>{{ s.days_traded }} of 2 minimum</b></div>
+    <div><span>Trading days</span><b>{{ s.days_traded }} of 2 minimum</b></div>{% else %}<div><span>Target</span><b>none (funded: 80% paid every 14 days)</b></div>{% endif %}
     <div><span>Daily limit (until 22:00 London)</span><b>${{ '%.2f' % s.daily_floor }}</b></div>
     <div><span>Room to the daily limit</span><b>${{ '%.2f' % s.daily_room }}</b></div>
-    <div><span>Trailing floor ({{ p.trailing_pct }}% below your high)</span><b>${{ '%.2f' % s.trail_floor }}</b></div>
-    <div><span>Room to the trailing floor</span><b>${{ '%.2f' % s.trail_room }}</b></div>
+    <div><span>{% if s.static %}Max-loss floor ({{ p.trailing_pct }}% below the start, fixed){% else %}Trailing floor ({{ p.trailing_pct }}% below your high){% endif %}</span><b>${{ '%.2f' % s.trail_floor }}</b></div>
+    <div><span>Room to the {{ 'max-loss' if s.static else 'trailing' }} floor</span><b>${{ '%.2f' % s.trail_room }}</b></div>
   </div>
   {% if s.passed %}<p class="note" role="status">Target reached with {{ s.days_traded }} trading days: close everything and wait for the firm's review (up to 3 working days).</p>
   {% elif s.room <= 0 %}<p class="note" role="status">By these numbers a limit has been reached. Check your account on the firm's dashboard.</p>
   {% else %}
-  <p><b>Next trade: risk at most ${{ '%.2f' % s.next_risk }}</b>{% if s.warn %} <span class="pill warn">less than your usual ${{ '%.2f' % s.risk_amt }}</span> because the {{ s.binding }} limit is close (${{ '%.2f' % s.room }} of room; 10% kept as a buffer){% else %} (your usual {{ p.risk_pct }}%). About {{ s.losses_left }} full loss{{ 'es fit' if s.losses_left != 1 else ' fits' }} before the {{ s.binding }} limit{% endif %}.</p>
+  {% if s.why %}<p class="small"><span class="pill warn">plan rule</span> {{ s.why | join('; ') }}: ${{ '%.2f' % s.plan_risk }} instead of your usual ${{ '%.2f' % s.risk_amt }}. Prop lot sizes on the cards already use it.</p>{% endif %}
+  {% if s.max_open %}<p class="small"><span class="pill warn">plan rule</span> At most {{ s.max_open }} trade{{ 's' if s.max_open > 1 }} open at a time: skip a new setup (and cancel its order) while {{ 'one is' if s.max_open == 1 else 'that many are' }} open.</p>{% endif %}
+  <p><b>Next trade: risk at most ${{ '%.2f' % s.next_risk }}</b>{% if s.warn %} <span class="pill warn">less than the plan's ${{ '%.2f' % s.plan_risk }}</span> because the {{ s.binding }} limit is close (${{ '%.2f' % s.room }} of room; 10% kept as a buffer){% else %}{% if not s.why %} (your usual {{ p.risk_pct }}%){% endif %}. About {{ s.losses_left }} full loss{{ 'es fit' if s.losses_left != 1 else ' fits' }} before the {{ s.binding }} limit{% endif %}.</p>
   {% endif %}
   <form method="post" action="{{ url_for('prop_page') }}" class="row" style="gap:8px;flex-wrap:wrap;align-items:flex-end">
     <input type="hidden" name="csrf" value="{{ csrf_token() }}">
@@ -63,12 +93,19 @@
       <label>Account size ($)<input name="size" inputmode="decimal" value="{{ p.size }}" style="max-width:110px"></label>
       <label>Profit target %<input name="target_pct" inputmode="decimal" value="{{ p.target_pct }}" style="max-width:80px"></label>
       <label>Daily loss %<input name="daily_pct" inputmode="decimal" value="{{ p.daily_pct }}" style="max-width:80px"></label>
-      <label>Trailing max loss %<input name="trailing_pct" inputmode="decimal" value="{{ p.trailing_pct }}" style="max-width:80px"></label>
+      <label>Max loss %<input name="trailing_pct" inputmode="decimal" value="{{ p.trailing_pct }}" style="max-width:80px"></label>
       <label>Risk per trade %<input name="risk_pct" inputmode="decimal" value="{{ p.risk_pct }}" style="max-width:80px"></label>
+      <label>Max trades open (0 = no limit)<input name="max_open" inputmode="numeric" value="{{ p.max_open }}" style="max-width:70px"></label>
       {% for pr in pairs %}<label>Leverage {{ pair_name(pr) }} 1:<input name="lev_{{ pr }}" inputmode="numeric" value="{{ p.leverage[pr] }}" style="max-width:70px"></label>
       {% endfor %}
       <label>News window (min)<input name="news_min" inputmode="numeric" value="{{ p.news_min }}" style="max-width:70px"></label>
     </div>
+    <div class="row" style="gap:14px;flex-wrap:wrap;margin:6px 0">
+      <label class="row" style="color:inherit"><input type="checkbox" name="static_max" value="1" style="width:auto" {{ 'checked' if p.static_max }}> Max loss fixed at the start (2-Step), not trailing</label>
+      <label class="row" style="color:inherit"><input type="checkbox" name="halve" value="1" style="width:auto" {{ 'checked' if p.halve }}> Halve the risk while {{ halve_at }}% below the high</label>
+      <label class="row" style="color:inherit"><input type="checkbox" name="taper" value="1" style="width:auto" {{ 'checked' if p.taper }}> Lower the risk near the target</label>
+    </div>
+    <p class="small muted">Changing any rule number or tick here switches the risk plan to Custom.</p>
     <fieldset><legend>Strategies in the plan</legend>
       {% for sid, sdef in strategies.items() %}<label class="row" style="color:inherit;margin:2px 0"><input type="checkbox" name="strategies" value="{{ sid }}" style="width:auto" {{ 'checked' if sid in p.strategies }}> {{ sdef.name }}{% if sid in ('ore_poi', 'irl_erl') %} <span class="small muted">(the plan)</span>{% endif %}</label>{% endfor %}
     </fieldset>
@@ -84,7 +121,7 @@
   <h2>Equity Edge rules to keep in mind</h2>
   <ul style="margin:0;padding-left:18px">
     <li>Daily loss {{ p.daily_pct | round(1) | string | replace('.0', '') }}% of the balance at the reset, which is at <b>22:00 London</b>. Closed P&amp;L, swaps and commissions count.</li>
-    <li>Maximum loss {{ p.trailing_pct | round(1) | string | replace('.0', '') }}% <b>trailing your highest balance or equity</b>; it never stops trailing.</li>
+    {% if p.static_max %}<li>Maximum loss {{ p.trailing_pct | round(1) | string | replace('.0', '') }}% of the starting size, <b>fixed</b> (it does not trail).</li>{% else %}<li>Maximum loss {{ p.trailing_pct | round(1) | string | replace('.0', '') }}% <b>trailing your highest balance or equity</b>; it never stops trailing.</li>{% endif %}
     <li>Target {{ p.target_pct | round(1) | string | replace('.0', '') }}% of the starting balance; at least 2 trading days; no time limit.</li>
     <li><b>No hedging</b>: never hold a buy and a sell on the same pair. If two strategies disagree, take only the first.</li>
     <li>Place every trade by hand. EAs, trade copiers, signal bots and trade-management services are not allowed.</li>
