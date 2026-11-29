@@ -99,3 +99,10 @@ Platinum: Twelve Data answered "not found" for XPT/USD, so it was not tested. EU
   against B).
 - Every other candidate loses money on its own.
 - With 18–34 trades a pair, none of these numbers is precise; the verdict is what the pre-registered rule gives.
+
+## Correction (29 Nov 2026): simulator bug, results re-run
+A bug in `backtest/prop_sim.run` kept trades that fill and hit their stop in the same 5-minute candle open forever
+(their losses uncounted, every later pass blocked). Fixed; same replays and rule. Re-run: B 43.6% / $181, B' 42.2% /
+$195. With each candidate (B' pass / funded): USD/CHF 37.3% / $162, EUR/JPY 33.8% / $170, GBP/JPY 28.4% / $145,
+EUR/GBP 21.1% / $159, USD/CAD 20.9% / $113, NZD/USD 20.6% / $141. **Verdict unchanged: nothing qualifies** (every
+candidate lowers the pass rate; only USD/CHF is net positive on its own).

@@ -94,3 +94,39 @@ With C+silver the same single pair qualifies: GBP/AUD (28.4% pass, $109 funded, 
 - **AUD/JPY (live since engine v2.2 by Ore's decision) does not qualify.** Its own trades are +11.0R, but adding it lowers the pass rate from 25.5% to 21.6%: challenges failing on the trailing limit rise from 45.6% to 63.2%.
 - **The live 6-pair plan** (C + GBP/AUD + AUD/JPY), from the 28 Nov run: 24.0% pass, $138 funded at 1.5%; 29.9% pass, $154 funded at 1.0%.
 - **Caveat:** every candidate has 13–30 trades in 4.5 years. GBP/AUD's edge over the baseline is +1.0 point of pass rate, from 21 trades, the best of 13 tries. It is not evidence that GBP/AUD will help live. The live record decides.
+
+## Correction (29 Nov 2026): simulator bug, results re-run
+A bug in `backtest/prop_sim.run` kept trades that fill and hit their stop in the same 5-minute candle open forever
+(10 of 236 plan trades, all -1R): their losses were not counted and every later pass was blocked. Fixed and tested
+(`tests/test_prop_sim.py`); the replays and the selection rule are unchanged. Re-run, same command:
+
+| | Pass | Funded payout |
+|---|---|---|
+| Baseline C | 37.3% | $162 |
+| C+silver | 33.3% | $132 |
+
+| Pair | Own net R | C + pair pass | C + pair funded | Qualifies |
+|---|---|---|---|---|
+| CAD/CHF | −1.1 | 39.7% | $161 | no (own net R negative, funded lower) |
+| BTC/USD | −7.8 | 35.8% | $160 | no |
+| EUR/CAD | +13.2 | 31.4% | $193 | no (pass lower) |
+| GBP/CHF | −7.4 | 31.4% | $147 | no |
+| AUD/JPY | +11.0 | 30.9% | $195 | no (pass lower) |
+| GBP/AUD | +4.0 | 29.4% | $159 | no (pass lower) |
+| NZD/CHF | −7.2 | 29.3% | $148 | no |
+| EUR/NZD | +13.5 | 24.0% | $176 | no (pass lower) |
+| GBP/NZD | −4.6 | 23.5% | $129 | no |
+| AUD/CHF | −2.0 | 22.9% | $124 | no |
+| CAD/JPY | −6.0 | 22.5% | $124 | no |
+| AUD/CAD | −5.0 | 18.1% | $158 | no |
+| GBP/CAD | +1.0 | 16.7% | $115 | no |
+
+**Corrected verdict: nothing qualifies, with C or with C+silver. GBP/AUD no longer qualifies** (the earlier
+"GBP/AUD qualifies" came from the bug). Live pairs are Ore's decision and stay as they are.
+
+Whole live plans after the fix (all challenges Jun 2022 - Nov 2026, pass / funded payout):
+
+| Plan | 1.5% risk | 1.0% risk |
+|---|---|---|
+| 6 pairs | 27.0% / $179 | 44.1% / $209 |
+| 8 live pairs (+ EUR/NZD, EUR/CAD) | 30.4% / $183 | 56.4% / $211 |

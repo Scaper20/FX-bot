@@ -28,7 +28,7 @@ def test_new_pair_setup_shows_on_the_site(env, pair, t, sid):
     page = c.get(f"/setup/{sid}")
     html = page.get_data(as_text=True)
     assert page.status_code == 200 and name in html
-    assert ("watch closely" in html) == (pair in K.WATCH_PAIRS)       # GBP/AUD passed v34: no flag
+    assert ("watch closely" in html) == (pair in K.WATCH_PAIRS)
     assert c.get(f"/api/chart/setup/{sid}").status_code == 200
     j = c.get(f"/journal?pair={pair}").get_data(as_text=True)
     assert sid in j or name in j
@@ -38,15 +38,15 @@ def test_new_pair_setup_shows_on_the_site(env, pair, t, sid):
 
 def test_watch_flag_lists_and_alerts():
     from web import alerts
-    assert {"EURUSD", "USDCHF", "AUDJPY", "EURNZD", "EURCAD"} == set(K.WATCH_PAIRS)
-    assert not {"GBPUSD", "XAUUSD", "GBPAUD"} & set(K.WATCH_PAIRS)
+    assert {"USDCHF", "GBPAUD", "AUDJPY", "EURNZD", "EURCAD"} == set(K.WATCH_PAIRS)   # after the 29 Nov sim fix
+    assert not {"GBPUSD", "XAUUSD", "EURUSD"} & set(K.WATCH_PAIRS)
     assert set(K.WATCH_PAIRS) <= set(K.LIVE_PAIRS)
     op = {"entry": 1.1, "stop": 1.09, "target": 1.13, "rr": 3.0, "chance": 0.25, "entry_tf": "H1", "trigger": "SMC",
           "decision_time": "2023-01-09T14:00:00+00:00"}
     card = {"id": "x", "pair": "EURCAD", "direction": "long", "recommended": True, "strategy": "irl_erl",
             "options": [op], "smc": {"tf": "H1"}}
     assert "watch this pair closely" in alerts.new_setup_line(card, "https://x", "UTC")[0]
-    assert "watch this pair closely" not in alerts.new_setup_line({**card, "pair": "GBPAUD"}, "https://x", "UTC")[0]
+    assert "watch this pair closely" not in alerts.new_setup_line({**card, "pair": "EURUSD"}, "https://x", "UTC")[0]
 
 
 def test_home_and_prop_pages_list_watched_pairs(env):

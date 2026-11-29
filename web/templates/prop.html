@@ -5,7 +5,7 @@
   <h1>Prop account</h1>
   <span class="small">{% if p.on %}<span class="pill ok">prop mode on</span>{% else %}<span class="pill">prop mode off</span>{% endif %} · {{ p.firm }}</span>
 </div>
-<p class="muted">Your challenge in one place: how far you are from the target and from each limit, the most the next trade may risk, and news windows to avoid. The plan (spec v29): trade only {% for sid in p.strategies %}{{ strategies[sid].name if sid in strategies else sid }}{{ ' and ' if not loop.last }}{% else %}no strategy chosen{% endfor %} at {{ p.risk_pct }}% risk. In the 2022–2026 simulation that passed about 31% of challenges within 6 months: expect several attempts, and the sample behind it is small.</p>
+<p class="muted">Your challenge in one place: how far you are from the target and from each limit, the most the next trade may risk, and news windows to avoid. The plan (spec v29): trade only {% for sid in p.strategies %}{{ strategies[sid].name if sid in strategies else sid }}{{ ' and ' if not loop.last }}{% else %}no strategy chosen{% endfor %} at {{ p.risk_pct }}% risk. In the 2022–2026 simulation (corrected 29 Nov 2026) the 8 live pairs passed about 30% of challenges at 1.5% risk and 56% at 1.0% risk: expect several attempts, and the sample behind it is small.</p>
 
 {% if p.on %}
 <section class="card">

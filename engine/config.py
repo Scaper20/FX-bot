@@ -36,18 +36,19 @@ NAMES = {"GBPUSD": "GBP/USD", "XAUUSD": "Gold", "EURUSD": "EUR/USD", "XAGUSD": "
 METALS = ("XAU", "XAG", "XPT")
 
 # Pairs to watch closely (Ore, 29 Nov 2026): live pairs added on Ore's decision that did NOT pass their
-# pre-registered prop-plan test. Fact only, not a prediction; the live record decides. GBP/AUD passed v34.
+# pre-registered prop-plan test. Fact only, not a prediction; the live record decides. Numbers are from the re-run
+# after the prop-simulator fix of 29 Nov 2026 (EUR/USD then passed spec v32; GBP/AUD no longer passed v34).
 WATCH_PAIRS = {
-    "EURUSD": "Did not pass spec v32: adding it to the prop plan raised the pass rate (31.9% to 36.3%) but lowered "
-              "the funded payout ($170 to $166). Added on your decision.",
     "USDCHF": "Did not pass spec v33: its own trades made +11.5R, but adding it lowered the prop pass rate "
-              "(36.3% to 25.5%). Added on your decision.",
+              "(42.2% to 37.3%). Added on your decision.",
+    "GBPAUD": "Did not pass spec v34: its own trades made +4.0R, but adding it lowered the prop pass rate "
+              "(37.3% to 29.4%). Added on your decision.",
     "AUDJPY": "Did not pass spec v34: its own trades made +11.0R, but adding it lowered the prop pass rate "
-              "(25.5% to 21.6%). Added on your decision.",
+              "(37.3% to 30.9%). Added on your decision.",
     "EURNZD": "Did not pass spec v34: its own trades made +13.5R, but adding it lowered the prop pass rate "
-              "(25.5% to 19.1%). Added on your decision.",
+              "(37.3% to 24.0%). Added on your decision.",
     "EURCAD": "Did not pass spec v34: its own trades made +13.2R, but adding it lowered the prop pass rate "
-              "(25.5% to 23.5%). Added on your decision.",
+              "(37.3% to 31.4%). Added on your decision.",
 }
 
 

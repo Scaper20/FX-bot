@@ -121,3 +121,10 @@ a 5% trailing limit at 1.5% risk, before the two or three wins the 8% target nee
 | A + both | 9.8% | 14.2% | $87 | 90% |
 
 **Verdict: neither is added.** Both fail rule 1 (net negative), and both lower the pass rate and the funded payout.
+
+## Correction (29 Nov 2026): simulator bug, results re-run
+A bug in `backtest/prop_sim.run` kept trades that fill and hit their stop in the same 5-minute candle open forever
+(their losses uncounted, every later pass blocked). Fixed; same replays and rule. Re-run at 1.5% (pass / bootstrap /
+funded): A 32.4% / 25.0% / $187; **A + EUR/USD 42.2% / 25.1% / $195**; A + silver 24.0% / 30.2% / $209; A + both
+43.6% / 27.2% / $181. **Corrected verdict: EUR/USD passes all three rules** (own trades +4R, pass +9.8 points,
+bootstrap not lower, funded higher). Silver fails rule 2 (pass lower); both together fail rule 3 (funded lower).
