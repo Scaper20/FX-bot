@@ -30,3 +30,15 @@ The breaker trades are few (live: 12 on main, 11 on fresh). Differences will be 
 
 ## Results
 (appended after the run)
+Run 29 Nov 2026: `python -m backtest.bb_close_v40 MODE PAIR` x 8, then no args (`backtest/out/bb40_summary.csv`).
+Filled trades, average R after spread (total); breaker trades in brackets:
+
+| Rule | Main (GBP/USD + gold) | Fresh (EUR/USD + silver) |
+|---|---|---|
+| live (wick) | +0.32 over 34 (+10.9R); breakers +0.88 over 12 | +0.50 over 30 (+14.9R); breakers +0.62 over 11 |
+| close by the MSS | +0.17 over 32 (+5.3R); breakers +0.66 over 9 | +0.41 over 29 (+11.9R); breakers +0.53 over 9 |
+| close by the BOS (order time) | identical to live | identical to live |
+
+**Verdict: keep the live breaker rule.** By the time the order is placed, every breaker the live model used had
+already been closed through by a candle body, so the "decision" rule changes nothing. Requiring the close by the
+MSS candle drops 3 + 2 breakers that worked (they fall back to the order block or no trade) and lowers both sets.
