@@ -17,7 +17,7 @@ import pandas as pd
 NY = "America/New_York"
 COLS = ["open", "high", "low", "close"]
 
-TF_MINUTES = {"M1": 1, "M5": 5, "M15": 15, "H1": 60, "H4": 240, "D1": 1440}
+TF_MINUTES = {"M1": 1, "M5": 5, "M15": 15, "M30": 30, "H1": 60, "H4": 240, "D1": 1440}
 DAY_CLOSES = ("ny17", "utc0")
 
 
@@ -131,7 +131,7 @@ def clean(df: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
 def _bucket_open_utc(idx: pd.DatetimeIndex, tf: str, day_close: str) -> pd.DatetimeIndex:
     """Open time (UTC) of the tf candle that each 1-minute candle belongs to."""
     minutes = TF_MINUTES[tf]
-    if tf in ("M1", "M5", "M15", "H1") or day_close == "utc0":
+    if tf in ("M1", "M5", "M15", "M30", "H1") or day_close == "utc0":
         return idx.floor(f"{minutes}min")
     if day_close != "ny17":
         raise ValueError(f"day_close must be one of {DAY_CLOSES}")

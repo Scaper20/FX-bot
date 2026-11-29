@@ -58,3 +58,24 @@ stop-first convention, 1-minute scoring.
 
 ## Results
 (appended after the run)
+Run 29 Nov 2026: `python -m backtest.ob_quality_v37 PAIR` x 4, then no args (`backtest/out/ob37_summary.csv`,
+`ob37b_summary.csv`). About 50,000 order blocks scored. Average R after spread at 3R (trades), no direction filter:
+
+| Grade | Main (GBP/USD + gold) | Fresh (EUR/USD + silver) |
+|---|---|---|
+| All order blocks (pooled M15/H1/H4) | -0.06 (25,523) | -0.15 (24,897) |
+| Q1 FVG | -0.07 | -0.13 |
+| Q2 sweep | -0.06 | -0.14 |
+| Q4 room to target | -0.07 | -0.20 |
+| C1 HTF delivery | -0.07 | -0.15 |
+| Tradable (Q1+Q2+Q4) | -0.07 (2,073) | -0.20 (1,720) |
+| **A+** | **-0.02 (394)** | **-0.08 (345)** |
+| Wick-only control (notes: invalid) | -0.02 (1,264) | -0.18 (1,310) |
+
+By timeframe, A+: M15 +0.02 (325) / -0.04 (296); H1 -0.18 (54) / -0.32 (36); H4 -0.15 (15) / -0.29 (13).
+With the D1 filter A+ is worse (pooled -0.21 / -0.12). Liquidity target instead of 3R and the body-only zone are
+both worse. Model B (zone -> M5): every row negative except tiny samples (M30 A+ with D1: 8 and 4 trades).
+
+**Verdict.** Rule 1 fails: A+ beats all order blocks on both sets, but the wick-only control (which the notes call
+invalid) does as well as A+ on the main set (-0.02 vs -0.06 for all). Rule 2: no row qualifies. No live change.
+The quality grade lifts results by about 0.05-0.07R a trade, not enough to turn them positive.
