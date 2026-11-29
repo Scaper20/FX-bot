@@ -37,3 +37,26 @@ strategies (IRL/ERL, Lingard, Ore's model: 24-53 trades per set) can swing on a 
 
 ## Results
 (appended after the run)
+Run 30 Nov 2026: `python -m backtest.range_v42 PAIR` for 9 markets, then no args (`backtest/out/rg42_summary.csv`,
+`rg42_verdict.csv`). How often each measure says "ranging" (GBP/USD H4 / D1): ADX 33% / 34%, choppiness 7% / 9%,
+efficiency ratio 67% / 68% (too broad: it can never keep half the trades), structure flips 34% / 50%, EMA crossings
+26% / 22%, 3-of-5 25% / 25%.
+
+**15 of 72 checks pass on all three sets** (about 2 would be expected by luck if the measures meant nothing).
+
+| Strategy | Filters that help (of 12) | Best one: avg R all -> kept (trades kept), main / fresh / live replay |
+|---|---|---|
+| Order block | 8 | D1 3-of-5: +0.06 -> +0.17 (51) / -0.07 -> +0.09 (58) / -0.54 -> -0.46 (59) |
+| Lingard | 4 | D1 ADX < 20: +0.22 -> +0.68 (14) / +0.53 -> +0.55 (21) / +0.06 -> +0.52 (26) |
+| Ore's model | 2 | D1 ADX < 20: +0.36 -> +0.46 (28) / +0.42 -> +0.60 (19) / +0.06 -> +0.21 (33) |
+| Toni | 1 | H4 EMA crossings: -0.06 -> -0.04 / -0.17 -> -0.07 / -0.11 -> -0.08 |
+| IRL/ERL | 0 | removing ranging trades hurts it (D1 ADX: +0.46 -> -0.04 on main) |
+| CRT | 0 | no filter lifts it above zero on any set except one |
+
+**D1 ADX(14) < 20** (skip when the daily trend strength is weak) is the one filter that helps three strategies
+(order block, Lingard, Ore's model) on all three sets. It removes about 15-40% of their trades. IRL/ERL and CRT,
+which are built around ranges, do worse without their ranging trades.
+
+**Read with care.** The order block stays negative on the live replay even after the filter (it loses less). Lingard
+and Ore's model keep 14-33 trades per set. The live replay overlaps the backtest on GBP/USD, gold and EUR/USD in
+2025-26 (the other 5 pairs are new). Nothing changes live without Ore's decision.
