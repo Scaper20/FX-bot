@@ -48,6 +48,8 @@ def load_stats() -> dict:
 
 
 def _prior(stats: dict) -> float:
+    if "prior" in stats.get("_meta", {}):            # fixed on GBP/USD + gold, so added pairs don't move their ranking
+        return float(stats["_meta"]["prior"])
     vals = [(v["n"], v["avg_R"]) for k, v in stats.items() if not k.startswith("_")]
     n = sum(a for a, _ in vals)
     return sum(a * b for a, b in vals) / n if n else 0.0
