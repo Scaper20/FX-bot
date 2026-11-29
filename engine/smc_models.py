@@ -8,6 +8,8 @@ stays valid)). The caller adds 2 spreads to the stop and sets the R targets.
 """
 from __future__ import annotations
 
+import os
+
 import numpy as np
 
 from . import structure as S
@@ -174,6 +176,11 @@ def lingard_setups(o, h, l, c, events, atr) -> list[dict]:
 VALID_ORE = 30
 
 
+# Spec v40 test switch (env ORE_BB_CLOSE): "" = live (the MSS may wick through the breaker's swing); "mss" / "decision"
+# = the M15 breaker counts only if a candle closed through the whole block by the MSS candle / by the BOS (order time).
+BB_CLOSE = os.environ.get("ORE_BB_CLOSE", "")
+
+
 def _zone_entry(lo, hi, d):
     """Near edge and far edge of a zone for a trade in direction d (sell: enter at the bottom, stop at the top)."""
     return (lo, hi) if d == -1 else (hi, lo)
@@ -201,6 +208,12 @@ def ore_reversal_setups(o, h, l, c, events) -> list[dict]:
             cands.append(("OB", e, far, (ob["first"], ob["last"], lo, hi), ob["kind"]))
         s = e1["broken"]
         bb = zone_block(o, h, l, c, s, -d, ahead=max(0, min(2, e1["j"] - s)), j=e1["j"], breaker=True, style=_SS.style_for("ore_poi"))
+        if bb and BB_CLOSE:                            # spec v40 test: a candle body must close through the block
+            lo, hi = _zone_low_high(bb)
+            end = e1["j"] if BB_CLOSE == "mss" else j
+            seg = c[bb["last"] + 1:end + 1]
+            if not len(seg) or not ((seg.min() < lo) if d == -1 else (seg.max() > hi)):
+                bb = None
         if bb:
             lo, hi = _zone_low_high(bb)
             e, far = _zone_entry(lo, hi, d)
