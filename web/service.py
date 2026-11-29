@@ -262,10 +262,10 @@ def run_scan(store, feed, now: pd.Timestamp | None = None, trigger: str = "manua
             kept = kept_all[pair]
             act = plan.get(pair)
             if act == "wait":
-                errors.append(f"{pair}: waiting for a full candle download next scan (8 calls a minute)")
+                hist_notes.append(f"{pair}: waiting for a full candle download next scan (8 calls a minute)")
                 continue
             if act == "skip":
-                errors.append(f"{pair}: skipped this scan to make room for a first candle download (8 calls a minute)")
+                hist_notes.append(f"{pair}: skipped this scan to make room for a first candle download (8 calls a minute)")
                 continue
             if act == "backfill":                     # this pair's call goes to older H1 instead of new M5
                 n0 = len(hist)
@@ -308,7 +308,7 @@ def run_scan(store, feed, now: pd.Timestamp | None = None, trigger: str = "manua
         store.add_credits(used)
     row["credits"] = used
     if not markets:
-        row.update(message="; ".join(errors) or "no data", finished_at=pd.Timestamp.now(tz="UTC").isoformat())
+        row.update(message="; ".join(errors + hist_notes) or "no data", finished_at=pd.Timestamp.now(tz="UTC").isoformat())
         store.add_scan(row)
         raise ScanError(row["message"])
     spreads = {p: float(settings["spreads"][p]) for p in markets}
