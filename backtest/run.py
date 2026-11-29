@@ -33,8 +33,8 @@ def run_pair(pair: str, period: str, spread_mult: float = 1.0, m1: pd.DataFrame 
              verbose: bool = True) -> tuple[pd.DataFrame, dict]:
     start, end = (pd.Timestamp(x, tz="UTC") for x in K.PERIODS[period])
     if m1 is None:
-        m1, _ = clean(load_m1_csv(ROOT / {**K.LIVE_PAIRS, **K.PAIRS}[pair]["file"]))
-    spread = {**K.LIVE_PAIRS, **K.PAIRS}[pair]["spread"] * spread_mult
+        m1, _ = clean(load_m1_csv(ROOT / {**K.LIVE_PAIRS, **K.PAID_PLAN_PAIRS, **K.PAIRS}[pair]["file"]))
+    spread = {**K.LIVE_PAIRS, **K.PAID_PLAN_PAIRS, **K.PAIRS}[pair]["spread"] * spread_mult
     mkt = Market(m1, data_end=end)
     rows, reasons = [], {}
     for range_tf, entry_tfs in K.RANGE_TO_ENTRY.items():
