@@ -32,3 +32,20 @@ Several rows have 20-50 trades per set; differences of 0.1-0.2R there can be luc
 
 ## Results
 (appended after the run)
+Run 29 Nov 2026: `python -m backtest.body_v39 PAIR` x 4, then no args (`backtest/out/ob39_summary.csv`).
+Average R after spread (trades); main = GBP/USD + gold, fresh = EUR/USD + silver:
+
+| Strategy | Wick (live) main | Wick fresh | Body main | Body fresh | Rule |
+|---|---|---|---|---|---|
+| Order block | -0.59 (28) | -0.31 (29) | **-0.37 (24)** | **-0.18 (25)** | body |
+| IRL/ERL | **+0.46 (24)** | **+0.10 (32)** | +0.23 (19) | -0.04 (24) | keep wick |
+| Toni | -0.06 (303) | -0.17 (333) | -0.06 (302) | -0.19 (331) | keep wick |
+| Lingard | -0.39 (17) | +0.38 (33) | +0.12 (22) | +0.08 (31) | keep wick |
+| Ore's model (incl. H4 zones) | +0.32 (34) | **+0.50 (30)** | +0.33 (34) | +0.28 (35) | keep wick |
+
+Totals on main (R), wick / body: order block -16.6 / -8.9; IRL/ERL +11.0 / +4.3; Toni -18.0 / -18.3;
+Lingard -6.6 / +2.7; Ore's model +10.9 / +11.2.
+
+**Verdict.** Only the order-block strategy passes the rule, and it still loses with the body entry (-0.37 / -0.18).
+Spec v38's Smart Risk block with Q1/Q2 does better for that strategy (+0.04 / -0.10). Ore's model: the body H4 zones
+leave main unchanged and cut fresh from +0.50 to +0.28. Live unchanged; Ore decides.
