@@ -25,3 +25,22 @@ the numbers and decides.
 
 ## Results
 (appended after the run)
+Run 29 Nov 2026 (`python -m backtest.ob_body_v36 PAIR` x 4, then no args). Average R after spread (trades):
+
+| TF | Filter | Set | Edge (live) | Body (Ore's drawing) |
+|---|---|---|---|---|
+| H4 | D1 + H4 | main | -0.59 (11) | -0.49 (10) |
+| H4 | D1 + H4 | fresh | -0.22 (10) | -0.32 (8) |
+| H1 | D1 + H4 | main | -0.59 (28) | -0.37 (24) |
+| H1 | D1 + H4 | fresh | -0.37 (29) | -0.28 (25) |
+| H1 | D1 | main | +0.06 (51) | +0.05 (42) |
+| H1 | D1 | fresh | -0.14 (65) | -0.11 (54) |
+| M15 | D1 + H4 | main | -0.15 (123) | -0.18 (102) |
+| M15 | D1 + H4 | fresh | -0.15 (105) | -0.17 (81) |
+| M15 | D1 | main | -0.03 (191) | -0.07 (155) |
+| M15 | D1 | fresh | -0.11 (189) | -0.23 (148) |
+
+Rule: H1 with D1 + H4: body better on both sets (-0.59 -> -0.37, -0.37 -> -0.28); all timeframes with D1: body
+worse on both (-0.03 -> -0.06, -0.12 -> -0.20). **Rule not met: live entry unchanged; Ore decides.** Every row is
+negative or near zero either way. H4 has only ~10 trades per set and none reached 3R inside the 3-day hold
+(v21's hold, too short for H4), so H4 says little.
