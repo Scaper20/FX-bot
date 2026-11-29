@@ -37,7 +37,7 @@ def load(prefix: str) -> pd.DataFrame:
 
 
 def summary() -> int:
-    runs = {"live (wick)": load("ob38_ore_{p}_v26.csv")  # the rule before v2.5, "mss": load("bb40_mss_{p}.csv"),
+    runs = {"live (wick)": load("ob38_ore_{p}_v26.csv"), "mss": load("bb40_mss_{p}.csv"),   # "live (wick)" = before v2.5
             "decision": load("bb40_decision_{p}.csv")}
     rows = []
     for name, d in runs.items():

@@ -27,8 +27,9 @@ def _zone_low_high(ob):
 # ------------------------------------------------------------------ order-block strategy (v21 test B)
 
 def orderblock_setups(o, h, l, c, events, key: str = "smc_ob") -> list[dict]:
-    """H1 MSS; Ore's 2/3-candle order block at the top/bottom of the move, complete by the MSS candle;
-    limit at the first candle's near edge; stop beyond the block / move extreme."""
+    """H1 MSS; the strategy's order block (style_for(key): Smart Risk + checks for smc_ob, Ore's 2/3-candle block for
+    irl_erl, engine v2.4) at the top/bottom of the move, complete by the MSS candle; limit at the block's near edge;
+    stop beyond the block / move extreme."""
     out = []
     for ev in events:
         if ev["kind"] != "MSS":
@@ -131,7 +132,7 @@ def toni_setups(o, h, l, c, events) -> list[dict]:
 
 def lingard_setups(o, h, l, c, events, atr) -> list[dict]:
     """First BOS after an MSS (wick breaks): its pullback (protected swing) is the first-pullback liquidity;
-    POI = Ore's order block beyond that liquidity, nearest to it (within 1.5 ATR), inside the move that made the
+    POI = the Lingard order block (Smart Risk since engine v2.4) beyond that liquidity, nearest to it (within 1.5 ATR), inside the move that made the
     new trend. Limit at the block's near edge, stop beyond it; liq = the BOS extreme (next liquidity)."""
     out, first_after = [], {}
     for ev in events:
@@ -190,8 +191,8 @@ def _zone_entry(lo, hi, d):
 
 def ore_reversal_setups(o, h, l, c, events) -> list[dict]:
     """MSS, then the next event is a BOS the same way; its protected swing is Liq (the trap). POI above Liq (sell):
-    OB = Ore's block at the top of the move; BB = Ore's opposite block at the swing the MSS broke (failed OB).
-    Limit placed at the BOS close."""
+    OB = Ore's block at the top of the move; BB = Ore's opposite block at the swing the MSS broke (failed OB), valid
+    once a candle body closed through it (BB_CLOSE, engine v2.5). Limit placed at the BOS close."""
     out = []
     for e1, e2 in zip(events[:-1], events[1:]):
         if e1["kind"] != "MSS" or e2["kind"] != "BOS" or e2["dir"] != e1["dir"]:
@@ -210,7 +211,7 @@ def ore_reversal_setups(o, h, l, c, events) -> list[dict]:
             cands.append(("OB", e, far, (ob["first"], ob["last"], lo, hi), ob["kind"]))
         s = e1["broken"]
         bb = zone_block(o, h, l, c, s, -d, ahead=max(0, min(2, e1["j"] - s)), j=e1["j"], breaker=True, style=_SS.style_for("ore_poi"))
-        if bb and BB_CLOSE:                            # spec v40 test: a candle body must close through the block
+        if bb and BB_CLOSE:                            # spec v40: a candle body must close through the block
             lo, hi = _zone_low_high(bb)
             end = e1["j"] if BB_CLOSE == "mss" else j
             seg = c[bb["last"] + 1:end + 1]

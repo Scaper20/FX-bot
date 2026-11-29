@@ -41,7 +41,8 @@ def main() -> int:
         d = d[(d["status"] == "filled") & d["R"].notna()]
         parts.append(d[ore_rules(d)])
     t = pd.concat(parts, ignore_index=True)
-    # order-block entries (E4/E5) re-run with the live CRT block (Smart Risk + FVG/sweep checks, spec v38, v2.4)
+    # order-block entries (E4/E5) re-run with the live CRT block (Smart Risk + FVG/sweep checks, spec v38, v2.4):
+    # backtest/crt_ob_v24.py PAIR -> backtest/out/crt_srq_PAIR.csv
     ob = []
     for pair in t["pair"].unique():
         f = ROOT / "backtest" / "out" / f"crt_srq_{pair}.csv"

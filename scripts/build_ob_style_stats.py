@@ -46,6 +46,9 @@ def main() -> int:
             print(f"{key:8s} {pair}: {r['n']} trades, avg {r['avg_R']:+.3f}R")
     if len(sys.argv) > 1:
         d = pd.concat([pd.read_csv(f) for f in sys.argv[1:]], ignore_index=True)
+        for key in LIVE:                              # replayed pairs with no trade: drop the old-block numbers
+            for pair in set(d["pair"]) - {"GBPUSD", "XAUUSD"}:
+                st.get(key, {}).pop(pair, None)
         d = d[(d["status"] == "filled") & d["R"].notna()]
         for (key, pair), g in d[d["strategy"].isin(list(LIVE))].groupby(["strategy", "pair"]):
             if pair in ("GBPUSD", "XAUUSD"):

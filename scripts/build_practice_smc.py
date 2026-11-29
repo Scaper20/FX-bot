@@ -6,7 +6,8 @@ Same method as the CRT practice (scripts/build_practice.py): candidate decision 
 (engine/smc_live._setups on the full history), then the LIVE scanner (scan_smc_pair) runs at that moment on replayed
 data, so the card holds only what was knowable then (bias, structure, zones). Cards the live scanner would not have
 shown (e.g. bias disagrees) are skipped. Outcomes are tracked afterwards on 1-minute data and revealed only after a
-review. History numbers are removed from the card (blind). Re-running replaces the SMC items, keeps the CRT ones.
+review. History numbers are removed from the card (blind). Re-running replaces the rebuilt strategies' items (--only;
+default all SMC strategies); their old items stay in the file as retired so given answers keep counting.
 """
 from __future__ import annotations
 
@@ -98,11 +99,18 @@ def main() -> int:
             print(f"{pair} {key}: {got} items from {tried} tried ({len(cand)} candidates), {time.time() - t0:.0f}s",
                   flush=True)
     old = json.load(gzip.open(OUT, "rt")) if OUT.exists() else []
-    keep = [it for it in old if (it.get("strategy") or it["card"].get("strategy") or "crt") not in keys]
+    new_ids = {it["id"] for it in items}
+    keep = []
+    for it in old:                                    # rebuilt strategies: old setups stay, retired (answers count)
+        if it["id"] in new_ids:
+            continue
+        if (it.get("strategy") or it["card"].get("strategy") or "crt") in keys:
+            it = {**it, "retired": True}
+        keep.append(it)
     order = rng.permutation(len(items))
     with gzip.open(OUT, "wt") as f:
         json.dump(keep + [items[i] for i in order], f, separators=(",", ":"))
-    ids = {it["id"] for it in items}
+    ids = new_ids | {it["id"] for it in keep}
     tags = tuple(f"-{k.upper()}-" for k in keys)
     for f in CHARTS.glob("P-*.json.gz"):                  # chart files of SMC items from earlier runs
         pid = f.name[:-len(".json.gz")]
