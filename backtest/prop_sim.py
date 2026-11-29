@@ -131,9 +131,9 @@ def run(trades: pd.DataFrame, rules: Rules, plan: Plan, start: pd.Timestamp, hor
     day = lambda ts: (ts.tz_convert(rules.day_tz) + shift).date()
     target_bal = rules.balance * (1 + rules.target)
     events = []                                   # (time, kind, idx): kind 0 = exit before 1 = fill at the same time
-    for i, r in enumerate(t.itertuples()):
-        events.append((r.fill, 1, i))
-        events.append((r.exit, 0, i))
+    for i, r in enumerate(t.itertuples()):        # 2 = a trade that fills and exits in the same candle: after its fill
+        events.append((r.fill, 1, i))             # (fixed 29 Nov 2026: such trades stayed open forever, blocking
+        events.append((r.exit, 2 if r.exit <= r.fill else 0, i))   # every later pass and hiding their -1R)
     events.sort()
     bal, peak, open_, size = rules.balance, rules.balance, set(), {}
     side = t["direction"].to_numpy() if "direction" in t else np.array(["long"] * len(t))
@@ -201,14 +201,14 @@ def run(trades: pd.DataFrame, rules: Rules, plan: Plan, start: pd.Timestamp, hor
         if rules.lock_at_start:
             floor = min(floor, rules.balance)
         if bal - day_start <= -rules.daily * rules.balance:
-            return {"result": "fail", "why": "daily", "days": (ts - start).days, "trades": len(taken),
+            return {"result": "fail", "why": "daily", "days": (ts - start).days, "at": ts, "trades": len(taken),
                     "paid": round(paid, 2), "payouts": n_pay}
         if bal <= floor:
-            return {"result": "fail", "why": "trailing", "days": (ts - start).days, "trades": len(taken),
+            return {"result": "fail", "why": "trailing", "days": (ts - start).days, "at": ts, "trades": len(taken),
                     "paid": round(paid, 2), "payouts": n_pay}
         peak = max(peak, bal)
         if not rules.payout_days and bal >= target_bal and len(days_traded) >= rules.min_days and not open_:
-            return {"result": "pass", "why": "", "days": (ts - start).days, "trades": len(taken)}
+            return {"result": "pass", "why": "", "days": (ts - start).days, "at": ts, "trades": len(taken)}
     if rules.payout_days and bal > rules.balance and not open_:
         paid += rules.split * (bal - rules.balance)
         n_pay += 1
