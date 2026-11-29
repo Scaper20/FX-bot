@@ -55,5 +55,42 @@ Baseline C 25.5% pass, $126 funded. Only GBP/AUD qualified so far (+4.0R own; 26
 pass 21.6%. **Ore's decision after the interim: add GBP/AUD and AUD/JPY live, keep USD/CHF.** The pre-registered verdict
 below still covers all 13 pairs.
 
-## Results
-(appended after the run)
+## Results (run 29 Nov 2026, all 13 pairs)
+- **Replays:** live scanner, Ore POI + IRL/ERL, 1 Jun 2022 to 18 Nov 2026, assumed spreads above.
+  - Half A ran in this session (AUD/JPY, GBP/NZD, AUD/CHF, GBP/CAD, NZD/CHF, CAD/CHF, EUR/NZD, BTC/USD).
+  - Half B ran in the second session (GBP/CHF, GBP/AUD, CAD/JPY, EUR/CAD, AUD/CAD).
+  - GBP/AUD was replayed on both machines and gave the same trades.
+- **Data:** all 13 pairs were available on the free plan. None needed a paid plan.
+- **Command:** `python -m backtest.complement_v33 --spec v34 --candles <dir> <replays>`, output `backtest/out/v34_complement.csv` (not tracked).
+
+### Baselines (1.5% risk)
+| Baseline | Trades | Net R | Pass | Funded payout |
+|---|---|---|---|---|
+| C | 110 | +34.5 | 25.5% | $126 |
+| C+silver | 134 | +42.5 | 24.5% | $101 |
+
+### Each candidate, own trades and added to C
+| Pair | Own trades | Own net R | C + pair pass | C + pair funded | Qualifies |
+|---|---|---|---|---|---|
+| EUR/NZD | 26 | +13.5 | 19.1% | $140 | no (pass lower) |
+| EUR/CAD | 30 | +13.2 | 23.5% | $159 | no (pass lower) |
+| AUD/JPY | 25 | +11.0 | 21.6% | $130 | no (pass lower) |
+| GBP/AUD | 21 | +4.0 | 26.5% | $137 | **yes** |
+| GBP/CAD | 15 | +1.0 | 15.2% | $96 | no |
+| CAD/CHF | 13 | −1.1 | 27.9% | $126 | no (own net R negative, funded lower) |
+| AUD/CHF | 20 | −2.0 | 21.0% | $119 | no |
+| GBP/NZD | 23 | −4.6 | 21.6% | $120 | no |
+| AUD/CAD | 17 | −5.0 | 14.7% | $128 | no |
+| CAD/JPY | 22 | −6.0 | 20.1% | $108 | no |
+| NZD/CHF | 13 | −7.2 | 24.4% | $115 | no |
+| GBP/CHF | 14 | −7.4 | 22.1% | $116 | no |
+| BTC/USD | 18 | −7.8 | 24.0% | $120 | no |
+
+With C+silver the same single pair qualifies: GBP/AUD (28.4% pass, $109 funded, against 24.5% and $101).
+
+### Verdict (selection rule)
+- **C:** only GBP/AUD qualifies, so no two-pair combination is possible. **Chosen: GBP/AUD.**
+- **C+silver:** the same, **GBP/AUD.** The two baselines agree.
+- **AUD/JPY (live since engine v2.2 by Ore's decision) does not qualify.** Its own trades are +11.0R, but adding it lowers the pass rate from 25.5% to 21.6%: challenges failing on the trailing limit rise from 45.6% to 63.2%.
+- **The live 6-pair plan** (C + GBP/AUD + AUD/JPY), from the 28 Nov run: 24.0% pass, $138 funded at 1.5%; 29.9% pass, $154 funded at 1.0%.
+- **Caveat:** every candidate has 13–30 trades in 4.5 years. GBP/AUD's edge over the baseline is +1.0 point of pass rate, from 21 trades, the best of 13 tries. It is not evidence that GBP/AUD will help live. The live record decides.
