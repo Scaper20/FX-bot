@@ -9,7 +9,8 @@ STRATEGIES = {
         "rules_word": "your CRT rules",
         "short": "D1/H4 range candle swept, C2 closes back inside C1's body, lower-timeframe trigger",
         "evidence": ("No edge found: targets reached at the chance rate in every test, about zero before costs "
-                     "and negative after the spread (specs v1–v12)."),
+                     "and negative after the spread (specs v1–v12). Order-block entries use the Smart Risk block "
+                     "with checks since 29 Nov 2026 (spec v38: less negative, still negative)."),
         "report": "backtest/reports/body_close_v12.md",
         "alert": "new",
         "practice": True,
@@ -18,9 +19,10 @@ STRATEGIES = {
         "name": "Order block",
         "long": "H1 order block · D1+H4 trend",
         "rules_word": "the order-block rules",
-        "short": "D1 and H4 trends agree, H1 market structure shift, Ore's 2/3-candle order block at the top/bottom, 3R",
-        "evidence": ("Rebuilt 27 Nov 2026 on real market structure (spec v22): 28 trades in 5 years on GBP/USD + "
-                     "gold, −0.59R a trade; −0.31R on EUR/USD + silver. No edge found; live by Ore's decision."),
+        "short": "D1 and H4 trends agree, H1 market structure shift, Smart Risk order block with FVG + sweep checks at the top/bottom, 3R",
+        "evidence": ("Smart Risk order block with checks since 29 Nov 2026 (spec v38): 72 trades in 5 years on "
+                     "GBP/USD + gold, +0.04R a trade; −0.10R over 74 on EUR/USD + silver (Ore's 2/3-candle block: "
+                     "−0.59R / −0.31R). About break-even; no edge found. Live by Ore's decision."),
         "report": "backtest/reports/smc_v22.md",
         "alert": "smc",
         "practice": False,
@@ -53,9 +55,10 @@ STRATEGIES = {
         "name": "Lingard",
         "long": "Lingard · first-pullback liquidity → order block",
         "rules_word": "Lingard's rules",
-        "short": "D1 trend, H4 first BOS after an MSS, order block beyond the first pullback, London/NY, 5R",
-        "evidence": ("Spec v22 (real market structure): H4 with the D1 trend 17 trades in 5 years on GBP/USD + gold, "
-                     "−0.39R; H1 56 trades −0.03R. Too few trades to judge; no edge found. Live by Ore's decision."),
+        "short": "D1 trend, H4 first BOS after an MSS, Smart Risk order block beyond the first pullback, London/NY, 5R",
+        "evidence": ("Smart Risk order block since 29 Nov 2026 (spec v38): H4 with the D1 trend 24 trades in 5 years "
+                     "on GBP/USD + gold, +0.22R a trade; +0.54R over 33 on EUR/USD + silver (Ore's block: −0.39R / "
+                     "+0.38R). Too few trades to judge; not proven. Live by Ore's decision."),
         "report": "backtest/reports/smc_v22.md",
         "alert": "lingard",
         "practice": False,

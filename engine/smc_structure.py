@@ -189,7 +189,15 @@ def irl_erl_bias(o, h, l, c, mode: str = "close"):
 
 # ------------------------------------------------------------------ Smart Risk order blocks (spec v38, 29 Nov 2026)
 
-OB_STYLE = os.environ.get("OB_STYLE", "ore")    # "ore" = Ore's 2/3-candle block (live); "sr" = Smart Risk; "srq" = + Q1/Q2
+# Styles: "ore" = Ore's 2/3-candle block; "sr" = Smart Risk; "srq" = Smart Risk + Q1/Q2; "body" = Ore's, body entry.
+# OB_STYLE (env) forces one style on every strategy (backtests, specs v38/v39). Unset = each strategy's live style.
+OB_STYLE = os.environ.get("OB_STYLE") or None
+LIVE_OB = {"smc_ob": "srq", "lingard": "sr", "crt": "srq"}   # Ore, 29 Nov 2026: the specs v38/v39 winners; rest "ore"
+
+
+def style_for(key: str) -> str:
+    """The order-block style strategy `key` uses (smc_ob, irl_erl, toni, lingard, ore_poi, crt)."""
+    return OB_STYLE or LIVE_OB.get(key, "ore")
 
 
 def sr_order_block(o, h, l, c, origin: int, direction: int, j: int | None = None, quality: bool = False):
@@ -218,20 +226,22 @@ def sr_order_block(o, h, l, c, origin: int, direction: int, j: int | None = None
             return None
     sg = -1.0 if direction == 1 else 1.0
     body = float(np.minimum(o[first:last + 1], c[first:last + 1]).min())
-    return {"first": first, "last": last, "kind": "Smart Risk", "near": sg * lo, "far": sg * hi,
+    return {"first": first, "last": last, "kind": "Smart Risk, FVG + sweep" if quality else "Smart Risk",
+            "near": sg * lo, "far": sg * hi,
             "body_edge": sg * body}
 
 
 def zone_block(o, h, l, c, origin: int, direction: int, ahead: int = 2, j: int | None = None,
-               breaker: bool = False):
-    """The order block every strategy uses, in the style OB_STYLE selects (live default: Ore's).
+               breaker: bool = False, style: str | None = None):
+    """The order block a strategy uses, in `style` (from style_for; default: OB_STYLE, else Ore's).
     "body" (spec v39): Ore's block with the near edge at the first candle's body (his H4 drawing); breakers
     (breaker=True) and the wick edge (near_wick) stay as in "ore"."""
-    if OB_STYLE in ("ore", "body"):
+    style = style or OB_STYLE or "ore"
+    if style in ("ore", "body"):
         ob = ore_order_block(o, h, l, c, origin, direction, ahead=ahead)
         if ob:
             ob["near_wick"] = ob["near"]
-            if OB_STYLE == "body" and not breaker:
+            if style == "body" and not breaker:
                 ob["near"] = ob["body_edge"]
         return ob
-    return sr_order_block(o, h, l, c, origin, direction, j=j, quality=OB_STYLE == "srq")
+    return sr_order_block(o, h, l, c, origin, direction, j=j, quality=style == "srq")

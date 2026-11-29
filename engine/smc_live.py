@@ -18,7 +18,7 @@ from .sessions import friday_late, in_killzone, session_flags
 from .setups import Market
 from .smc_models import LOOK, lingard_setups, orderblock_setups, ore_poi_setups, toni_setups
 from .smc_poi import first_touch, htf_zones
-from .smc_structure import external_structure, irl_erl_bias
+from .smc_structure import external_structure, irl_erl_bias, style_for
 from .strategies import STRATEGIES
 
 STATS_FILE = Path(__file__).resolve().parent / "data" / "smc_v22_stats.json"
@@ -127,7 +127,7 @@ def _setups(key: str, o, h, l, c, mkt: Market | None = None, t_open=None):
     if key == "ore_poi":
         return ore_poi_setups(o, h, l, c, ev, htf_poi(mkt), t_open, 900, types=POI_TYPES), ev
     if key in ("smc_ob", "irl_erl"):
-        out = orderblock_setups(o, h, l, c, ev)
+        out = orderblock_setups(o, h, l, c, ev, key=key)
         for x in out:
             x["model"] = key
         return out, ev
@@ -215,7 +215,7 @@ def scan_smc_pair(mkt: Market, pair: str, spread: float, only: tuple | None = No
             else:
                 origin = {"time": _ts(to[s["pullback"]]), "price": float(s["liquidity"]),
                           "label": "Liquidity (first pullback)"}
-                zone_label = "Order block (POI)"
+                zone_label = "Smart Risk order block (POI)" if style_for("lingard") in ("sr", "srq") else "Order block (POI)"
             bias_txt = " and ".join(_bias_label(tf, d) for tf in m["bias"])
             card = {
                 "id": f"{pair}-{key.upper()}-{dec.strftime('%Y%m%d%H%M')}-{side}", "strategy": key, "model": key,
@@ -273,13 +273,13 @@ def _poi_checks(s: dict, m: dict) -> list[dict]:
 
 PLAN = {     # one line per step, then the final card (shown as chat messages on Find a setup)
     "smc_ob": ["Bias: the D1 and H4 trends agree", "H1 market structure shift (MSS) with the bias",
-               "Limit order at your order block at the top/bottom of the move (setup card)"],
+               "Limit order at the Smart Risk order block (FVG + sweep checks) at the top/bottom of the move (setup card)"],
     "irl_erl": ["Bias: the H4 IRL/ERL draw agrees with the D1 trend", "H1 market structure shift (MSS) with the bias",
                 "Limit order at your order block at the top/bottom of the move (setup card)"],
     "toni": ["Bias: the D1 trend", "H1 MSS or multiple BOS, then the inducement",
              "Limit order at the closest untouched breaker / order block (setup card)"],
     "lingard": ["Bias: the D1 trend", "H4 first BOS after an MSS (first-pullback liquidity)",
-                "Limit order at the order block beyond the liquidity (setup card)"],
+                "Limit order at the Smart Risk order block beyond the liquidity (setup card)"],
     "ore_poi": ["Bias: the D1 trend", "Price taps a fresh H4 order block or FVG for the first time (breakers ignored)",
                 "M15 MSS → BOS → liquidity (the BOS pullback) taken",
                 "Limit order at the M15 breaker, else order block (setup card)"],

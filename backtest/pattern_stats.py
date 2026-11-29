@@ -41,6 +41,17 @@ def main() -> int:
         d = d[(d["status"] == "filled") & d["R"].notna()]
         parts.append(d[ore_rules(d)])
     t = pd.concat(parts, ignore_index=True)
+    # order-block entries (E4/E5) re-run with the live CRT block (Smart Risk + FVG/sweep checks, spec v38, v2.4)
+    ob = []
+    for pair in t["pair"].unique():
+        f = ROOT / "backtest" / "out" / f"crt_srq_{pair}.csv"
+        if not f.exists():
+            continue
+        d = pd.read_csv(f, low_memory=False, parse_dates=["decision_time"])
+        d = d[(d["status"] == "filled") & d["R"].notna()]
+        ob.append(d[ore_rules(d)].drop(columns=["period"], errors="ignore"))
+        t = t[~((t["pair"] == pair) & t["entry_type"].isin(["E4", "E5"]))]
+    t = pd.concat([t, *ob], ignore_index=True)
     risk = (t["stop"] - t["entry"]).abs()
     tgt = np.where(t["mgmt"].str.endswith("T3"), t["T3_px"], t["T2_px"])
     t["p_chance"] = risk / (risk + (t["entry"] - tgt).abs())
@@ -58,7 +69,7 @@ def main() -> int:
     OUT.parent.mkdir(parents=True, exist_ok=True)
     main = [(v["n"], v["avg_R"]) for k, v in out.items() if k.split("|")[0] in ("GBPUSD", "XAUUSD")]
     prior = round(sum(n * r for n, r in main) / sum(n for n, _ in main), 6)   # ranking prior: GBP/USD + gold only
-    meta = {"_meta": {"period": "2021-11-01 to 2024-12-31", "rules": "spec v1.3 recommended filters, body-close CRT (v1.4)",
+    meta = {"_meta": {"period": "2021-11-01 to 2024-12-31", "rules": "spec v1.3 recommended filters, body-close CRT (v1.4), Smart Risk order block for E4/E5 (v2.4)",
                       "trades": int(len(t)), "setups": int(t.groupby(["pair", "decision_time"]).ngroups),
                       "prior": prior, "note": "EUR/USD, USD/CHF, GBP/AUD, AUD/JPY added 28 Nov 2026 (Twelve Data M5 "
                       "for USD/CHF, GBP/AUD, AUD/JPY)"}}

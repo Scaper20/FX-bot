@@ -49,7 +49,9 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--per", type=int, default=40, help="setups per strategy (split across the pairs)")
     ap.add_argument("--seed", type=int, default=26)
+    ap.add_argument("--only", default="", help="comma list of strategies to rebuild; the others' items are kept")
     a = ap.parse_args()
+    keys = [k for k in MODELS if not a.only or k in a.only.split(",")]
     rng = np.random.default_rng(a.seed)
     m1 = {p: clean(load_m1_csv(ROOT / K.PAIRS[p]["file"]))[0] for p in K.PAIRS}
     feed = ReplayFeed(m1)
@@ -58,7 +60,7 @@ def main() -> int:
         end = m1[pair].index[-1] - pd.Timedelta("45D")
         full = Market(m1[pair], data_end=m1[pair].index[-1] + pd.Timedelta("1min"))
         sp = K.PAIRS[pair]["spread"]
-        for key in MODELS:
+        for key in keys:
             want, got, tried = a.per // len(K.PAIRS), 0, 0
             cand = candidates(full, key, end)
             for i in rng.permutation(len(cand)):
@@ -96,18 +98,18 @@ def main() -> int:
             print(f"{pair} {key}: {got} items from {tried} tried ({len(cand)} candidates), {time.time() - t0:.0f}s",
                   flush=True)
     old = json.load(gzip.open(OUT, "rt")) if OUT.exists() else []
-    keep = [it for it in old if (it.get("strategy") or it["card"].get("strategy") or "crt") == "crt"]
+    keep = [it for it in old if (it.get("strategy") or it["card"].get("strategy") or "crt") not in keys]
     order = rng.permutation(len(items))
     with gzip.open(OUT, "wt") as f:
         json.dump(keep + [items[i] for i in order], f, separators=(",", ":"))
     ids = {it["id"] for it in items}
-    tags = tuple(f"-{k.upper()}-" for k in MODELS)
+    tags = tuple(f"-{k.upper()}-" for k in keys)
     for f in CHARTS.glob("P-*.json.gz"):                  # chart files of SMC items from earlier runs
         pid = f.name[:-len(".json.gz")]
         if any(t in pid for t in tags) and pid not in ids:
             f.unlink()
     filled = sum(1 for it in items for s in it["outcome"].values() if s["status"] == "filled")
-    print(f"wrote {len(keep)} CRT + {len(items)} SMC practice setups ({filled} filled) to {OUT}, "
+    print(f"kept {len(keep)} + wrote {len(items)} new practice setups ({filled} filled) to {OUT}, "
           f"{OUT.stat().st_size / 1e6:.1f} MB")
     return 0
 

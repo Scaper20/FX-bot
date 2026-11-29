@@ -42,8 +42,11 @@ def _sd(xs):
 def _z_vs(xs, ref):
     """z of mean(xs) against a fixed reference value."""
     sd = _sd(xs)
-    if not xs or sd in (None, 0) or ref is None:
+    if not xs or sd is None or ref is None:
         return None
+    if sd == 0:                       # every result identical (e.g. all full stops): only the direction is known
+        diff = _mean(xs) - ref
+        return None if diff == 0 or len(xs) < 2 else math.copysign(99.0, diff)
     return (_mean(xs) - ref) / (sd / math.sqrt(len(xs)))
 
 

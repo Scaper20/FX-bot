@@ -52,7 +52,7 @@ def run_pair(pair: str) -> pd.DataFrame:
     oc, free = Outcome(m1, sp, "H1"), Outcome(m1, 0.0, "H1")
     oc.hold = free.hold = pd.Timedelta("5D").value
     ev = external_structure(o, h, l, c, "close")
-    orders = [("OB", s) for s in orderblock_setups(o, h, l, c, ev)]
+    orders = [("OB", s) for s in orderblock_setups(o, h, l, c, ev, key="irl_erl")]
     for e in ev:                                   # market entry at the MSS close, stop beyond the move's extreme
         if e["kind"] == "MSS":
             p, d = e["protected"], e["dir"]

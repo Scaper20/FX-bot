@@ -29,7 +29,7 @@
 <section class="card">
   <h2>Entry options</h2>
   <ul>
-    <li><b>Entries:</b> market at the trigger close; limit at the lower-timeframe FVG (edge or middle); limit at the order block (open or middle). Order blocks count only if they took liquidity and left an FVG.</li>
+    <li><b>Entries:</b> market at the trigger close; limit at the lower-timeframe FVG (edge or middle); limit at the order block (near edge or middle). The order block is the <b>Smart Risk block with checks</b> at the top of the sweep: the last up-close candle run (down-close for buys) at or up to 3 candles before it, which took the previous candle's high and whose move away left an FVG (since 29 Nov 2026, spec v38).</li>
     <li><b>Stops, sized for the spread:</b> beyond the sweep extreme plus 2 spreads (default), or plus 0.1 ATR; the tight FVG/OB stop is shown only when the spread is under 15% of the risk.</li>
     <li><b>Targets:</b> the opposite side of the range or the next swing beyond it, all at once or half off at the 50% level with the stop moved to entry.</li>
     <li><b>Order rules:</b> an unfilled limit is dropped when the second range candle after the sweep candle closes (D1 about 2 days, H4 about 8 hours), or earlier if price reaches the 50% level first. Tested (v13): fills after price already reached 50% lose about −0.4R each, so the cancel stays.</li>
@@ -41,15 +41,18 @@
   <p>Killzone, FVG and order block present, both CISD and MSS, mid-timeframe MSS, HTF MSS, MSnR level, sweep candle size and depth. None of them changed results versus chance in any test from 2021 to 2026, so they are information for your judgment, not rules.</p>
   <p class="muted small">Option history: {{ meta.get('trades', '?') }} simulated trades from {{ meta.get('setups', '?') }} setups, {{ meta.get('period', '') }}. 2025–2026 has since been tested too (your all-years decision); see Backtest.</p>
 </section>
-<h2 style="margin-top:22px">Market structure (shared by the order block, Toni and Lingard)</h2>
+<h2 style="margin-top:22px">Market structure and order blocks (shared by the smart-money strategies)</h2>
 <section class="card">
   <p class="small">Rebuilt 27 Nov 2026 after your drawing review. Only the main (external) swings count:</p>
   <ul class="small">
     <li><b>BOS</b> = a break of the high (or low) of the current leg, once a pullback has fixed it (2 lower highs after it).</li>
     <li><b>MSS</b> = a break of the protected swing: the higher low (or lower high) that launched the last BOS. "A break is a break": spike wicks and news candles count.</li>
     <li>Small swings inside a leg are internal structure and are ignored. Trend = the direction of the last BOS/MSS (D1 and H4 for bias).</li>
-    <li><b>Order block (your definition)</b> = a 2-candle engulfing, or candle + pin bar + engulfing, where the last candle closes beyond the bodies of the one or two before it; the box is drawn from the first candle.</li>
+    <li><b>Order block (your definition)</b> = a 2-candle engulfing, or candle + pin bar + engulfing, where the last candle closes beyond the bodies of the one or two before it; the box is drawn from the first candle. Used by IRL/ERL, Toni and Ore's model.</li>
+    <li><b>Smart Risk order block</b> = the last opposite-colour candle, or run of them, at or up to 3 candles before the start of the move (sells: the last up-close candles; buys: the last down-close candles); the box is the run's high to low. Used by Lingard.</li>
+    <li><b>Smart Risk order block with checks</b> = the same, only when the move away left a <b>fair value gap</b> (Q1) and the block <b>took the previous candle's high/low</b> (Q2). Used by the order-block strategy and CRT.</li>
   </ul>
+  <p class="muted small">Each strategy uses the block that tested best for it (specs v38 and v39, 29 Nov 2026, your choice): Smart Risk with checks for the order block (−0.59R → +0.04R on GBP/USD + gold, −0.31R → −0.10R on EUR/USD + silver) and CRT; Smart Risk for Lingard (−0.39R → +0.22R, +0.38R → +0.54R, few trades); your block kept for IRL/ERL, Toni and Ore's model, where it did better. Entry at the body instead of the wick (your H4 drawing) was tested in every strategy and only helped the order-block strategy, less than Smart Risk.</p>
 </section>
 
 <h2 id="smc_ob" style="margin-top:22px">2 · Order block (H1 order block · D1+H4 trend)</h2>
@@ -58,8 +61,8 @@
   <ol>
     <li><b>Trend:</b> D1 and H4 external trends point the same way.</li>
     <li><b>MSS</b> on H1 in that direction (body close beyond the protected swing).</li>
-    <li><b>Order block:</b> your 2/3-candle block at the top (sells) or bottom (buys) of the move the MSS came from, complete by the MSS candle.</li>
-    <li><b>Entry:</b> limit at the first candle's near edge, valid 12 H1 candles. <b>Stop:</b> beyond the block / the move's extreme + 2 spreads. <b>Target:</b> 3R. Closed after 5 trading days if neither is hit.</li>
+    <li><b>Order block:</b> the <b>Smart Risk block with checks</b> at the top (sells) or bottom (buys) of the move the MSS came from: the last opposite-colour candle run, which took the previous candle's high/low, with a fair value gap in the move away, complete by the MSS candle.</li>
+    <li><b>Entry:</b> limit at the block's near edge (sells: its low; buys: its high), valid 12 H1 candles. <b>Stop:</b> beyond the block / the move's extreme + 2 spreads. <b>Target:</b> 3R. Closed after 5 trading days if neither is hit.</li>
   </ol>
 </section>
 
@@ -73,7 +76,7 @@
     <li><b>Order block:</b> your 2/3-candle block at the top/bottom of the move, complete by the MSS candle.</li>
     <li><b>Entry:</b> limit at the first candle's near edge, valid 12 H1 candles. <b>Stop:</b> beyond the block + 2 spreads. <b>Target:</b> 3R. Closed after 5 trading days.</li>
   </ol>
-  <p class="muted small">Same entry as the order-block strategy; only the bias differs (IRL/ERL instead of the D1 + H4 trend). Order-block cards also show the IRL/ERL state for comparison.</p>
+  <p class="muted small">Same steps as the order-block strategy, but with your block (it tested better here than Smart Risk) and the IRL/ERL bias instead of the D1 + H4 trend. Order-block cards also show the IRL/ERL state for comparison.</p>
 </section>
 
 <h2 id="toni" style="margin-top:22px">4 · Toni Iyke (structure → inducement → POI)</h2>
@@ -94,7 +97,7 @@
   <ol>
     <li><b>Trend:</b> D1 external trend (stands in for his monthly/weekly top-down).</li>
     <li><b>Structure</b> on H4 with wick breaks (his rule). After an MSS, the <b>first BOS</b> in the same direction makes its pullback the first-pullback liquidity.</li>
-    <li><b>POI:</b> your 2/3-candle order block just beyond that liquidity (within 1.5 ATR), inside the move that started the trend.</li>
+    <li><b>POI:</b> the <b>Smart Risk order block</b> (last opposite-colour candle run before the move) just beyond that liquidity (within 1.5 ATR), inside the move that started the trend.</li>
     <li><b>Entry:</b> limit at its near edge, in London or New York hours. <b>Stop:</b> beyond the block + 2 spreads. <b>Target:</b> 5R (his minimum). Valid 20 H4 candles; closed after 10 days.</li>
   </ol>
   <p class="muted small">Not automated: his monthly → weekly top-down, breakers, fake zones and the lower-timeframe confirmation entry. Use the review tags for those.</p>

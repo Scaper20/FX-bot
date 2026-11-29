@@ -23,3 +23,29 @@ def test_body_style_moves_near_edge_only(monkeypatch):
     assert wick["near"] == l[1] and body["near"] == min(o[1], c[1])       # sell: wick low -> body bottom
     assert body["far"] == wick["far"] and body["near_wick"] == l[1]
     assert bb["near"] == l[1]                                             # breakers unchanged
+
+
+def test_live_block_per_strategy(monkeypatch):
+    """Engine v2.4 (Ore, 29 Nov 2026): each strategy's best block from specs v38/v39; an OB_STYLE env forces one."""
+    monkeypatch.setattr(SS, "OB_STYLE", None)
+    got = {k: SS.style_for(k) for k in ("smc_ob", "irl_erl", "toni", "lingard", "ore_poi", "crt")}
+    assert got == {"smc_ob": "srq", "irl_erl": "ore", "toni": "ore", "lingard": "sr", "ore_poi": "ore", "crt": "srq"}
+    monkeypatch.setattr(SS, "OB_STYLE", "ore")
+    assert SS.style_for("smc_ob") == "ore"
+
+
+def test_order_block_and_irl_erl_use_their_own_block(monkeypatch):
+    from engine import smc_models as M
+    monkeypatch.setattr(SS, "OB_STYLE", None)
+    seen = []
+    real = SS.zone_block
+
+    def spy(*a, **k):
+        seen.append(k.get("style"))
+        return real(*a, **k)
+    monkeypatch.setattr(M, "zone_block", spy)
+    o, h, l, c = _sell_block()
+    ev = [{"kind": "MSS", "j": 3, "dir": -1, "protected": 1, "broken": 0, "level": 1.0}]
+    M.orderblock_setups(o, h, l, c, ev)
+    M.orderblock_setups(o, h, l, c, ev, key="irl_erl")
+    assert seen == ["srq", "ore"]

@@ -1,26 +1,28 @@
 {
  "smc_ob": {
   "GBPUSD": {
-   "n": 15,
-   "avg_R": -0.75,
-   "win_rate": 0.067,
+   "n": 34,
+   "avg_R": -0.17,
+   "win_rate": 0.294,
    "first": "2021-11-29T15:00:00+00:00",
-   "last": "2025-03-18T10:00:00+00:00",
-   "enough": false,
-   "score": -0.75,
-   "fresh_avg_R": -0.313,
-   "fresh_n": 29
+   "last": "2026-08-13T13:00:00+00:00",
+   "enough": true,
+   "score": -0.17,
+   "fresh_avg_R": -0.097,
+   "fresh_n": 74,
+   "source": "spec v38 backtest, Smart Risk + checks block"
   },
   "XAUUSD": {
-   "n": 13,
-   "avg_R": -0.408,
-   "win_rate": 0.154,
-   "first": "2022-10-11T16:00:00+00:00",
-   "last": "2026-10-16T13:00:00+00:00",
-   "enough": false,
-   "score": -0.408,
-   "fresh_avg_R": -0.313,
-   "fresh_n": 29
+   "n": 38,
+   "avg_R": 0.225,
+   "win_rate": 0.474,
+   "first": "2022-04-19T12:00:00+00:00",
+   "last": "2026-10-29T08:00:00+00:00",
+   "enough": true,
+   "score": 0.225,
+   "fresh_avg_R": -0.097,
+   "fresh_n": 74,
+   "source": "spec v38 backtest, Smart Risk + checks block"
   },
   "AUDJPY": {
    "n": 18,
@@ -253,26 +255,28 @@
  },
  "lingard": {
   "GBPUSD": {
-   "n": 11,
-   "avg_R": -0.287,
-   "win_rate": 0.182,
+   "n": 16,
+   "avg_R": 0.513,
+   "win_rate": 0.312,
    "first": "2022-02-07T12:00:00+00:00",
    "last": "2026-05-11T16:00:00+00:00",
    "enough": false,
-   "score": -0.287,
-   "fresh_avg_R": 0.384,
-   "fresh_n": 33
+   "score": 0.513,
+   "fresh_avg_R": 0.538,
+   "fresh_n": 33,
+   "source": "spec v38 backtest, Smart Risk block"
   },
   "XAUUSD": {
-   "n": 6,
-   "avg_R": -0.579,
-   "win_rate": 0.167,
+   "n": 8,
+   "avg_R": -0.375,
+   "win_rate": 0.125,
    "first": "2022-07-20T20:00:00+00:00",
    "last": "2026-09-16T20:00:00+00:00",
    "enough": false,
-   "score": -0.579,
-   "fresh_avg_R": 0.384,
-   "fresh_n": 33
+   "score": -0.375,
+   "fresh_avg_R": 0.538,
+   "fresh_n": 33,
+   "source": "spec v38 backtest, Smart Risk block"
   },
   "AUDJPY": {
    "n": 4,

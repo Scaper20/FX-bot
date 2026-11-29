@@ -213,10 +213,11 @@ def find_orders(mkt: Market, range_tf: str, entry_tf: str, i: int, k: int, mirro
                  decision_time=pd.Timestamp(t_dec, tz="UTC"), min_expiry=exp,
                  mtf_mss=_mtf_mss(mkt, range_tf, mirrored, E.t_open[top], t_dec))
         fvg = S.latest_open_bear_fvg(E.h, E.l, top, decision)
-        if SMC.OB_STYLE == "ore":
+        ob_style = SMC.style_for("crt")
+        if ob_style not in ("sr", "srq"):     # CRT's own block (its E4 is already the body)
             ob = S.bear_order_block(E.o, E.h, E.l, E.c, top, decision, K.OB_SEARCH)
-        else:                                       # Smart Risk block at the top (spec v38 test switch)
-            sr = SMC.sr_order_block(E.o, E.h, E.l, E.c, top, -1, j=decision, quality=SMC.OB_STYLE == "srq")
+        else:                                       # Smart Risk block at the top (spec v38; live for CRT since v2.4)
+            sr = SMC.sr_order_block(E.o, E.h, E.l, E.c, top, -1, j=decision, quality=ob_style == "srq")
             ob = sr and {"open": sr["near"], "mean": (sr["near"] + sr["far"]) / 2, "high": sr["far"]}
         f.update(has_fvg=fvg is not None, has_ob=ob is not None)
         price_now = E.c[decision]

@@ -1,11 +1,13 @@
 """Merge a freshly built practice set into the live one without losing anyone's answers.
 
-    python scripts/merge_practice.py NEW_FILE
+    python scripts/merge_practice.py NEW_FILE [--retire STRATEGY,...]
 
 - Every setup in NEW_FILE is active.
 - Old setups stay in the file (answers already given keep counting in everyone's stats), but any
   whose C2 did not close inside C1's body (Ore's rule, 23 Nov 2026) are marked retired and never
   served again. Old setups that do meet the rule stay active.
+- --retire crt,smc_ob: old setups of those strategies that are not in NEW_FILE are retired too (rules changed,
+  e.g. the order block in engine v2.4, 29 Nov 2026).
 """
 from __future__ import annotations
 
@@ -34,16 +36,19 @@ def body_ok(item: dict) -> bool:
 
 def main() -> int:
     new = json.load(gzip.open(sys.argv[1], "rt"))
+    retire = set(sys.argv[sys.argv.index("--retire") + 1].split(",")) if "--retire" in sys.argv else set()
     old = service.practice_items()
     new_ids = {it["id"] for it in new}
     for it in new:
-        assert body_ok(it), f"new setup {it['id']} breaks the body rule"
+        if (it.get("strategy") or it["card"].get("strategy") or "crt") == "crt":
+            assert body_ok(it), f"new setup {it['id']} breaks the body rule"
     kept, retired = [], 0
     for it in old:
         if it["id"] in new_ids:
             continue
         it = dict(it)
-        it["retired"] = not body_ok(it)
+        strat = it.get("strategy") or it["card"].get("strategy") or "crt"
+        it["retired"] = strat in retire or it.get("retired", False) or (strat == "crt" and not body_ok(it))
         retired += it["retired"]
         kept.append(it)
     merged = new + kept

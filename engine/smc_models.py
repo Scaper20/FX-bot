@@ -24,7 +24,7 @@ def _zone_low_high(ob):
 
 # ------------------------------------------------------------------ order-block strategy (v21 test B)
 
-def orderblock_setups(o, h, l, c, events) -> list[dict]:
+def orderblock_setups(o, h, l, c, events, key: str = "smc_ob") -> list[dict]:
     """H1 MSS; Ore's 2/3-candle order block at the top/bottom of the move, complete by the MSS candle;
     limit at the first candle's near edge; stop beyond the block / move extreme."""
     out = []
@@ -32,7 +32,7 @@ def orderblock_setups(o, h, l, c, events) -> list[dict]:
         if ev["kind"] != "MSS":
             continue
         j, d, p = ev["j"], ev["dir"], ev["protected"]
-        ob = zone_block(o, h, l, c, p, d, ahead=min(2, j - p), j=j)
+        ob = zone_block(o, h, l, c, p, d, ahead=min(2, j - p), j=j, style=_SS.style_for(key))
         if not ob:
             continue
         ext = h[p] if d == -1 else l[p]
@@ -96,17 +96,17 @@ def toni_setups(o, h, l, c, events) -> list[dict]:
                 cands.append(("breaker", bt, bt, l[s], (s, s, l[s], h[s])))
             else:
                 cands.append(("breaker", bb, bb, h[s], (s, s, l[s], h[s])))
-        ob = zone_block(o, h, l, c, p, d, ahead=min(2, j - p), j=j)
+        ob = zone_block(o, h, l, c, p, d, ahead=min(2, j - p), j=j, style=_SS.style_for("toni"))
         if ob:
             f0 = ob["first"]
             body = abs(c[f0] - o[f0])
             if d == 1:
                 wick = h[f0] - max(o[f0], c[f0])
-                e = h[f0] if wick < body and _SS.OB_STYLE != "body" else max(o[f0], c[f0])
+                e = h[f0] if wick < body and _SS.style_for("toni") != "body" else max(o[f0], c[f0])
                 cands.append(("order block", max(o[f0], c[f0]), e, ob["far"], (f0, ob["last"], *_zone_low_high(ob))))
             else:
                 wick = min(o[f0], c[f0]) - l[f0]
-                e = l[f0] if wick < body and _SS.OB_STYLE != "body" else min(o[f0], c[f0])
+                e = l[f0] if wick < body and _SS.style_for("toni") != "body" else min(o[f0], c[f0])
                 cands.append(("order block", min(o[f0], c[f0]), e, ob["far"], (f0, ob["last"], *_zone_low_high(ob))))
         # rule 3 (unmitigated: the inducement leg never reached the body) and rule 4 (closest to the inducement)
         if d == 1:
@@ -147,7 +147,7 @@ def lingard_setups(o, h, l, c, events, atr) -> list[dict]:
         liq_px = l[p] if d == 1 else h[p]
         best = None
         for origin in range(max(0, mss["protected"] - 2), ev["broken"] + 1):
-            ob = zone_block(o, h, l, c, origin, d, j=j)
+            ob = zone_block(o, h, l, c, origin, d, j=j, style=_SS.style_for("lingard"))
             if not ob or ob["last"] > j:
                 continue
             e = ob["near"]
@@ -192,7 +192,7 @@ def ore_reversal_setups(o, h, l, c, events) -> list[dict]:
         liq = h[li] if d == -1 else l[li]
         cands = []
         top = e1["protected"]
-        ob = zone_block(o, h, l, c, top, d, ahead=max(0, min(2, e1["j"] - top)), j=e1["j"])
+        ob = zone_block(o, h, l, c, top, d, ahead=max(0, min(2, e1["j"] - top)), j=e1["j"], style=_SS.style_for("ore_poi"))
         if ob:
             lo, hi = _zone_low_high(ob)
             ext = h[top] if d == -1 else l[top]
@@ -200,7 +200,7 @@ def ore_reversal_setups(o, h, l, c, events) -> list[dict]:
             far = max(hi, ext) if d == -1 else min(lo, ext)
             cands.append(("OB", e, far, (ob["first"], ob["last"], lo, hi), ob["kind"]))
         s = e1["broken"]
-        bb = zone_block(o, h, l, c, s, -d, ahead=max(0, min(2, e1["j"] - s)), j=e1["j"], breaker=True)
+        bb = zone_block(o, h, l, c, s, -d, ahead=max(0, min(2, e1["j"] - s)), j=e1["j"], breaker=True, style=_SS.style_for("ore_poi"))
         if bb:
             lo, hi = _zone_low_high(bb)
             e, far = _zone_entry(lo, hi, d)
@@ -229,7 +229,7 @@ def ore_continuation_setups(o, h, l, c, events) -> list[dict]:
         li = b["protected"]
         liq = l[li] if d == 1 else h[li]
         s = a["broken"]
-        bb = zone_block(o, h, l, c, s, -d, ahead=max(0, min(2, a["j"] - s)), j=a["j"], breaker=True)
+        bb = zone_block(o, h, l, c, s, -d, ahead=max(0, min(2, a["j"] - s)), j=a["j"], breaker=True, style=_SS.style_for("ore_poi"))
         if bb:
             lo, hi = _zone_low_high(bb)
             zone, shape = (bb["first"], bb["last"], lo, hi), bb["kind"]
