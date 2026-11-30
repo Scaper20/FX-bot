@@ -182,6 +182,9 @@ VALID_ORE = 30
 # Env ORE_BB_CLOSE: "mss" = by the MSS candle (tested worse); "wick" = the old rule (MSS wick-break only).
 BB_CLOSE = os.environ.get("ORE_BB_CLOSE", "decision")
 BB_CLOSE = "" if BB_CLOSE == "wick" else BB_CLOSE
+# Spec v44 test switch (env ORE_POI_BREAK): "m15" / "h4" = the setup is invalid if a candle closed through the H4 zone's
+# far side between the first touch and the order; "" (default) = live rule (only the top must lie inside the zone).
+POI_BREAK = os.environ.get("ORE_POI_BREAK", "")
 
 
 def _zone_entry(lo, hi, d):
@@ -270,6 +273,8 @@ def ore_poi_setups(o, h, l, c, events, Z, t_open, tf_sec: int, gap_max: int = 30
     decision: the breaker entry if valid, else the order block at the top."""
     from .smc_poi import tapped_zone
 
+    t_open = np.asarray(t_open, dtype=np.int64)
+    h4_close = (t_open + tf_sec * 10**9) % (4 * 3600 * 10**9) == 0      # M15 candles that close an H4 candle
     best = {}
     for s in ore_reversal_setups(o, h, l, c, events):
         top, d, j = s["top"], s["dir"], s["decision"]
@@ -279,9 +284,19 @@ def ore_poi_setups(o, h, l, c, events, Z, t_open, tf_sec: int, gap_max: int = 30
         z = tapped_zone(Z, d, int(t_open[top]), float(px), tap_window * tf_sec * 10**9, types)
         if z is None:
             continue
-        s = {**s, "model": "ore_poi", "htf_poi": {"type": str(z["type"]), "htf": str(z["htf"]), "lo": float(z["lo"]),
-                                                  "hi": float(z["hi"]), "created": int(z["created"]),
-                                                  "touch": int(z["touch"])}}
+        # spec v44: closes through the zone's far side (sell zone: above its high), before and after the order
+        far = float(z["hi"]) if d == -1 else float(z["lo"])
+        through = (c > far) if d == -1 else (c < far)
+        a = int(np.searchsorted(t_open, int(z["touch"]), side="left"))
+        if POI_BREAK and (through[a:j + 1] & (h4_close[a:j + 1] if POI_BREAK == "h4" else True)).any():
+            continue
+        after = {}
+        for name, mask in (("m15", through), ("h4", through & h4_close)):
+            k = np.flatnonzero(mask[j + 1:])
+            after[name] = int(j + 1 + k[0]) if len(k) else None
+        s = {**s, "model": "ore_poi", "poi_break_after": after,
+             "htf_poi": {"type": str(z["type"]), "htf": str(z["htf"]), "lo": float(z["lo"]), "hi": float(z["hi"]),
+                         "created": int(z["created"]), "touch": int(z["touch"])}}
         key = (j, d)
         if key not in best or (s["variant"] == "BB" and best[key]["variant"] != "BB"):
             best[key] = s

@@ -26,6 +26,7 @@ from engine.smc_structure import external_structure  # noqa: E402
 
 OUT = ROOT / "backtest" / "out" / f"v26_trades{'' if os.environ.get('ORE_MODE', 'wick') == 'wick' else '_close'}.csv"
 TF, MULT, HOLD = "M15", 3, "5D"
+CANCEL = os.environ.get("ORE_POI_CANCEL", "")         # spec v44: "m15" / "h4" cancels a pending order at a close through the zone
 MODE = os.environ.get("ORE_MODE", "wick")       # 29 Nov 2026: ORE_MODE=close tests body-close breaks on M15 (Ore)
 
 
@@ -53,7 +54,10 @@ def run_pair(pair: str) -> list[dict]:
         e = s["entry"]
         stop = s["far"] + 2 * sp * (-1 if d == 1 else 1)
         tgt = e + d * MULT * abs(e - stop)
-        res = oc(side, e, stop, None, tgt, None, (int(Eo[j + 1]), int(Ec[min(j + s["valid"], n - 1)])))
+        end = int(Ec[min(j + s["valid"], n - 1)])
+        if CANCEL and s["poi_break_after"].get(CANCEL) is not None:   # spec v44: cancel at a close through the zone
+            end = min(end, int(Ec[s["poi_break_after"][CANCEL]]))
+        res = oc(side, e, stop, None, tgt, None, (int(Eo[j + 1]), end))
         filled = bool(res) and res["R"] is not None
         rows.append({"pair": pair, "side": side, "variant": s["variant"], "poi": s["htf_poi"]["type"], "t_dec": t,
                      "e": e, "stop": stop,
