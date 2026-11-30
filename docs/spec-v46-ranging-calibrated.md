@@ -33,5 +33,23 @@ The spec v45 part 2 test, unchanged, with the fitted rule in place of the box ru
 strategy, three sets, other window lengths (D1 15/30, H4 22/45), random-removal luck test. Nothing goes live without
 passing it and Ore's decision.
 
+## Addendum (30 Nov 2026, after Ore labelled, before anything was computed on the labels)
+Ore with his labels: "check if it is creating equal lows and equal highs, and then if it breaks out of that ... trending
+is going to keep breaking structure. So if it doesn't break structure and create an equal low or equal high, the market
+is ranging ... also check the volume. If the volume is very small ... it also contributes to market ranging."
+
+**Ore's rule, coded with settings fixed now (scored on all 40 labels; not fitted, so no split is needed):**
+- *No break of structure:* no BOS or MSS (external structure, close breaks, same timeframe, the code all smart-money
+  strategies use) inside the window.
+- *Equal highs or lows:* two swing highs (5-candle swings) inside the window within 0.1 x ATR(14) of each other (the
+  equal-highs tolerance used in spec v37), or two swing lows likewise. Variant: 0.25 x ATR(14).
+- *Not broken out:* no close beyond those equal highs (above) or equal lows (below) after the second swing formed.
+- Ranging = all three. Also reported: each part alone, and "no break of structure" alone.
+**Volume:** tick volume exists only in the Dukascopy data (GBP/USD, gold, EUR/USD, silver); the 5 Twelve Data pairs and
+the live Twelve Data forex feed have none. Reported for those 4 markets: window volume relative to the 100 candles
+before it, Range vs Trending labels. Descriptive only: it cannot be used live as things stand.
+The pre-registered fit (above) runs unchanged; Ore's rule is reported beside it, and its features are not added to the
+fit's candidate list (that would be choosing after seeing the answers).
+
 ## Results
 (appended after Ore's labels)
