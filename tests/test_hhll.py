@@ -37,3 +37,16 @@ def test_hold_and_break_versions_always_give_a_direction_after_the_first_pattern
     for f in (hhll_hold, swing_break_trend):
         full = f(h, l, c)
         assert all(f(h[:k + 1], l[:k + 1], c[:k + 1])[-1] == full[k] for k in range(len(c)))
+
+
+def test_weekly_and_monthly_candles_group_days_correctly():
+    import pandas as pd
+    from engine.htf_bias import monthly, weekly
+    idx = pd.DatetimeIndex(["2026-04-26", "2026-04-27", "2026-04-30", "2026-05-01", "2026-05-03", "2026-05-04"], tz="UTC")
+    D = pd.DataFrame({"open": [1, 2, 3, 4, 5, 6], "high": [1, 2, 3, 4, 5, 6], "low": [1, 2, 3, 4, 5, 6],
+                      "close": [1, 2, 3, 4, 5, 6]}, index=idx, dtype=float)
+    D["close_time_utc"] = D.index + pd.Timedelta("1D")
+    W = weekly(D)                       # Sun 26 Apr opens the week of Mon 27 Apr; Sun 3 May opens the next week
+    assert list(W.index.strftime("%m-%d")) == ["04-27", "05-04"] and list(W["open"]) == [1, 5]
+    M = monthly(D)                      # Thu 30 Apr stays in April; Fri 1 May and Sun 3 May are May
+    assert list(M["close"]) == [3, 6] and list(M["open"]) == [1, 4]
