@@ -453,12 +453,21 @@ def _watch_ore(mkt: Market, pair: str, w: dict, d: int, price: float, F: pd.Data
                      f"(H4 breakers are ignored). Waiting for one to form or for price to reach one.")
         return w, None
     near = fresh["lo"] if d == -1 else fresh["hi"]
-    z = fresh.loc[(near - price).abs().idxmin()]
+    fresh = fresh.assign(_dist=(near - price).abs()).sort_values("_dist")
+    z = fresh.iloc[0]
     lvl = float(z["lo"] if d == -1 else z["hi"])
     w.update(step=2, title="Waiting for price to reach a fresh H4 zone", level=lvl, distance=abs(price - lvl))
+    # Ore 30 Nov 2026: every untouched zone stays in play, not only the nearest one (spec v63)
+    w["zones"] = [{"type": POI_WORD[r["type"]], "lo": float(r["lo"]), "hi": float(r["hi"])} for _, r in fresh.iterrows()]
+    more = fresh.iloc[1:7]
+    also = ("" if not len(more) else
+            f" Also watching {len(fresh) - 1} more untouched H4 zone{'s' if len(fresh) > 2 else ''}, any of which "
+            f"counts if price reaches it first: " +
+            "; ".join(f"{_fmt(pair, r['lo'])}–{_fmt(pair, r['hi'])} ({POI_WORD[r['type']]})" for _, r in more.iterrows()) +
+            (" …" if len(fresh) > 7 else "") + ".")
     w["text"] = (f"Nearest untouched H4 {POI_WORD[z['type']]} for a {side}: {_fmt(pair, z['lo'])}–{_fmt(pair, z['hi'])}. "
                  f"Price must {'rise' if d == -1 else 'fall'} into it first (H4 breakers are ignored); then the M15 "
-                 f"pattern is the entry model.")
+                 f"pattern is the entry model.{also}")
     return w, _zone_draw(z, "Fresh H4 " + POI_WORD[z["type"]])
 
 
