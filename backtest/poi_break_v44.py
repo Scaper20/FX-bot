@@ -9,7 +9,7 @@ import os
 import sys
 from pathlib import Path
 
-MODES = {"live": ("", ""), "m15": ("m15", ""), "h4": ("h4", ""), "m15c": ("m15", "m15"), "h4c": ("h4", "h4")}
+MODES = {"live": ("off", ""), "m15": ("m15", ""), "h4": ("h4", ""), "m15c": ("m15", "m15"), "h4c": ("h4", "h4")}
 if __name__ == "__main__" and len(sys.argv) > 2:
     os.environ["ORE_POI_BREAK"], os.environ["ORE_POI_CANCEL"] = MODES[sys.argv[1]]   # before any engine import
 
@@ -25,7 +25,7 @@ OUT = ROOT / "backtest" / "out"
 def run(mode: str, pair: str) -> None:
     from backtest import ore_v26
     from engine import smc_models
-    assert smc_models.POI_BREAK == MODES[mode][0] and ore_v26.CANCEL == MODES[mode][1]
+    assert smc_models.POI_BREAK == ("" if MODES[mode][0] == "off" else MODES[mode][0]) and ore_v26.CANCEL == MODES[mode][1]
     pd.DataFrame(ore_v26.run_pair(pair)).to_csv(OUT / f"pb44_{mode}_{pair}.csv", index=False)
     print(mode, pair, "done", flush=True)
 

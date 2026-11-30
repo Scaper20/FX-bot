@@ -192,7 +192,7 @@ def irl_erl_bias(o, h, l, c, mode: str = "close"):
 # Styles: "ore" = Ore's 2/3-candle block; "sr" = Smart Risk; "srq" = Smart Risk + Q1/Q2; "body" = Ore's, body entry.
 # OB_STYLE (env) forces one style on every strategy (backtests, specs v38/v39). Unset = each strategy's live style.
 OB_STYLE = os.environ.get("OB_STYLE") or None
-LIVE_OB = {"smc_ob": "srq", "lingard": "sr", "crt": "srq"}   # Ore, 29 Nov 2026: the specs v38/v39 winners; rest "ore"
+LIVE_OB = {"crt": "srq"}   # spec v43 (30 Nov 2026): CRT keeps Smart Risk + checks; every other strategy uses Ore's block
 
 
 def style_for(key: str) -> str:

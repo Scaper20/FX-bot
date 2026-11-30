@@ -27,9 +27,9 @@ def _zone_low_high(ob):
 # ------------------------------------------------------------------ order-block strategy (v21 test B)
 
 def orderblock_setups(o, h, l, c, events, key: str = "smc_ob") -> list[dict]:
-    """H1 MSS; the strategy's order block (style_for(key): Smart Risk + checks for smc_ob, Ore's 2/3-candle block for
-    irl_erl, engine v2.4) at the top/bottom of the move, complete by the MSS candle; limit at the block's near edge;
-    stop beyond the block / move extreme."""
+    """H1 MSS; the strategy's order block (style_for(key): Ore's 2/3-candle block since engine v2.6, spec v43) at the
+    top/bottom of the move, complete by the MSS candle; limit at the block's near edge; stop beyond the block / move
+    extreme."""
     out = []
     for ev in events:
         if ev["kind"] != "MSS":
@@ -132,7 +132,7 @@ def toni_setups(o, h, l, c, events) -> list[dict]:
 
 def lingard_setups(o, h, l, c, events, atr) -> list[dict]:
     """First BOS after an MSS (wick breaks): its pullback (protected swing) is the first-pullback liquidity;
-    POI = the Lingard order block (Smart Risk since engine v2.4) beyond that liquidity, nearest to it (within 1.5 ATR), inside the move that made the
+    POI = the Lingard order block (style_for("lingard"): Ore's block, spec v43) beyond that liquidity, nearest to it (within 1.5 ATR), inside the move that made the
     new trend. Limit at the block's near edge, stop beyond it; liq = the BOS extreme (next liquidity)."""
     out, first_after = [], {}
     for ev in events:
@@ -182,9 +182,11 @@ VALID_ORE = 30
 # Env ORE_BB_CLOSE: "mss" = by the MSS candle (tested worse); "wick" = the old rule (MSS wick-break only).
 BB_CLOSE = os.environ.get("ORE_BB_CLOSE", "decision")
 BB_CLOSE = "" if BB_CLOSE == "wick" else BB_CLOSE
-# Spec v44 test switch (env ORE_POI_BREAK): "m15" / "h4" = the setup is invalid if a candle closed through the H4 zone's
-# far side between the first touch and the order; "" (default) = live rule (only the top must lie inside the zone).
-POI_BREAK = os.environ.get("ORE_POI_BREAK", "")
+# Ore's model: the H4 POI must hold (Ore, 30 Nov 2026; spec v44; live since engine v2.6): the setup is invalid if an M15
+# candle closed through the zone's far side between the first touch and the order ("h4": count H4 closes only;
+# "off": no check). Same trades as before on 2021-26: the top-inside-the-zone rule already implied it.
+POI_BREAK = os.environ.get("ORE_POI_BREAK", "m15")
+POI_BREAK = "" if POI_BREAK == "off" else POI_BREAK
 
 
 def _zone_entry(lo, hi, d):

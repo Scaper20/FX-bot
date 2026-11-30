@@ -273,14 +273,14 @@ def _poi_checks(s: dict, m: dict) -> list[dict]:
 
 PLAN = {     # one line per step, then the final card (shown as chat messages on Find a setup)
     "smc_ob": ["Bias: the D1 and H4 trends agree", "H1 market structure shift (MSS) with the bias",
-               "Limit order at the Smart Risk order block (FVG + sweep checks) at the top/bottom of the move (setup card)"],
+               "Limit order at your order block at the top/bottom of the move (setup card)"],
     "irl_erl": ["Bias: the H4 IRL/ERL draw agrees with the D1 trend", "H1 market structure shift (MSS) with the bias",
                 "Limit order at your order block at the top/bottom of the move (setup card)"],
     "toni": ["Bias: the D1 trend", "H1 MSS or multiple BOS, then the inducement",
              "Limit order at the closest untouched breaker / order block (setup card)"],
     "lingard": ["Bias: the D1 trend", "H4 first BOS after an MSS (first-pullback liquidity)",
-                "Limit order at the Smart Risk order block beyond the liquidity (setup card)"],
-    "ore_poi": ["Bias: the D1 trend", "Price taps a fresh H4 order block or FVG for the first time (breakers ignored)",
+                "Limit order at the order block beyond the liquidity (setup card)"],
+    "ore_poi": ["Bias: the D1 trend", "Price taps a fresh H4 order block or FVG for the first time and it holds (breakers ignored)",
                 "M15 MSS → BOS → liquidity (the BOS pullback) taken",
                 "Limit order at the M15 breaker (closed through by a candle body), else order block (setup card)"],
 }

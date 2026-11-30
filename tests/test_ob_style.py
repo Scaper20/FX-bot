@@ -26,15 +26,15 @@ def test_body_style_moves_near_edge_only(monkeypatch):
 
 
 def test_live_block_per_strategy(monkeypatch):
-    """Engine v2.4 (Ore, 29 Nov 2026): each strategy's best block from specs v38/v39; an OB_STYLE env forces one."""
+    """Engine v2.6 (spec v43): CRT keeps Smart Risk + checks, every other strategy Ore's block; OB_STYLE forces one."""
     monkeypatch.setattr(SS, "OB_STYLE", None)
     got = {k: SS.style_for(k) for k in ("smc_ob", "irl_erl", "toni", "lingard", "ore_poi", "crt")}
-    assert got == {"smc_ob": "srq", "irl_erl": "ore", "toni": "ore", "lingard": "sr", "ore_poi": "ore", "crt": "srq"}
+    assert got == {"smc_ob": "ore", "irl_erl": "ore", "toni": "ore", "lingard": "ore", "ore_poi": "ore", "crt": "srq"}
     monkeypatch.setattr(SS, "OB_STYLE", "ore")
     assert SS.style_for("smc_ob") == "ore"
 
 
-def test_order_block_and_irl_erl_use_their_own_block(monkeypatch):
+def test_order_block_and_irl_erl_ask_for_their_own_block(monkeypatch):
     from engine import smc_models as M
     monkeypatch.setattr(SS, "OB_STYLE", None)
     seen = []
@@ -48,7 +48,7 @@ def test_order_block_and_irl_erl_use_their_own_block(monkeypatch):
     ev = [{"kind": "MSS", "j": 3, "dir": -1, "protected": 1, "broken": 0, "level": 1.0}]
     M.orderblock_setups(o, h, l, c, ev)
     M.orderblock_setups(o, h, l, c, ev, key="irl_erl")
-    assert seen == ["srq", "ore"]
+    assert seen == ["ore", "ore"]
 
 
 def test_breakers_need_a_body_close_by_default():
@@ -57,3 +57,11 @@ def test_breakers_need_a_body_close_by_default():
     from engine import smc_models as M
     if "ORE_BB_CLOSE" not in os.environ:
         assert M.BB_CLOSE == "decision"
+
+
+def test_ore_model_h4_poi_must_hold_by_default():
+    """Engine v2.6 (spec v44): a close through the H4 zone between first touch and the order rules the setup out."""
+    import os
+    from engine import smc_models as M
+    if "ORE_POI_BREAK" not in os.environ:
+        assert M.POI_BREAK == "m15"

@@ -19,10 +19,10 @@ STRATEGIES = {
         "name": "Order block",
         "long": "H1 order block · D1+H4 trend",
         "rules_word": "the order-block rules",
-        "short": "D1 and H4 trends agree, H1 market structure shift, Smart Risk order block with FVG + sweep checks at the top/bottom, 3R",
-        "evidence": ("Smart Risk order block with checks since 29 Nov 2026 (spec v38): 72 trades in 5 years on "
-                     "GBP/USD + gold, +0.04R a trade; −0.10R over 74 on EUR/USD + silver (Ore's 2/3-candle block: "
-                     "−0.59R / −0.31R). About break-even; no edge found. Live by Ore's decision."),
+        "short": "D1 and H4 trends agree, H1 market structure shift, Ore's 2/3-candle order block at the top/bottom, 3R",
+        "evidence": ("Spec v22: 28 trades in 5 years on GBP/USD + gold, −0.59R a trade; −0.31R on EUR/USD + silver; "
+                     "live-scanner replay 2025-26 on 8 pairs −0.40R over 39 (spec v43; the Smart Risk block did worse "
+                     "there, −0.54R). No edge found; live by Ore's decision."),
         "report": "backtest/reports/smc_v22.md",
         "alert": "smc",
         "practice": False,
@@ -55,10 +55,10 @@ STRATEGIES = {
         "name": "Lingard",
         "long": "Lingard · first-pullback liquidity → order block",
         "rules_word": "Lingard's rules",
-        "short": "D1 trend, H4 first BOS after an MSS, Smart Risk order block beyond the first pullback, London/NY, 5R",
-        "evidence": ("Smart Risk order block since 29 Nov 2026 (spec v38): H4 with the D1 trend 24 trades in 5 years "
-                     "on GBP/USD + gold, +0.22R a trade; +0.54R over 33 on EUR/USD + silver (Ore's block: −0.39R / "
-                     "+0.38R). Too few trades to judge; not proven. Live by Ore's decision."),
+        "short": "D1 trend, H4 first BOS after an MSS, Ore's order block beyond the first pullback, London/NY, 5R",
+        "evidence": ("Spec v22: H4 with the D1 trend 17 trades in 5 years on GBP/USD + gold, −0.39R; +0.38R over 33 "
+                     "on EUR/USD + silver; live-scanner replay 2025-26 on 8 pairs +0.13R over 34 (spec v43). Too few "
+                     "trades to judge; not proven. Live by Ore's decision."),
         "report": "backtest/reports/smc_v22.md",
         "alert": "lingard",
         "practice": False,
