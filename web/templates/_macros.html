@@ -8,6 +8,7 @@
 
 {% macro status_pill(st) -%}
 {%- if not st -%}<span class="pill">not tracked yet</span>
+{%- elif st.status == 'pending' and st.target_seen -%}<span class="pill warn" title="Price reached the target before the order filled. The rules keep the order valid (spec v48), but the move may be over.">waiting for fill · target already reached once</span>
 {%- elif st.status == 'pending' -%}<span class="pill info">waiting for fill</span>
 {%- elif st.status == 'expired' -%}<span class="pill">not filled (expired)</span>
 {%- elif st.status == 'cancelled' -%}<span class="pill">cancelled: hit 50% first</span>

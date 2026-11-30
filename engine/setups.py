@@ -15,7 +15,7 @@ from . import smc_structure as SMC
 from .calendar import next_closes
 from .candles import resample, resample_from, with_close_times
 from .sessions import friday_late, in_killzone, session_flags
-from .simulate import simulate
+from .simulate import _first, simulate
 
 
 @dataclass
@@ -346,8 +346,19 @@ def track_order(mkt: Market, order: dict, range_tf: str, mirrored: bool, spread:
                    stop=order["stop"], targets=order["targets"], t1=order["targets"]["T1"],
                    fill_shift=fill_shift, exit_shift=exit_shift)
     status = out["status"]
-    if status == "expired" and pend_true > last_close:
-        return {"status": "pending", "tf": tf, "results": {}}
+    if status == "expired" and not order["market"]:
+        # Not filled (yet). The cancel level (CRT: the 50%) cancels a pending order the moment price reaches it,
+        # so say so now instead of "waiting for fill" until the window ends (live audit, 30 Nov 2026). The order
+        # could never fill under the rules after that, so the outcome is the same as simulate()'s.
+        stop_at = min(pend_end, n)
+        if _first(M.l <= order["targets"]["T1"] - exit_shift, start, stop_at) >= 0:
+            return {"status": "cancelled", "tf": tf, "results": {}}
+        if pend_true > last_close:
+            res = {"status": "pending", "tf": tf, "results": {}}
+            t2 = order["targets"].get("T2")
+            if t2 is not None and _first(M.l <= t2 - exit_shift, start, stop_at) >= 0:
+                res["target_seen"] = True          # price already reached the target once without filling the order
+            return res
     res = {"status": status, "tf": tf, "results": {}}
     if status != "filled":
         return res

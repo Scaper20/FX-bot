@@ -269,3 +269,41 @@ def test_crt_close_must_be_inside_c1_body(monkeypatch):
     assert not S.crt_inside(o, h, l, c, 0, 9.5)
     monkeypatch.setattr(K, "CRT_CLOSE", "range")         # old, looser rule still available for comparison
     assert S.crt_inside(o, h, l, c, 0, 13.0)
+
+
+def _flat_market(drop_to=None):
+    """Synthetic live market: flat GBP/USD around 1.3000 on M5 for 3 weekdays, optionally dipping to drop_to."""
+    idx = pd.date_range("2026-11-23 00:00", "2026-11-25 23:55", freq="5min", tz="UTC")
+    px = np.full(len(idx), 1.3000)
+    lo = px - 0.0005
+    if drop_to is not None:
+        lo[len(idx) // 2] = drop_to                      # one candle dips mid-way, no candle goes up to the entry
+    m5 = pd.DataFrame({"open": px, "high": px + 0.0005, "low": lo, "close": px}, index=idx)
+    agg = {"open": "first", "high": "max", "low": "min", "close": "last"}
+    frames = {"M5": m5, "M15": m5.resample("15min").agg(agg), "H1": m5.resample("1h").agg(agg)}
+    return Market.from_frames(frames, idx[-1] + pd.Timedelta("5min"))
+
+
+def _short_order(t1, t2):
+    t_dec = pd.Timestamp("2026-11-23 01:00", tz="UTC").value
+    far = pd.Timestamp("2026-12-04", tz="UTC").value
+    return {"t_dec": t_dec, "t_end": {1: far, 2: far}, "entry": 1.3020, "stop": 1.3040, "market": False,
+            "targets": {"T1": t1, "T2": t2}, "hold_tf": "D1", "hold_n": 5}
+
+
+def test_tracker_cancels_at_50_percent_before_any_fill():
+    # Live audit 30 Nov 2026: the CRT cancel level reached while the limit is unfilled -> cancelled now,
+    # not 'waiting for fill' until the window ends.
+    from engine.setups import track_order
+    o = _short_order(t1=1.2960, t2=1.2940)
+    assert track_order(_flat_market(), o, "H4", False, 0.0001)["status"] == "pending"
+    assert track_order(_flat_market(drop_to=1.2950), o, "H4", False, 0.0001)["status"] == "cancelled"
+
+
+def test_tracker_flags_target_reached_before_fill_for_smc_orders():
+    # Smart-money orders keep their limit when price reaches the target first (spec v48), but the card says so.
+    from engine.setups import track_order
+    o = _short_order(t1=1.3020 - 1000 * 0.002, t2=1.2960)
+    st = track_order(_flat_market(drop_to=1.2950), o, "H4", False, 0.0001)
+    assert st["status"] == "pending" and st.get("target_seen") is True
+    assert not track_order(_flat_market(), o, "H4", False, 0.0001).get("target_seen")

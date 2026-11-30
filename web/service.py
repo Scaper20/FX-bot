@@ -93,6 +93,8 @@ def is_final(st: dict | None) -> bool:
 def actionable(op: dict, st: dict, now: pd.Timestamp) -> str | None:
     """Can Ore still act on this option right now? Returns a short instruction or None."""
     if st.get("status") == "pending" and not op["market"]:
+        if st.get("target_seen"):                 # the rules keep it (spec v48), but Ore should know
+            return "Limit order still valid, but price already reached the target once without filling it"
         return "Limit order still valid"
     if op["market"] and st.get("status") == "filled" and st.get("state") == "open":
         age = now - pd.Timestamp(op["decision_time"])
