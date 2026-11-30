@@ -49,7 +49,7 @@
 
 {% if d.other %}
 <details class="card flat">
-  <summary>{{ d.other | length }} actionable setup(s) filtered out by the rules (session or direction)</summary>
+  <summary>{{ d.other | length }} actionable setup(s) filtered out by the rules (session, daily direction or weekly structure)</summary>
   {% for item in d.other %}{{ summary_card(item) }}{% endfor %}
 </details>
 {% endif %}
@@ -86,7 +86,7 @@
 {% set dw = {1: ('up', 'ok'), -1: ('down', 'bad'), 0: ('none', '')} %}
 {% set lw = {1: 'closed above the previous high', -1: 'closed below the previous low', 0: 'closed inside the previous range'} %}
 <h2 style="margin-top:22px">Weekly and monthly direction</h2>
-<p class="small muted">Information only: no trade is filtered by it. Tested in spec v53: it does not predict next week's or next month's close (about 50%), and it did not improve the smart-money strategies. For CRT, trades against the weekly structure did worse in the 2022-26 replay (-0.09R vs +0.17R with it); not a rule unless you decide so. Structure = the same trend rule as the D1 trend, on weekly / monthly candles; only finished weeks and months count.</p>
+<p class="small muted">Tested in spec v53: it does not predict next week's or next month's close (about 50%) and does not improve the smart-money strategies (shown for them as information only). <b>CRT rule since 30 Nov 2026:</b> CRT setups against the weekly structure no longer match your rules (2022-26 replay: those trades averaged -0.09R, the rest +0.17R). Structure = the same trend rule as the D1 trend, on weekly / monthly candles; only finished weeks and months count.</p>
 <div class="card tablewrap"><table class="rtable">
   <thead><tr><th>Pair</th><th>Weekly structure</th><th>Last week</th><th>Monthly structure</th><th>Last month</th></tr></thead>
   <tbody>

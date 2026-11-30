@@ -54,7 +54,7 @@
         <td class="num" data-label="Rank">{{ loop.index }}</td>
         <td class="full" data-label="Option"><a href="{{ url_for('setup', sid=card.id, option=o.id, all='1' if show_all else None) }}">{{ o.entry_tf }} {{ o.trigger }}</a><br>
           <span class="small">{{ labels.entry[o.entry_type] }}; stop: {{ labels.stop[o.stop_type] | lower }}; {{ labels.mgmt[o.mgmt] | lower }}</span>
-          {% if not o.recommended %}<br><span class="pill warn">rule not met: {{ 'session' if not o.rules.session_ok else 'direction' }}</span>{% endif %}
+          {% if not o.recommended %}<br><span class="pill warn">rule not met: {{ 'session' if not o.rules.session_ok else ('weekly structure' if o.rules.weekly_ok is defined and not o.rules.weekly_ok else 'direction') }}</span>{% endif %}
           {% if o.seen_at and o.seen_at != row.first_seen %}<br><span class="pill info">added {{ loc(o.seen_at) }}</span>{% endif %}</td>
         <td class="num" data-label="Entry">{{ price(card.pair, o.entry) }}</td><td class="num" data-label="Stop">{{ price(card.pair, o.stop) }}</td><td class="num" data-label="Target">{{ price(card.pair, o.target) }}</td>
         <td class="num" data-label="Reward : risk">1:{{ '%.1f' % o.rr }}</td><td class="num" data-label="Chance win rate">{{ pct(o.chance) }}</td><td class="num" data-label="Break-even win rate">{{ pct(o.breakeven) if o.breakeven else '—' }}</td>

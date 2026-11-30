@@ -64,6 +64,15 @@ def test_sentiment_uses_only_finished_weeks_and_gives_info_checks():
     sat = sentiment(D, pd.Timestamp("2026-11-14 00:00", tz="UTC").value)    # after the Friday candle closed
     assert fri["W"]["period"] == "2026-11-02" and sat["W"]["period"] == "2026-11-09"
     assert sat["W"]["structure"] == 1 and sat["M"]["structure"] == 1
-    ck = sentiment_checks(sat, -1, crt=True)
+    ck = sentiment_checks(sat, -1)
     assert [x["group"] for x in ck] == ["Info", "Info"] and not any(x["ok"] for x in ck)
-    assert "not a rule" in ck[0]["note"]
+    assert "not a rule" in ck[0]["label"]
+
+
+def test_crt_weekly_rule_check():
+    from engine.htf_bias import sentiment_checks
+    s = {"W": {"structure": -1, "last": 0, "period": "2026-11-23"}, "M": {"structure": 1, "last": 0, "period": "2026-10-01"}}
+    long_ck = sentiment_checks(s, 1, crt=True)
+    assert long_ck[0]["group"] == "Ore" and long_ck[0]["ok"] is False          # long against a weekly downtrend
+    assert sentiment_checks(s, -1, crt=True)[0]["ok"] is True
+    assert sentiment_checks({"W": {**s["W"], "structure": 0}, "M": s["M"]}, 1, crt=True)[0]["ok"] is True   # no direction

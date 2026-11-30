@@ -103,9 +103,11 @@ def sentiment_checks(s: dict, d: int, crt: bool = False) -> list[dict]:
             continue
         v = s[kind]["structure"]
         note = f"{name.lower()} structure {WORD[v]}; last {p} {LAST[s[kind]['last']].format(p=p)}"
-        if crt and kind == "W":
-            note += ("; CRT replay 2022-26: trades against the weekly structure averaged -0.09R, with it +0.17R "
-                     "(spec v53, not a rule yet)")
+        if crt and kind == "W":                     # a CRT rule since 30 Nov 2026 (Ore's decision, spec v53 Part C)
+            note += "; CRT replay 2022-26: trades against it averaged -0.09R, the rest +0.17R"
+            out.append({"group": "Ore", "label": "Not against the weekly structure (rule since 30 Nov 2026)",
+                        "ok": v != -d, "note": note})
+            continue
         out.append({"group": "Info", "label": f"{name} direction with this trade (information, not a rule)",
                     "ok": v == d, "note": note})
     return out
