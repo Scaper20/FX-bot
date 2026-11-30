@@ -27,3 +27,12 @@ in both halves (before 2024 / from 2024, pooled) and its target is hit more ofte
 primary passes it is proposed to Ore as a live strategy (forward test). If only other versions pass, the best by pooled
 average R is a candidate, chosen after the fact. Reported with trades, win rate, average and total R, worst losing run
 and by year. Nothing goes live without Ore's decision.
+
+## Result (run 30 Nov 2026; `backtest/reports/turtle_stops_v59.md`, `backtest/turtle_stops_v59.py`)
+Base stop reproduces spec v58 exactly (GBP/USD 114 / 554 / 1,805 trades, same R). **No version passes; primary
+H4 ATR 0.5 2R fails** (-0.02 / -0.08 / +0.01R, z -11). Every wider stop is worse than the base stop on GBP/USD + gold
+and its target is hit **less** often than chance (H4 z: base +13, ATR 0.25 +0.7, ATR 0.5 -11, ATR 1.0 -33). The
+spread caps (keep only trades whose stop is >= 7-10x the spread) are also negative with z below 0. So v58's
+before-cost edge lives only in the trades with very tight stops (a few spreads past the run) - exactly where the
+backtest is least trustworthy (a real stop-entry fills with slippage; bid-only data at that scale). Turtle soup is
+not worth trading on these markets with these rules. Nothing live.
