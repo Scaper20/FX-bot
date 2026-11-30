@@ -1,0 +1,60 @@
+# Spec v60: deep review of every live strategy and every live instrument
+
+Pre-registered 30 Nov 2026, before any of the new results below were looked at. Ore: "we are trying to tighten
+things ... look deeper into all the current strategies, one by one ... suspicious activities, rules that might be
+causing losses ... study the pairs ... run iterations of different definitions, see which one is working best."
+Nothing goes live without Ore's decision.
+
+## Honest warning, written first
+Every year of data on every market has already been looked at many times (specs v1-v59). Running many variations on
+the same data will always turn up some that look better by luck. So this review is judged by the strict rule below,
+reports how many variations were tried, and treats a pass as "worth a live forward test", not as proof.
+
+## Phase 1: instruments (8 live pairs + silver)
+Per market: spread as a share of ATR on M5/M15/H1/H4/D1; typical stop size of each strategy vs spread; how much of
+the day it moves (volatility by hour, London/NY/Asia); how often it trends vs ranges (Ore's D1 rule, D1 external
+trend flips a year); each strategy's results on it (live-scanner replay, Jun 2022 - Nov 2026, and the v51 backtest).
+Output: a fit table (which strategy suits which market) with sample sizes. A market is called a misfit for a strategy
+only if that strategy loses on it in **both** halves (before 2024 / from 2024) with at least 15 trades in each.
+
+## Phase 2: audit and loss anatomy, strategy by strategy
+For each of the six strategies (Ore's model, IRL/ERL, CRT, Toni, Lingard, order block):
+1. Code vs the written rule (Strategy page / rulebook); look-ahead; fills, stops, targets, validity, time stop.
+2. Suspicious patterns: duplicate or overlapping trades, same-candle fills and exits, stops a few spreads wide,
+   trades bunched on a few days, results carried by a few big winners, live vs backtest disagreements.
+3. Where the losses come from: stop size vs ATR and spread, how far trades went our way before the stop (MFE),
+   time to fill, session/hour/day, with or against D1/H4, ranging, by market.
+
+## Phase 3: definition iterations (one change at a time from the live rule)
+Same setups, entries, scoring code as live (engine functions), 9 markets, Nov 2021 - Nov 2026, after spread.
+Smart-money strategies (each change applied to all five where it makes sense):
+- **Structure**: swing confirmation (CONFIRM) 1 / 2 (live) / 3 candles; break by close vs wick (flip of the live mode).
+- **Entry**: zone near edge (live) vs zone middle.
+- **Stop**: zone/swing extreme + 2 spreads (live) vs + 0.25 x ATR more.
+- **Target**: 2R / 3R / 4R / 5R (Toni: liquidity (live) vs 3R; Lingard 5R (live) vs 3R).
+- **Order life**: half / live / double the candles a limit stays valid.
+- **Time stop**: 3 / 5 (live; Lingard 10) / 10 days.
+- **Session**: any (live, except Lingard) vs London/NY decisions only.
+- **Bias**: as live vs D1 only vs D1 + H4 trend (diagnostic).
+- Strategy-specific: Ore's model - pattern within 15 / 30 (live) / 45 candles of the top, tap window 10 / 20 (live) /
+  40, POI OB only / FVG only / both (live), breaker-only vs order-block-only entry; IRL/ERL - cancel the pending order
+  if the ERL is taken before the fill; Toni - MSS only / multiple BOS only / both (live), inducement window 15 / 30
+  (live) / 45; Lingard - POI within 1.0 / 1.5 (live) / 2.0 ATR of the liquidity.
+CRT (its own engine): the live recommended options and rules on the existing CRT trade files (2021-26, 8 markets) and
+the live-scanner replay: range TF, entry TF, entry type, stop type, management, sweep depth, close position in the
+range, range size, session, weekly/monthly rules already live.
+
+## Judging rule (per strategy, per change)
+A change **passes** if, compared with the live rule on the same data:
+1. average R after spread is at least as high on all three sets (main GBP/USD + gold, fresh EUR/USD + silver, other
+   USD/CHF, GBP/AUD, AUD/JPY, EUR/NZD, EUR/CAD) and in both halves (before 2024 / from 2024, all sets pooled);
+2. pooled average R rises by at least 0.05R and pooled total R does not fall (a filter must keep at least half the
+   trades);
+3. it still has at least 20 trades on each set.
+Reported for every change: trades, win rate, average and total R, worst losing run, Welch t of the difference. Passes
+are then combined one at a time (greedy, best first) and the combination is checked with the same rule. Expected luck:
+with ~30 changes per strategy, about one may pass by chance; a pass with a clear reason and t >= 2 is "strong".
+
+## Output
+One report per phase, a summary of suggested changes with numbers, and the decision left to Ore. Live-forward results
+remain the real test.
