@@ -69,3 +69,37 @@ Added to Phase 3, judged on the currency pairs only (sets: GBP/USD; EUR/USD; the
   (diagnostic: a pass here would mean the strategies work as counter-trend trades on FX).
 Phase 2 audit finding already recorded: CRT shows the same order twice when a 1-candle and a 2-candle range give the
 identical entry/stop (24 pairs of duplicate trades in the 2022-26 replay, all lost) -> show each order once.
+
+## Results (30 Nov 2026)
+Reports: `backtest/reports/instruments_v60.md` (Phase 1), `trend_power_v60.md`, `loss_anatomy_v60.md`,
+`fx_bias_v60.md`, `deep_v60.md` (Phase 3 smart money), `crt_deep_v60.md` and `crt_features_v60.md` (CRT).
+Scripts: `backtest/instruments_v60.py`, `trend_power_v60.py`, `deep_v60.py` (reproduces v51 exactly on GBP/USD for all
+five strategies), `fx_bias_v60.py`, `loss_anatomy_v60.py`, `crt_deep_v60.py`, `crt_features_v60.py`.
+
+**Instruments.** Spread as a share of an H1 candle: gold 4%, GBP/USD 6%, EUR/USD 8%, GBP/AUD 10%, AUD/JPY 11%,
+USD/CHF 13%, EUR/NZD 14%, EUR/CAD 15%, silver 17%. Every market snaps back slightly at M15-H1 (variance ratio
+0.90-0.98); gold and silver trend a little on H4. The D1 / H4 trend does not predict price on any currency pair
+(44-51%), only on metals (54-57%) - but as a setup filter it still helps (dropping or reversing it on FX is worse for
+every strategy: `fx_bias_v60.md`), so it stays. Most movement is in New York (38-47% of the day), the Australasian
+crosses move most in Asia (28-31%). Misfits by the pre-registered rule: Toni on gold and EUR/USD (replay and backtest),
+CRT on GBP/AUD (still with the spread cap), CRT on GBP/USD (not with the spread cap).
+
+**Smart-money strategies (Phase 3).** 0 of ~110 one-at-a-time changes pass (structure confirmation 1/3, close vs
+wick, targets 2-5R, order life, time stop, stop buffer, zone-middle entry, bias, session, strategy-specific). The live
+definitions are at or near the best of what was tried. Near misses: IRL/ERL with 3-candle swing confirmation (better
+on every set and half but 19 fresh trades); order block with the D1 trend only (-0.05 -> +0.08R, 229 trades, other set
+-0.02R). Toni is negative in every variant (best -0.02R); order block about zero. Losers went a median +0.7-0.8R our
+way first (36-42% reached +1R); earlier tests showed breakeven/partials make the total worse.
+
+**CRT.** Audit: the same order was shown twice when a 1-candle and a 2-candle range gave the identical entry/stop
+(24 pairs in the 2022-26 replay, all lost) -> **fixed, engine v2.12** (`live.dedupe_cards`, keeps the 1-candle card).
+Passes (both found after looking, so weaker evidence; both have a clear cause):
+- **Skip options whose spread is more than 30% of the risk**: replay +0.05 -> +0.12R, total +67 -> +136R, better on
+  all sets and both halves; backtest options with spread > 30% of risk averaged -0.63R (23,871 options, every pair,
+  both halves).
+- **Require a fair value gap in the entry-timeframe move (has_fvg)**: backtest setups +0.14 -> +0.24R (1,781 -> 1,053
+  setups), every set and half; holds with the same entry types only (E1/E4/E5: main +0.23 vs -0.13R, fresh +0.46 vs
+  +0.08R, other +0.08 vs +0.02R).
+Not passing: 1-candle ranges only, M1 management only (both close), entry TF, stop type, sweep depth / ratio, close
+position, killzone, HTF backing, MSnR.
+Live rule changes other than the duplicate fix wait for Ore's decision.

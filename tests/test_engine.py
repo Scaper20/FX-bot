@@ -307,3 +307,15 @@ def test_tracker_flags_target_reached_before_fill_for_smc_orders():
     st = track_order(_flat_market(drop_to=1.2950), o, "H4", False, 0.0001)
     assert st["status"] == "pending" and st.get("target_seen") is True
     assert not track_order(_flat_market(), o, "H4", False, 0.0001).get("target_seen")
+
+
+def test_dedupe_cards_keeps_one_copy_of_the_same_order():
+    from engine.live import dedupe_cards
+    op = {"id": "M5-CISD-E4-S1a-M1_T3", "entry_tf": "M5", "entry": 1.2, "stop": 1.21, "decision_time": "2025-01-01T12:00:00+00:00"}
+    k1 = {"id": "A-k1", "k": 1, "direction": "short", "best": op["id"], "options": [dict(op)]}
+    k2 = {"id": "A-k2", "k": 2, "direction": "short", "best": op["id"], "options": [dict(op)]}
+    other = {"id": "B-k2", "k": 2, "direction": "short", "best": op["id"], "options": [dict(op, entry=1.19)]}
+    out = dedupe_cards([k2, other, k1])
+    assert [c["id"] for c in out] == ["A-k1", "B-k2"]
+    armed = {"id": "C-k1", "k": 1, "direction": "long", "best": None, "options": []}
+    assert dedupe_cards([armed, armed.copy()]) == [armed, armed]
