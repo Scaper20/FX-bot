@@ -405,7 +405,7 @@ def run_scan(store, feed, now: pd.Timestamp | None = None, trigger: str = "manua
                message="; ".join(errors + notes) if errors else "; ".join([f"{len(new_ids)} new setup(s) logged"] + notes),
                finished_at=pd.Timestamp.now(tz="UTC").isoformat(),
                result={"now": now.isoformat(), "ready": ready_summary, "armed": [light(c) for c in res["armed"]],
-                       "watch": res["watch"], "smc_watch": res.get("smc_watch", []), "errors": errors, "new": new_ids, "tracked": tracked})
+                       "watch": res["watch"], "smc_watch": res.get("smc_watch", []), "htf": res.get("htf", {}), "errors": errors, "new": new_ids, "tracked": tracked})
     store.add_scan(row)
     try:
         store.prune_scans(14)
@@ -446,6 +446,7 @@ def dashboard(store, now: pd.Timestamp | None = None) -> dict:
     out["armed"] = res.get("armed", [])
     out["watch"] = res.get("watch", [])
     out["smc_watch"] = res.get("smc_watch", [])
+    out["htf"] = res.get("htf", {})
     return out
 
 

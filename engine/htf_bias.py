@@ -61,3 +61,58 @@ def at(sig: pd.DataFrame, t_ns: int) -> pd.Series | None:
     ct = pd.DatetimeIndex(sig["close_time_utc"]).as_unit("ns").asi8
     i = int(np.searchsorted(ct, t_ns, side="right")) - 1
     return sig.iloc[i] if i >= 0 else None
+
+
+WORD = {1: "up", -1: "down", 0: "no clear direction"}
+LAST = {1: "closed above the previous {p}'s high", -1: "closed below the previous {p}'s low",
+        0: "closed inside the previous {p}'s range"}
+
+
+def _closed(F: pd.DataFrame, kind: str, t_ns: int) -> pd.DataFrame:
+    """Only weeks / months that had fully ended by t_ns (the running one is left out)."""
+    end = F.index + (pd.Timedelta("5D") if kind == "W" else pd.offsets.MonthBegin(1))
+    return F[end.as_unit("ns").asi8 <= t_ns]
+
+
+def sentiment(D: pd.DataFrame, t_ns: int) -> dict:
+    """Weekly and monthly direction known at t_ns, for display only (spec v53: no proven edge except as a CRT filter):
+    {"W": {"structure": +1/-1/0, "last": +1/-1/0, "period": start date}, "M": {...}} (empty dict if too little data)."""
+    out = {}
+    for kind, F, wu in (("W", weekly(D), 20), ("M", monthly(D), 6)):
+        F = _closed(F.iloc[1:], kind, t_ns)                     # the first period may be partial
+        if len(F) < wu + 3:
+            continue
+        s = signals(F, warmup=wu).iloc[-1]
+        out[kind] = {"structure": int(s["structure"]), "last": int(s["break"]), "period": F.index[-1].date().isoformat()}
+    return out
+
+
+def sentiment_text(s: dict) -> str:
+    parts = []
+    for kind, name, p in (("W", "Weekly", "week"), ("M", "Monthly", "month")):
+        if kind in s:
+            parts.append(f"{name} structure {WORD[s[kind]['structure']]} (last {p} {LAST[s[kind]['last']].format(p=p)})")
+    return " · ".join(parts)
+
+
+def sentiment_checks(s: dict, d: int, crt: bool = False) -> list[dict]:
+    """Card 'Info' lines: does the weekly / monthly structure point the trade's way? Information, not a rule."""
+    out = []
+    for kind, name, p in (("W", "Weekly", "week"), ("M", "Monthly", "month")):
+        if kind not in s:
+            continue
+        v = s[kind]["structure"]
+        note = f"{name.lower()} structure {WORD[v]}; last {p} {LAST[s[kind]['last']].format(p=p)}"
+        if crt and kind == "W":
+            note += ("; CRT replay 2022-26: trades against the weekly structure averaged -0.09R, with it +0.17R "
+                     "(spec v53, not a rule yet)")
+        out.append({"group": "Info", "label": f"{name} direction with this trade (information, not a rule)",
+                    "ok": v == d, "note": note})
+    return out
+
+
+def market_now(mkt) -> int:
+    """The scan time of a live market, else (backtest markets) the close of its last H1 candle."""
+    if getattr(mkt, "now_ns", None) is not None:
+        return int(mkt.now_ns)
+    return int(pd.Timestamp(mkt.frames["H1"]["close_time_utc"].iloc[-1]).value)

@@ -47,3 +47,23 @@ filters x 5 strategies, weaker evidence): monthly structure "not against" for IR
 36.5 -> 25.9), and two near-zero Toni passes. Nothing live.
 Built while testing: a month-grouping bug (last trading day of some months fell into the next month) found and fixed
 before the run; test in `tests/test_hhll.py`.
+
+## Part C (added 30 Nov 2026 before running it; Ore: "run it on CRT ... check whether the trades skipped were losses")
+- Trades: the live-scanner replay used for the prop rerun (spec v47, `backtest/out/v47_trades_replay.csv`: orders placed
+  and filled, all six strategies, 8 live pairs, Jun 2022 - Nov 2026). Sets: main GBP/USD + gold, fresh EUR/USD, other =
+  the five newer live pairs.
+- Same 16 filters and the same pass rule as Part B; for CRT the primary is again the weekly structure, "not against".
+- For every strategy and filter, the skipped trades are reported on their own: count, win rate, average R, total R
+  (a filter helps only if what it skips loses more than what it keeps).
+
+## Part C result (run 30 Nov 2026; `backtest/reports/weekly_v53c.md`, `backtest/weekly_v53c.py`, `backtest/out/v53c_trades.csv`)
+**CRT: the primary (weekly structure, not against) passes.** All CRT trades 1,285 · 26% win · +0.05R · +67.3R; kept 697 ·
+27% · +0.17R · +119.1R; **skipped 588 · 24% · -0.09R · -51.8R**. Per set: main +0.15 -> +0.27R, EUR/USD +0.18 -> +0.36R,
+other -0.02 -> +0.08R. Checks: skipped trades worse than kept in every year 2022-26 (2022 both positive) and on all 8
+pairs; without the 10 biggest winners kept -0.035R vs skipped -0.122R; random removal of 588 trades reaches the kept
+average in 2.8% of 5,000 draws. Also passing for CRT: weekly last candle, monthly HH/HL swings (leads).
+**Smart-money strategies on the replay: the weekly structure passes for none, and what it skips is not losers**:
+IRL/ERL skipped 38 · +0.50R, Lingard 20 · +0.63R, Ore's model 22 · +0.27R (same as kept), Toni 352 · -0.09R (same as
+kept), order block 37 · +0.08R (better than kept). Monthly structure: Ore's model skipped 35 · +0.49R (kept +0.10R).
+**Decision: no rule change.** Weekly / monthly direction shown on the site as information (engine v2.9, Ore 30 Nov:
+"just add a sentimental value"); the CRT weekly filter is proposed to Ore as an optional rule.

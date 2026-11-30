@@ -18,6 +18,7 @@ from .sessions import friday_late, in_killzone, session_flags
 from .setups import Market
 from .smc_models import LOOK, lingard_setups, orderblock_setups, ore_poi_setups, toni_setups
 from .smc_poi import first_touch, htf_zones
+from .htf_bias import market_now, sentiment, sentiment_checks, sentiment_text
 from .smc_ranging import strategy_ranging
 from .smc_structure import external_structure, irl_erl_bias, style_for
 from .strategies import STRATEGIES
@@ -165,6 +166,7 @@ def scan_smc_pair(mkt: Market, pair: str, spread: float, only: tuple | None = No
             rng = strategy_ranging(mkt, key, t_dec)             # spec v46: no setups in a ranging market
             if rng and rng["ranging"]:
                 continue
+            htf = sentiment(mkt.frames["D1"], t_dec)            # spec v53: weekly / monthly, information only
             dec = pd.Timestamp(t_dec, tz="UTC")
             session = session_flags(dec)
             if m.get("session") and not session:
@@ -236,6 +238,7 @@ def scan_smc_pair(mkt: Market, pair: str, spread: float, only: tuple | None = No
                         "line": {"start": _ts(to[lf]), "end": _ts(to[lt]), "price": float(lpx), "label": llab},
                         "origin": origin, "irl_erl": _ie_summary(mkt, t_dec, d), **_poi_info(s)},
                 "entry_status": {m["tf"]: "ok"}, "options": [option], "features": {}, "engine": ENGINE_VERSION,
+                "htf": sentiment_text(htf),
                 "state": "ready", "recommended": True, "best": oid, "decision_time": dec.isoformat(),
                 "checks": [{"group": "Bias", "label": _bias_label(tf, d), "ok": True, "note": ""} for tf in m["bias"]]
                 + ([{"group": "Bias", "label": f"{rng['tf']} not ranging", "ok": True,
@@ -247,7 +250,8 @@ def scan_smc_pair(mkt: Market, pair: str, spread: float, only: tuple | None = No
                    {"group": "Info", "label": "London / New York session",
                     "ok": session != "", "note": session or "outside both sessions"}]
                 + [{"group": "Info", "label": f"IRL/ERL {tf} points the same way (not a rule yet, spec v23)",
-                    "ok": v["agrees"], "note": v["text"]} for tf, v in _ie_summary(mkt, t_dec, d).items()],
+                    "ok": v["agrees"], "note": v["text"]} for tf, v in _ie_summary(mkt, t_dec, d).items()]
+                + sentiment_checks(htf, d),
                 "chart": {"range": _candles(F.iloc[max(0, zf - 40):], None, 160),
                           "entry": _candles(F.iloc[max(0, zf - 40):], None, 160),
                           "entry_tf": m["tf"], "tfs": all_tf_candles(mkt)},
@@ -326,6 +330,7 @@ def watch_smc_pair(mkt: Market, pair: str) -> list[dict]:
     if M5.empty:
         return out
     price = float(M5["close"].iloc[-1])
+    htf = sentiment_text(sentiment(mkt.frames["D1"], market_now(mkt)))    # spec v53, information only
     for key, m in MODELS.items():
         F = mkt.frames[m["tf"]]
         if len(F) < 60:
@@ -341,7 +346,7 @@ def watch_smc_pair(mkt: Market, pair: str) -> list[dict]:
         to = F.index.as_unit("ns").asi8
         w = {"pair": pair, "strategy": key, "tf": m["tf"], "price": price, "bias": bias_txt, "direction": None, "step": 1,
              "irl_erl": " · ".join(f"{tf} {v['text']}" for tf, v in ie.items()) if key in ("smc_ob", "irl_erl") else "",
-             "steps": len(PLAN[key]), "title": "Bias", "level": None, "beyond_now": False, "distance": None,
+             "steps": len(PLAN[key]), "title": "Bias", "htf": htf, "level": None, "beyond_now": False, "distance": None,
              "closes_at": _ts(next_closes(m["tf"], now, 1)[0])}
         vals = set(biases.values())
         if len(vals) != 1 or 0 in vals:

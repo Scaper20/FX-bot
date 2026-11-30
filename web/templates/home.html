@@ -82,6 +82,27 @@
 {% else %}<p class="muted">Nothing sweeping a previous candle right now.</p>{% endif %}
 {% endif %}
 
+{% if d.htf %}
+{% set dw = {1: ('up', 'ok'), -1: ('down', 'bad'), 0: ('none', '')} %}
+{% set lw = {1: 'closed above the previous high', -1: 'closed below the previous low', 0: 'closed inside the previous range'} %}
+<h2 style="margin-top:22px">Weekly and monthly direction</h2>
+<p class="small muted">Information only: no trade is filtered by it. Tested in spec v53: it does not predict next week's or next month's close (about 50%), and it did not improve the smart-money strategies. For CRT, trades against the weekly structure did worse in the 2022-26 replay (-0.09R vs +0.17R with it); not a rule unless you decide so. Structure = the same trend rule as the D1 trend, on weekly / monthly candles; only finished weeks and months count.</p>
+<div class="card tablewrap"><table class="rtable">
+  <thead><tr><th>Pair</th><th>Weekly structure</th><th>Last week</th><th>Monthly structure</th><th>Last month</th></tr></thead>
+  <tbody>
+  {% for pair, h in d.htf.items() %}
+  <tr><td data-label="Pair"><b>{{ pair }}</b>{{ watch_pill(pair) }}</td>
+    {% for k in ('W', 'M') %}
+    {% if h[k] %}<td data-label="{{ 'Weekly' if k == 'W' else 'Monthly' }} structure"><span class="pill {{ dw[h[k].structure][1] }}">{{ dw[h[k].structure][0] }}</span></td>
+    <td data-label="Last {{ 'week' if k == 'W' else 'month' }}" class="small">{{ lw[h[k]['last']] }}</td>
+    {% else %}<td data-label="{{ k }}" class="muted small">not enough history</td><td></td>{% endif %}
+    {% endfor %}
+  </tr>
+  {% endfor %}
+  </tbody>
+</table></div>
+{% endif %}
+
 {% if strat != 'crt' %}
 {% set ws = d.smc_watch | selectattr('strategy', 'defined') | list %}
 {% set ws = ws | selectattr('strategy', 'equalto', strat) | list if strat else ws %}

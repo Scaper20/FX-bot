@@ -17,9 +17,10 @@ import pandas as pd
 
 from . import config as K
 from .calendar import next_closes
+from .htf_bias import market_now, sentiment, sentiment_checks, sentiment_text
 from .setups import Market, find_orders, track_order
 
-ENGINE_VERSION = "v2.8"   # v2.8: live tracker reports a CRT order cancelled as soon as price reaches 50% unfilled, and flags smart-money orders whose target was reached before the fill (live audit 30 Nov 2026, spec v48); v2.7: no setups in a ranging market for Lingard (D1), order block (H4), Ore's model (D1) (spec v46, Ore's decision); v2.6: order block + Lingard back to Ore's block (spec v43), Ore's model H4 POI must hold (spec v44); v2.5: breakers need a body close through the block (Ore's model M15, spec v40); v2.4: per-strategy order block (Smart Risk + Q1/Q2 for the order-block strategy and CRT, Smart Risk for Lingard, Ore's block for IRL/ERL, Toni, Ore's model; specs v38/v39); v2.3: EUR/NZD + EUR/CAD live, pairs to watch closely flagged; v2.2: GBP/AUD + AUD/JPY live, cross lots in USD from live rates; v2.1: USD/CHF live; v2.0: EUR/USD live; scans fetch M5 only and rebuild M15/H1 on kept candles (28 Nov 2026); v1.9: weekend quotes dropped from the live feed; v1.8: long stored D1 history (D1 trend matched the backtests only ~62% of days on GBP/USD); v1.7: Ore's model (HTF POI, spec v26); v1.4: C2 closes inside C1's body; v1.5: order-block strategy is a full strategy (25 Nov 2026)
+ENGINE_VERSION = "v2.9"   # v2.9: weekly / monthly direction shown on cards and home as information only (spec v53); v2.8: live tracker reports a CRT order cancelled as soon as price reaches 50% unfilled, and flags smart-money orders whose target was reached before the fill (live audit 30 Nov 2026, spec v48); v2.7: no setups in a ranging market for Lingard (D1), order block (H4), Ore's model (D1) (spec v46, Ore's decision); v2.6: order block + Lingard back to Ore's block (spec v43), Ore's model H4 POI must hold (spec v44); v2.5: breakers need a body close through the block (Ore's model M15, spec v40); v2.4: per-strategy order block (Smart Risk + Q1/Q2 for the order-block strategy and CRT, Smart Risk for Lingard, Ore's block for IRL/ERL, Toni, Ore's model; specs v38/v39); v2.3: EUR/NZD + EUR/CAD live, pairs to watch closely flagged; v2.2: GBP/AUD + AUD/JPY live, cross lots in USD from live rates; v2.1: USD/CHF live; v2.0: EUR/USD live; scans fetch M5 only and rebuild M15/H1 on kept candles (28 Nov 2026); v1.9: weekend quotes dropped from the live feed; v1.8: long stored D1 history (D1 trend matched the backtests only ~62% of days on GBP/USD); v1.7: Ore's model (HTF POI, spec v26); v1.4: C2 closes inside C1's body; v1.5: order-block strategy is a full strategy (25 Nov 2026)
 STATS_FILE = Path(__file__).resolve().parent / "data" / "pattern_stats.json"
 MGMTS = ("M1_T1", "M1_T2", "M1_T3", "M2_T2", "M2_T3")
 LIVE_STOPS = ("S1p", "S1a", "S2")
@@ -258,6 +259,9 @@ def _finish_card(mkt: Market, c: dict) -> None:
     c["best"] = best["id"] if best else None
     c["decision_time"] = best["decision_time"] if best else None
     c["checks"] = _checks(c, best)
+    htf = sentiment(mkt.frames["D1"], market_now(mkt))       # spec v53: weekly / monthly, information only
+    c["checks"] += sentiment_checks(htf, 1 if c["direction"] == "long" else -1, crt=True)
+    c["htf"] = sentiment_text(htf)
     # chart: range timeframe around the setup, entry timeframe from before the sweep to now
     rdf = mkt.frames[c["range_tf"]]
     c["chart"] = {"range": _candles(rdf.iloc[max(0, c["_i"] - 12):], None, 24)}
@@ -346,8 +350,10 @@ def scan(markets: dict[str, Market], spreads: dict[str, float]) -> dict:
     ranked: recommended first, then by the best option's ranking score."""
     from .smc_live import scan_smc_pair, watch_smc_pair
 
-    ready, armed, watch, smc_watch = [], [], [], []
+    ready, armed, watch, smc_watch, htf = [], [], [], [], {}
     for pair, mkt in markets.items():
+        s = sentiment(mkt.frames["D1"], market_now(mkt))     # spec v53: weekly / monthly direction, information only
+        htf[pair] = {**s, "text": sentiment_text(s)}
         for c in scan_pair(mkt, pair, spreads[pair]):
             (ready if c["state"] == "ready" else armed).append(c)
         watch += watch_pair(mkt, pair)
@@ -360,7 +366,7 @@ def scan(markets: dict[str, Market], spreads: dict[str, float]) -> dict:
         return (c["recommended"], sc)
     ready.sort(key=card_key, reverse=True)
     armed.sort(key=lambda c: c["window_end"] or "")
-    return {"ready": ready, "armed": armed, "watch": watch, "smc_watch": smc_watch}
+    return {"ready": ready, "armed": armed, "watch": watch, "smc_watch": smc_watch, "htf": htf}
 
 
 # Smart-money options exit all at their one target (order["targets"]["T2"]): the tracker reports that as "M1_T2".

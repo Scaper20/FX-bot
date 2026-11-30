@@ -50,3 +50,20 @@ def test_weekly_and_monthly_candles_group_days_correctly():
     assert list(W.index.strftime("%m-%d")) == ["04-27", "05-04"] and list(W["open"]) == [1, 5]
     M = monthly(D)                      # Thu 30 Apr stays in April; Fri 1 May and Sun 3 May are May
     assert list(M["close"]) == [3, 6] and list(M["open"]) == [1, 4]
+
+
+def test_sentiment_uses_only_finished_weeks_and_gives_info_checks():
+    import pandas as pd
+    from engine.htf_bias import sentiment, sentiment_checks
+    days = pd.bdate_range("2024-01-01", "2026-11-20", tz="UTC")
+    import numpy as np
+    c = np.linspace(1.0, 2.0, len(days))                       # steady rise: weekly + monthly structure up
+    D = pd.DataFrame({"open": c - 0.001, "high": c + 0.002, "low": c - 0.003, "close": c}, index=days)
+    D["close_time_utc"] = D.index + pd.Timedelta("1D")
+    fri = sentiment(D, pd.Timestamp("2026-11-13 23:00", tz="UTC").value)    # Friday before its close
+    sat = sentiment(D, pd.Timestamp("2026-11-14 00:00", tz="UTC").value)    # after the Friday candle closed
+    assert fri["W"]["period"] == "2026-11-02" and sat["W"]["period"] == "2026-11-09"
+    assert sat["W"]["structure"] == 1 and sat["M"]["structure"] == 1
+    ck = sentiment_checks(sat, -1, crt=True)
+    assert [x["group"] for x in ck] == ["Info", "Info"] and not any(x["ok"] for x in ck)
+    assert "not a rule" in ck[0]["note"]
