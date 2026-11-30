@@ -18,6 +18,7 @@ from .sessions import friday_late, in_killzone, session_flags
 from .setups import Market
 from .smc_models import LOOK, lingard_setups, orderblock_setups, ore_poi_setups, toni_setups
 from .smc_poi import first_touch, htf_zones
+from .smc_ranging import strategy_ranging
 from .smc_structure import external_structure, irl_erl_bias, style_for
 from .strategies import STRATEGIES
 
@@ -30,6 +31,8 @@ MODELS = {
                 "session": True},
     "ore_poi": {"tf": "M15", "mode": "wick", "bias": ("D1",), "target": "3R", "recent": 4, "hold": 5},
 }
+RANGE_NOTE = {"ore": "equal highs or lows holding with no break of structure (your rule)",
+              "fit": "flat highs and little drift"}
 POI_TYPES = ("OB", "FVG")     # Ore: HTF breakers (failed order blocks) are ignored
 POI_WORD = {"OB": "order block", "FVG": "fair value gap"}
 MODEL = "smc_ob"            # kept for older imports
@@ -159,6 +162,9 @@ def scan_smc_pair(mkt: Market, pair: str, spread: float, only: tuple | None = No
             biases = {tf: bias_value(mkt, tf, t_dec) for tf in m["bias"]}
             if any(v != d for v in biases.values()):
                 continue
+            rng = strategy_ranging(mkt, key, t_dec)             # spec v46: no setups in a ranging market
+            if rng and rng["ranging"]:
+                continue
             dec = pd.Timestamp(t_dec, tz="UTC")
             session = session_flags(dec)
             if m.get("session") and not session:
@@ -232,6 +238,9 @@ def scan_smc_pair(mkt: Market, pair: str, spread: float, only: tuple | None = No
                 "entry_status": {m["tf"]: "ok"}, "options": [option], "features": {}, "engine": ENGINE_VERSION,
                 "state": "ready", "recommended": True, "best": oid, "decision_time": dec.isoformat(),
                 "checks": [{"group": "Bias", "label": _bias_label(tf, d), "ok": True, "note": ""} for tf in m["bias"]]
+                + ([{"group": "Bias", "label": f"{rng['tf']} not ranging", "ok": True,
+                     "note": f"ranging = {RANGE_NOTE[rng['kind']]}" if rng["ranging"] is not None
+                     else "not enough history to check"}] if rng else [])
                 + _poi_checks(s, m)
                 + [{"group": "Structure", "label": f"{m['tf']} {trig}", "ok": True, "note": s["variant"]},
                    {"group": "Entry", "label": f"{zone_label} at the zone edge", "ok": True, "note": ""},
@@ -272,15 +281,15 @@ def _poi_checks(s: dict, m: dict) -> list[dict]:
 # ------------------------------------------------------------------ tracking status ("what it's waiting for")
 
 PLAN = {     # one line per step, then the final card (shown as chat messages on Find a setup)
-    "smc_ob": ["Bias: the D1 and H4 trends agree", "H1 market structure shift (MSS) with the bias",
+    "smc_ob": ["Bias: the D1 and H4 trends agree, and H4 is not ranging", "H1 market structure shift (MSS) with the bias",
                "Limit order at your order block at the top/bottom of the move (setup card)"],
     "irl_erl": ["Bias: the H4 IRL/ERL draw agrees with the D1 trend", "H1 market structure shift (MSS) with the bias",
                 "Limit order at your order block at the top/bottom of the move (setup card)"],
     "toni": ["Bias: the D1 trend", "H1 MSS or multiple BOS, then the inducement",
              "Limit order at the closest untouched breaker / order block (setup card)"],
-    "lingard": ["Bias: the D1 trend", "H4 first BOS after an MSS (first-pullback liquidity)",
+    "lingard": ["Bias: the D1 trend, and D1 is not ranging", "H4 first BOS after an MSS (first-pullback liquidity)",
                 "Limit order at the order block beyond the liquidity (setup card)"],
-    "ore_poi": ["Bias: the D1 trend", "Price taps a fresh H4 order block or FVG for the first time and it holds (breakers ignored)",
+    "ore_poi": ["Bias: the D1 trend, and D1 is not ranging", "Price taps a fresh H4 order block or FVG for the first time and it holds (breakers ignored)",
                 "M15 MSS → BOS → liquidity (the BOS pullback) taken",
                 "Limit order at the M15 breaker (closed through by a candle body), else order block (setup card)"],
 }
@@ -342,6 +351,13 @@ def watch_smc_pair(mkt: Market, pair: str) -> list[dict]:
             continue
         d = vals.pop()
         w["direction"] = "long" if d == 1 else "short"
+        rng = strategy_ranging(mkt, key, now)                  # spec v46: wait while the market is ranging
+        if rng and rng["ranging"]:
+            w["direction"] = None                              # step 1 until the range ends: no trade direction yet
+            w["text"] = (f"{rng['tf']} is ranging ({RANGE_NOTE[rng['kind']].split(' (')[0]}), so this strategy waits "
+                         "for the market to start moving.")
+            out.append(_finish(key, w))
+            continue
         if key == "ore_poi":
             w, draw = _watch_ore(mkt, pair, w, d, price, F, now)
             out.append(_finish(key, w, draw))

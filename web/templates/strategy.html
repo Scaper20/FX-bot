@@ -41,6 +41,16 @@
   <p>Killzone, FVG and order block present, both CISD and MSS, mid-timeframe MSS, HTF MSS, MSnR level, sweep candle size and depth. None of them changed results versus chance in any test from 2021 to 2026, so they are information for your judgment, not rules.</p>
   <p class="muted small">Option history: {{ meta.get('trades', '?') }} simulated trades from {{ meta.get('setups', '?') }} setups, {{ meta.get('period', '') }}. 2025–2026 has since been tested too (your all-years decision); see Backtest.</p>
 </section>
+<h2 style="margin-top:22px">Ranging markets (order block, Lingard, Ore's model)</h2>
+<section class="card">
+  <p class="small">Since 30 Nov 2026 these three strategies take no setup while the higher timeframe is ranging. Both definitions come from your 70 labelled charts (spec v46) and look only at candles closed before the setup.</p>
+  <ul class="small">
+    <li><b>Your rule</b> (order block on H4, Lingard on D1): over the last 30 H4 or 20 D1 candles, there was <b>no break of structure</b> (BOS or MSS) and price made <b>equal highs or equal lows</b> (two swing highs, or two swing lows, within 0.25 ATR of each other) that it has not closed beyond since.</li>
+    <li><b>Flat highs with little drift</b> (Ore's model, on D1): over the last 20 D1 candles, price drifted less than half the box height and the swing highs sit within 30% of the box height of each other.</li>
+  </ul>
+  <p class="muted small">How well they match your eye: about 70% of your labels either way (0.5 is a coin flip). In the backtests and the 8-pair live replay, skipping ranges helped Lingard (−0.39/+0.38/+0.13R → −0.31/+0.49/+0.32R) and the order block (−0.59/−0.31/−0.40R → −0.52/−0.13/−0.31R, still negative) on every set and window length. For Ore's model the flat-highs rule helped at 20 and 30 days (+0.32/+0.50/+0.06R → +0.66/+0.60/+0.26R) but not with a 15-day window; it is on by your decision. Nothing helped IRL/ERL, Toni or CRT, so they trade ranges as before. Volume was checked too: barely different in ranges, and the live forex feed has none.</p>
+</section>
+
 <h2 style="margin-top:22px">Market structure and order blocks (shared by the smart-money strategies)</h2>
 <section class="card">
   <p class="small">Rebuilt 27 Nov 2026 after your drawing review. Only the main (external) swings count:</p>
@@ -58,7 +68,7 @@
 <section class="card">
   <p class="small"><b>Evidence, honestly:</b> {{ strategies.smc_ob.evidence }} Results: <a href="{{ url_for('performance') }}#smc_ob">Performance</a>.</p>
   <ol>
-    <li><b>Trend:</b> D1 and H4 external trends point the same way.</li>
+    <li><b>Trend:</b> D1 and H4 external trends point the same way, and <b>H4 is not ranging</b> (your rule, below).</li>
     <li><b>MSS</b> on H1 in that direction (body close beyond the protected swing).</li>
     <li><b>Order block:</b> your 2/3-candle block at the top (sells) or bottom (buys) of the move the MSS came from, complete by the MSS candle.</li>
     <li><b>Entry:</b> limit at the first candle's near edge, valid 12 H1 candles. <b>Stop:</b> beyond the block / the move's extreme + 2 spreads. <b>Target:</b> 3R. Closed after 5 trading days if neither is hit.</li>
@@ -94,7 +104,7 @@
 <section class="card">
   <p class="small"><b>Evidence, honestly:</b> {{ strategies.lingard.evidence }}</p>
   <ol>
-    <li><b>Trend:</b> D1 external trend (stands in for his monthly/weekly top-down).</li>
+    <li><b>Trend:</b> D1 external trend (stands in for his monthly/weekly top-down), and <b>D1 is not ranging</b> (your rule, below).</li>
     <li><b>Structure</b> on H4 with wick breaks (his rule). After an MSS, the <b>first BOS</b> in the same direction makes its pullback the first-pullback liquidity.</li>
     <li><b>POI:</b> your 2/3-candle order block just beyond that liquidity (within 1.5 ATR), inside the move that started the trend.</li>
     <li><b>Entry:</b> limit at its near edge, in London or New York hours. <b>Stop:</b> beyond the block + 2 spreads. <b>Target:</b> 5R (his minimum). Valid 20 H4 candles; closed after 10 days.</li>
@@ -105,7 +115,7 @@
 <section class="card">
   <p class="small"><b>Evidence, honestly:</b> {{ strategies.ore_poi.evidence }} Report: v25 and v26 on <a href="{{ url_for('backtest') }}">Backtest</a>.</p>
   <ol>
-    <li><b>Bias:</b> D1 external trend. Trades only that way.</li>
+    <li><b>Bias:</b> D1 external trend. Trades only that way, and only when <b>D1 is not ranging</b> (flat highs with little drift, below).</li>
     <li><b>Higher-timeframe POI:</b> price makes its top (sells) or bottom (buys) inside a <b>fresh H4 order block</b> (your 2/3-candle block) or <b>H4 fair value gap</b>, on the zone's <b>first tap</b>. <b>H4 breaker blocks are ignored</b>: an order block that failed is skipped and the scanner waits for the next order block. <b>The zone must hold:</b> if a candle closes through it before the order, the setup is off and the scanner waits for the next fresh zone with the D1 trend (spec v44; in practice the top must already sit inside the zone, so a break means no setup, or a stopped trade).</li>
     <li><b>Entry model on M15</b> (wick breaks, "a break is a break"): an <b>MSS</b>, then a <b>BOS</b> the same way. The BOS pullback is the <b>liquidity</b> (the fake move that traps early traders); the entry sits beyond it.</li>
     <li><b>Entry zone:</b> the M15 breaker at the swing the MSS broke, if there is one and a candle <b>body has closed through it</b> by the time the order is placed (a wick alone doesn't make a breaker; since 29 Nov 2026, spec v40); otherwise your order block at the top/bottom. The pattern must finish within 30 M15 candles of the top/bottom (it should come at the start of the move).</li>

@@ -8,79 +8,77 @@
    "last": "2025-03-18T10:00:00+00:00",
    "enough": false,
    "score": -0.75,
-   "fresh_avg_R": -0.313,
-   "fresh_n": 29
+   "source": "backtest Nov 2021 - Nov 2026, ranging-market trades left out (engine v2.7)"
   },
   "XAUUSD": {
-   "n": 13,
-   "avg_R": -0.408,
-   "win_rate": 0.154,
-   "first": "2022-10-11T16:00:00+00:00",
+   "n": 9,
+   "avg_R": -0.145,
+   "win_rate": 0.222,
+   "first": "2023-01-12T13:00:00+00:00",
    "last": "2026-10-16T13:00:00+00:00",
    "enough": false,
-   "score": -0.408,
-   "fresh_avg_R": -0.313,
-   "fresh_n": 29
+   "score": -0.145,
+   "source": "backtest Nov 2021 - Nov 2026, ranging-market trades left out (engine v2.7)"
   },
   "AUDJPY": {
-   "n": 18,
-   "avg_R": -0.111,
-   "win_rate": 0.222,
-   "first": "2022-07-21T03:00:00+00:00",
+   "n": 8,
+   "avg_R": -1.0,
+   "win_rate": 0.0,
+   "first": "2025-01-08T00:00:00+00:00",
    "last": "2026-11-04T03:00:00+00:00",
    "enough": false,
-   "score": -0.111,
-   "source": "live-scanner replay, Jun 2022 to Nov 2026"
+   "score": -1.0,
+   "source": "live-scanner replay 2025 - Nov 2026, ranging-market trades left out (engine v2.7)"
   },
   "EURUSD": {
-   "n": 11,
-   "avg_R": -0.231,
-   "win_rate": 0.182,
-   "first": "2022-09-08T14:00:00+00:00",
+   "n": 1,
+   "avg_R": -1.0,
+   "win_rate": 0.0,
+   "first": "2025-10-28T17:00:00+00:00",
    "last": "2025-10-28T17:00:00+00:00",
    "enough": false,
-   "score": -0.231,
-   "source": "live-scanner replay, Jun 2022 to Nov 2026"
+   "score": -1.0,
+   "source": "live-scanner replay 2025 - Nov 2026, ranging-market trades left out (engine v2.7)"
   },
   "GBPAUD": {
-   "n": 10,
-   "avg_R": 0.6,
-   "win_rate": 0.4,
-   "first": "2022-12-05T03:00:00+00:00",
+   "n": 3,
+   "avg_R": 0.333,
+   "win_rate": 0.333,
+   "first": "2025-10-22T07:00:00+00:00",
    "last": "2026-09-01T02:00:00+00:00",
    "enough": false,
-   "score": 0.6,
-   "source": "live-scanner replay, Jun 2022 to Nov 2026"
+   "score": 0.333,
+   "source": "live-scanner replay 2025 - Nov 2026, ranging-market trades left out (engine v2.7)"
   },
   "USDCHF": {
-   "n": 19,
-   "avg_R": -0.158,
-   "win_rate": 0.211,
-   "first": "2022-08-19T10:00:00+00:00",
+   "n": 6,
+   "avg_R": -0.333,
+   "win_rate": 0.167,
+   "first": "2025-03-21T12:00:00+00:00",
    "last": "2026-08-25T20:00:00+00:00",
    "enough": false,
-   "score": -0.158,
-   "source": "live-scanner replay, Jun 2022 to Nov 2026"
+   "score": -0.333,
+   "source": "live-scanner replay 2025 - Nov 2026, ranging-market trades left out (engine v2.7)"
   },
   "EURCAD": {
-   "n": 11,
-   "avg_R": -0.273,
-   "win_rate": 0.182,
-   "first": "2022-09-08T14:00:00+00:00",
+   "n": 4,
+   "avg_R": 0.0,
+   "win_rate": 0.25,
+   "first": "2025-03-14T11:00:00+00:00",
    "last": "2026-04-29T09:00:00+00:00",
    "enough": false,
-   "score": -0.273,
-   "source": "live-scanner replay, Jun 2022 to Nov 2026"
+   "score": 0.0,
+   "source": "live-scanner replay 2025 - Nov 2026, ranging-market trades left out (engine v2.7)"
   },
   "EURNZD": {
-   "n": 13,
-   "avg_R": 0.629,
-   "win_rate": 0.462,
-   "first": "2022-07-18T00:00:00+00:00",
+   "n": 7,
+   "avg_R": 0.658,
+   "win_rate": 0.429,
+   "first": "2025-01-20T02:00:00+00:00",
    "last": "2026-07-21T01:00:00+00:00",
    "enough": false,
-   "score": 0.629,
-   "source": "live-scanner replay, Jun 2022 to Nov 2026"
+   "score": 0.658,
+   "source": "live-scanner replay 2025 - Nov 2026, ranging-market trades left out (engine v2.7)"
   }
  },
  "toni_dbos": {
@@ -253,15 +251,14 @@
  },
  "lingard": {
   "GBPUSD": {
-   "n": 11,
-   "avg_R": -0.287,
-   "win_rate": 0.182,
+   "n": 9,
+   "avg_R": -0.129,
+   "win_rate": 0.222,
    "first": "2022-02-07T12:00:00+00:00",
-   "last": "2026-05-11T16:00:00+00:00",
+   "last": "2025-08-21T08:00:00+00:00",
    "enough": false,
-   "score": -0.287,
-   "fresh_avg_R": 0.384,
-   "fresh_n": 33
+   "score": -0.129,
+   "source": "backtest Nov 2021 - Nov 2026, ranging-market trades left out (engine v2.7)"
   },
   "XAUUSD": {
    "n": 6,
@@ -271,68 +268,67 @@
    "last": "2026-09-16T20:00:00+00:00",
    "enough": false,
    "score": -0.579,
-   "fresh_avg_R": 0.384,
-   "fresh_n": 33
+   "source": "backtest Nov 2021 - Nov 2026, ranging-market trades left out (engine v2.7)"
   },
   "AUDJPY": {
-   "n": 4,
-   "avg_R": -0.632,
-   "win_rate": 0.25,
-   "first": "2022-09-29T12:00:00+00:00",
+   "n": 1,
+   "avg_R": -1.0,
+   "win_rate": 0.0,
+   "first": "2026-03-31T16:00:00+00:00",
    "last": "2026-03-31T16:00:00+00:00",
    "enough": false,
-   "score": -0.632,
-   "source": "live-scanner replay, Jun 2022 to Nov 2026"
+   "score": -1.0,
+   "source": "live-scanner replay 2025 - Nov 2026, ranging-market trades left out (engine v2.7)"
   },
   "EURUSD": {
-   "n": 16,
-   "avg_R": 0.5,
-   "win_rate": 0.25,
-   "first": "2022-08-03T16:00:00+00:00",
-   "last": "2026-07-28T08:00:00+00:00",
-   "enough": false,
-   "score": 0.5,
-   "source": "live-scanner replay, Jun 2022 to Nov 2026"
-  },
-  "GBPAUD": {
    "n": 6,
    "avg_R": 0.0,
    "win_rate": 0.167,
-   "first": "2022-12-14T16:00:00+00:00",
-   "last": "2026-08-18T16:00:00+00:00",
+   "first": "2025-01-13T08:00:00+00:00",
+   "last": "2026-07-28T08:00:00+00:00",
    "enough": false,
    "score": 0.0,
-   "source": "live-scanner replay, Jun 2022 to Nov 2026"
+   "source": "live-scanner replay 2025 - Nov 2026, ranging-market trades left out (engine v2.7)"
+  },
+  "GBPAUD": {
+   "n": 1,
+   "avg_R": -1.0,
+   "win_rate": 0.0,
+   "first": "2026-08-18T16:00:00+00:00",
+   "last": "2026-08-18T16:00:00+00:00",
+   "enough": false,
+   "score": -1.0,
+   "source": "live-scanner replay 2025 - Nov 2026, ranging-market trades left out (engine v2.7)"
   },
   "USDCHF": {
-   "n": 11,
-   "avg_R": 0.663,
-   "win_rate": 0.364,
-   "first": "2023-05-25T08:00:00+00:00",
+   "n": 3,
+   "avg_R": -1.0,
+   "win_rate": 0.0,
+   "first": "2025-01-13T16:00:00+00:00",
    "last": "2026-07-08T16:00:00+00:00",
    "enough": false,
-   "score": 0.663,
-   "source": "live-scanner replay, Jun 2022 to Nov 2026"
+   "score": -1.0,
+   "source": "live-scanner replay 2025 - Nov 2026, ranging-market trades left out (engine v2.7)"
   },
   "EURCAD": {
-   "n": 11,
-   "avg_R": -0.455,
-   "win_rate": 0.091,
-   "first": "2022-10-26T12:00:00+00:00",
-   "last": "2026-08-31T16:00:00+00:00",
+   "n": 2,
+   "avg_R": -1.0,
+   "win_rate": 0.0,
+   "first": "2025-10-16T16:00:00+00:00",
+   "last": "2026-05-04T12:00:00+00:00",
    "enough": false,
-   "score": -0.455,
-   "source": "live-scanner replay, Jun 2022 to Nov 2026"
+   "score": -1.0,
+   "source": "live-scanner replay 2025 - Nov 2026, ranging-market trades left out (engine v2.7)"
   },
   "EURNZD": {
-   "n": 9,
-   "avg_R": 1.377,
-   "win_rate": 0.444,
-   "first": "2023-01-12T16:00:00+00:00",
+   "n": 4,
+   "avg_R": 2.0,
+   "win_rate": 0.5,
+   "first": "2025-03-24T08:00:00+00:00",
    "last": "2026-07-01T08:00:00+00:00",
    "enough": false,
-   "score": 1.377,
-   "source": "live-scanner replay, Jun 2022 to Nov 2026"
+   "score": 2.0,
+   "source": "live-scanner replay 2025 - Nov 2026, ranging-market trades left out (engine v2.7)"
   }
  },
  "irl_erl": {
@@ -421,86 +417,84 @@
  },
  "ore_poi": {
   "GBPUSD": {
-   "n": 15,
-   "avg_R": 0.017,
-   "win_rate": 0.267,
+   "n": 11,
+   "avg_R": 0.387,
+   "win_rate": 0.364,
    "first": "2021-11-26T01:45:00+00:00",
-   "last": "2026-11-06T00:15:00+00:00",
+   "last": "2025-11-10T15:45:00+00:00",
    "enough": false,
-   "score": 0.017,
-   "fresh_avg_R": 0.497,
-   "fresh_n": 30
+   "score": 0.387,
+   "source": "backtest Nov 2021 - Nov 2026, ranging-market trades left out (engine v2.7)"
   },
   "XAUUSD": {
-   "n": 19,
-   "avg_R": 0.563,
-   "win_rate": 0.421,
+   "n": 14,
+   "avg_R": 0.867,
+   "win_rate": 0.5,
    "first": "2022-03-30T04:45:00+00:00",
    "last": "2026-09-30T11:00:00+00:00",
    "enough": false,
-   "score": 0.563,
-   "fresh_avg_R": 0.497,
-   "fresh_n": 30
+   "score": 0.867,
+   "source": "backtest Nov 2021 - Nov 2026, ranging-market trades left out (engine v2.7)"
   },
   "AUDJPY": {
-   "n": 13,
-   "avg_R": 0.538,
-   "win_rate": 0.385,
-   "first": "2022-08-12T18:15:00+00:00",
+   "n": 3,
+   "avg_R": 0.333,
+   "win_rate": 0.333,
+   "first": "2025-02-10T19:45:00+00:00",
    "last": "2025-12-01T12:15:00+00:00",
    "enough": false,
-   "score": 0.538,
-   "source": "live-scanner replay, Jun 2022 to Nov 2026"
+   "score": 0.333,
+   "source": "live-scanner replay 2025 - Nov 2026, ranging-market trades left out (engine v2.7)"
   },
   "EURUSD": {
-   "n": 19,
-   "avg_R": 0.053,
-   "win_rate": 0.263,
-   "first": "2022-06-15T15:15:00+00:00",
-   "last": "2026-07-24T12:45:00+00:00",
+   "n": 3,
+   "avg_R": 0.333,
+   "win_rate": 0.333,
+   "first": "2025-04-04T12:30:00+00:00",
+   "last": "2026-05-01T20:00:00+00:00",
    "enough": false,
-   "score": 0.053,
-   "source": "live-scanner replay, Jun 2022 to Nov 2026"
+   "score": 0.333,
+   "source": "live-scanner replay 2025 - Nov 2026, ranging-market trades left out (engine v2.7)"
   },
   "GBPAUD": {
-   "n": 11,
-   "avg_R": -0.636,
-   "win_rate": 0.091,
-   "first": "2022-08-12T09:30:00+00:00",
+   "n": 5,
+   "avg_R": -1.0,
+   "win_rate": 0.0,
+   "first": "2025-09-05T11:15:00+00:00",
    "last": "2026-11-05T11:15:00+00:00",
    "enough": false,
-   "score": -0.636,
-   "source": "live-scanner replay, Jun 2022 to Nov 2026"
+   "score": -1.0,
+   "source": "live-scanner replay 2025 - Nov 2026, ranging-market trades left out (engine v2.7)"
   },
   "USDCHF": {
-   "n": 13,
-   "avg_R": 0.231,
-   "win_rate": 0.308,
-   "first": "2023-02-27T06:45:00+00:00",
+   "n": 9,
+   "avg_R": 0.333,
+   "win_rate": 0.333,
+   "first": "2025-04-28T00:00:00+00:00",
    "last": "2026-08-13T06:45:00+00:00",
    "enough": false,
-   "score": 0.231,
-   "source": "live-scanner replay, Jun 2022 to Nov 2026"
+   "score": 0.333,
+   "source": "live-scanner replay 2025 - Nov 2026, ranging-market trades left out (engine v2.7)"
   },
   "EURCAD": {
-   "n": 13,
-   "avg_R": 0.846,
-   "win_rate": 0.462,
-   "first": "2022-08-16T06:00:00+00:00",
-   "last": "2025-12-08T12:00:00+00:00",
+   "n": 5,
+   "avg_R": 0.6,
+   "win_rate": 0.4,
+   "first": "2025-01-17T07:15:00+00:00",
+   "last": "2025-09-17T18:15:00+00:00",
    "enough": false,
-   "score": 0.846,
-   "source": "live-scanner replay, Jun 2022 to Nov 2026"
+   "score": 0.6,
+   "source": "live-scanner replay 2025 - Nov 2026, ranging-market trades left out (engine v2.7)"
   },
   "EURNZD": {
-   "n": 7,
-   "avg_R": 0.714,
-   "win_rate": 0.429,
-   "first": "2022-07-29T16:00:00+00:00",
+   "n": 2,
+   "avg_R": 1.0,
+   "win_rate": 0.5,
+   "first": "2025-10-29T11:30:00+00:00",
    "last": "2026-02-04T07:00:00+00:00",
    "enough": false,
-   "score": 0.714,
-   "source": "live-scanner replay, Jun 2022 to Nov 2026"
+   "score": 1.0,
+   "source": "live-scanner replay 2025 - Nov 2026, ranging-market trades left out (engine v2.7)"
   }
  }
 }
