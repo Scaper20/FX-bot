@@ -51,5 +51,25 @@ before it, Range vs Trending labels. Descriptive only: it cannot be used live as
 The pre-registered fit (above) runs unchanged; Ore's rule is reported beside it, and its features are not added to the
 fit's candidate list (that would be choosing after seeing the answers).
 
-## Results
+## Results, batch 1 (40 windows: 12 Range, 4 Partly, 24 Trending; `python -m backtest.range_fit_v46`)
+- **Pre-registered fit**: drift <= 0.195 and swing-low slope >= -0.636; balanced accuracy 0.79 on the fit part but
+  **0.57 held out** (13 windows), 3/4 chat windows -> **not accepted** (it learned the 27 windows, not the idea).
+- **Ore's rule** (no BOS/MSS in the window + intact equal highs or lows), scored on all 40 (not fitted): 0.25 ATR
+  tolerance balanced accuracy **0.71** (catches 6 of 12 ranges, wrongly calls 2 of 24 trends a range, 0 of 4 partly;
+  3/4 chat windows); 0.10 ATR 0.67. Of the 6 ranges it missed, 5 had a BOS/MSS inside the window (fake breaks or
+  sweeps of the range edge?) and 2 had no equal highs/lows within 0.25 ATR (one had both).
+- No BOS alone 0.68; BOS count per window: Range 0.50, Trending 1.12, Partly 2.25.
+- **Volume** (tick volume, 4 Dukascopy markets): window vs previous 100 candles, Range 0.96 vs Trending 1.06 (9 and
+  10 windows): a small difference, and no forex volume in the live feed. Not used.
+
+## Batch 2 (pre-registered 30 Nov 2026, before Ore labels it)
+30 new windows w41-w70 (`python -m backtest.range_label_v46 sample2`, seed 47; at least one window length away from
+batch 1): 15 that Ore's rule (0.25 ATR) calls ranging, 15 random from the rest. On these unseen windows:
+- **Ore's rule (0.25 ATR) is accepted** if its balanced accuracy is >= 0.75 (Range vs not). Also reported: 0.10 ATR,
+  and the batch-1 fitted rule (drift <= 0.195 and swing-low slope >= -0.636).
+- If Ore's rule is not accepted: the pre-registered fit is re-run on all 70 labels (same method, seed 46 split) and
+  accepted only on the same held-out bar; otherwise no rule, and Ore is shown where his eye and the rules disagree.
+- An accepted rule then goes into the spec v45 strategy test unchanged (three sets, other window lengths, luck test).
+
+## Results, batch 2
 (appended after Ore's labels)

@@ -124,8 +124,54 @@ def sample(out_dir: str, seed: int = 46) -> None:
     print(len(charts), "charts ->", out_dir)
 
 
+def sample2(out_dir: str, seed: int = 47) -> None:
+    """Batch 2 (spec v46): 30 new windows, none overlapping batch 1: 15 that Ore's rule (no BOS + intact equal highs/
+    lows, 0.25 ATR) calls ranging, 15 random from the rest. Appended to OUT_DIR/charts.json as w41-w70."""
+    from backtest.range_fit_v46 import ore_features
+    from web.charts import candles_svg
+    d = pd.read_csv(OUT / "rl46_features.csv")
+    old = pd.read_csv(OUT / "rl46_windows_k.csv")
+    rng = np.random.default_rng(seed)
+    far = np.ones(len(d), bool)                                   # at least one window length away from batch 1
+    for r in old.itertuples():
+        same = (d["pair"] == r.pair) & (d["tf"] == r.tf)
+        far &= ~(same & ((d["k"] - r.k).abs() < BASE_N[r.tf])).to_numpy()
+    pool = d[far].iloc[rng.permutation(int(far.sum()))[:2500]].copy()
+    pool["id"] = [f"c{i}" for i in range(len(pool))]
+    f = ore_features(pool)
+    pool = pool.merge(f, on="id")
+    pool["ore_rule"] = (pool["n_bos"] == 0) & (pool["eq_hi_025"] | pool["eq_lo_025"])
+    yes, no = pool[pool["ore_rule"]], pool[~pool["ore_rule"]]
+    picks = pd.concat([yes.iloc[:15], no.iloc[:15]])
+    picks = picks.iloc[rng.permutation(len(picks))].reset_index(drop=True)
+    picks["id"] = [f"w{41 + i}" for i in range(len(picks))]
+    charts = json.loads(Path(out_dir, "charts.json").read_text())
+    charts = [c for c in charts if int(c["id"][1:]) <= 40]
+    for r in picks.itertuples():
+        x = _frame(r.pair, r.tf)
+        n = BASE_N[r.tf]
+        a0, k = max(0, r.k - n + 1 - 25), r.k
+        cs = [[t.isoformat(), o, h, l, c] for t, o, h, l, c in
+              zip(x["open_time"][a0:k + 1], x["o"][a0:k + 1], x["h"][a0:k + 1], x["l"][a0:k + 1], x["c"][a0:k + 1])]
+        start = x["open_time"][k - n + 1]
+        svg = candles_svg(cs, pair=r.pair, width=760, height=300,
+                          shade=[{"start": start.isoformat(), "end": x["open_time"][k].isoformat(), "color": "#7F96B8"}])
+        svg = svg.replace('class="chart" ', '').replace('fill="#7F96B8" opacity="0.10"', 'fill="#7F96B8" opacity="0.28"')
+        tfw = "daily" if r.tf == "D1" else "4-hour"
+        charts.append({"id": r.id, "title": f"{NAMES[r.pair]}, {tfw}",
+                       "period": f"{start:%d %b %Y} to {x['open_time'][k]:%d %b %Y}" if r.tf == "D1"
+                       else f"{start:%d %b %H:%M} to {x['open_time'][k]:%d %b %Y %H:%M} GMT+0",
+                       "n": n, "svg": svg, "chat_label": None, "batch": 2})
+    picks.drop(columns=["k"]).to_csv(OUT / "rl46_windows2.csv", index=False)
+    picks.to_csv(OUT / "rl46_windows2_k.csv", index=False)
+    Path(out_dir, "charts.json").write_text(json.dumps(charts, allow_nan=False))
+    print(len(picks), "batch-2 windows,", int(picks["ore_rule"].sum()), "that Ore's rule calls ranging ->", out_dir)
+
+
 if __name__ == "__main__":
     if sys.argv[1] == "features":
         print(len(features()), "windows")
+    elif sys.argv[1] == "sample2":
+        sample2(sys.argv[2])
     else:
         sample(sys.argv[2])
