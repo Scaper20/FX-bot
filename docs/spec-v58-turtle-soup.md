@@ -49,3 +49,20 @@ A change **passes** if its average R after spread is at least the current rule's
 also not lower the total R over all sets. A pass is offered to Ore; nothing goes live without his decision.
 Sets: main GBP/USD + gold, fresh EUR/USD + silver (Dukascopy M1, Nov 2021 - Nov 2026), other = USD/CHF, GBP/AUD,
 AUD/JPY, EUR/NZD, EUR/CAD (Twelve Data M5, mid-2022 - Nov 2026); replay sets without silver.
+
+## Result (run 30 Nov 2026; `backtest/reports/turtle_v58.md`, `backtest/turtle_v58.py`, audit `backtest/audit_turtle_v58.py`)
+Audit: 1,200 sampled Part A trades (GBP/USD, gold, AUD/JPY) re-checked from the candles, 0 problems. Ore's-model
+baseline reproduces spec v51 exactly (GBP/USD 11 trades +0.39R).
+- **Part A: no version passes; primary D1 TS 2R fails** (main +0.15R/210, fresh -0.11R/203, other +0.02R/507).
+  But the plain turtle soup (TS, stop entry back at the level) **hits its target far more often than chance before
+  costs on every market** (pooled z +4.8 D1, +13 H4, +22 H1; per market H1 z +6 to +9, silver +2). After spread it is
+  small: H4 2R main +0.14R (1,059), other +0.05R (2,609), fresh -0.10R (1,093) - silver -0.22R, EUR/USD +0.01R;
+  gold best (+0.23R H4, +0.17R H1). The spread is 12-36% of the risk (stops sit just beyond the run), so costs take most
+  of the edge. TS+1 and TS-mss (incl. CRT with a 20-candle range and M5 MSS entry) are negative, targets below chance.
+- **Part B passes**: order block "not against a recent H4 TS" (replay and backtest; still negative overall), Ore's
+  model "not against H4 TS" on the replay only (fails on the backtest: fresh +0.60 -> +0.49R) and "with H4 TS only"
+  on the backtest (5 trades). Nothing for CRT, IRL/ERL, Toni, Lingard.
+- **Part C**: order block with its H4 trend replaced by a recent H4 TS passes (29 trades +0.39R vs 120 trades -0.05R;
+  6/4/19 trades per set - small). Ore's model POI -> TS: worse (POI or TS: more trades, lower average); IRL/ERL, Toni,
+  Lingard replacements fail.
+Nothing live. Lead for a pre-registered follow-up: the H1/H4 turtle soup with wider stops / a cap on spread vs risk.
