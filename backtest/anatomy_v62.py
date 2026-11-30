@@ -17,7 +17,9 @@ sys.path.insert(0, str(ROOT))
 from backtest.replay_live import LIVE_N, MKT, load  # noqa: E402
 from engine import config as K  # noqa: E402
 from engine.candles import clean, load_m1_csv  # noqa: E402
+from engine import live as LV  # noqa: E402
 from engine.live import scan_pair  # noqa: E402
+from engine.sessions import session_flags  # noqa: E402
 from engine.setups import Market  # noqa: E402
 from engine.smc_live import scan_smc_pair  # noqa: E402
 
@@ -123,6 +125,8 @@ def check_rules(card, op, pair, spread):
     if not ((s < e < tg) if d == 1 else (s > e > tg)):
         p.append("entry/stop/target on the wrong side")
     dec = pd.Timestamp(op["decision_time"])
+    if not op.get("recommended"):
+        p.append("placed option does not match the rules")
     if card.get("strategy", "crt") == "crt":
         if spread / abs(e - s) > 0.30 + 1e-9:
             p.append("spread over 30% of the risk")
@@ -136,8 +140,12 @@ def check_rules(card, op, pair, spread):
         if rh is not None and sx is not None:
             if (d == -1 and not sx > rh) or (d == 1 and not sx < rl):
                 p.append("sweep did not go beyond the range")
-            if (d == -1 and s < sx) or (d == 1 and s > sx):
+            if op["stop_type"].startswith("S1") and ((d == -1 and s < sx) or (d == 1 and s > sx)):
                 p.append("stop inside the sweep extreme")
+            if op["stop_type"] == "S2" and spread / abs(e - s) > LV.S2_MAX_COST_SHARE + 1e-9:
+                p.append("tight stop with spread over its cap")
+            if op["stop_type"] == "S2" and ((d == -1 and s < e) or (d == 1 and s > e)):
+                p.append("tight stop on the wrong side")
         if (abs(tg - e) - spread) / (abs(e - s) + spread) < K.MIN_RR - 1e-6:
             p.append("reward to risk under 1:3")
     else:
@@ -146,7 +154,7 @@ def check_rules(card, op, pair, spread):
             p.append("stop inside the zone")
         if pd.Timestamp(z["start"]) > dec:
             p.append("zone starts after the decision")
-        if card["strategy"] == "lingard" and not session_ok(dec):
+        if card["strategy"] == "lingard" and not session_flags(dec):
             p.append("Lingard outside London/NY")
         mult = 5 if card["strategy"] == "lingard" else 3
         if card["strategy"] != "toni" and abs(abs(tg - e) - mult * abs(e - s)) > 1e-6 * max(1, abs(e)):

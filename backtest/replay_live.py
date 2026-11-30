@@ -121,11 +121,15 @@ def main() -> int:
         for v in seen.values():
             c = v["card"]
             out = track_card_options(final, c, sp)
-            pick = c["best"] if c["best"] in v["actionable"] else (v["actionable"][0] if v["actionable"] else c["best"])
+            # spec v62 audit: the order placed must be an option that matches the rules (not just any open option)
+            rec = [i for i in v["actionable"] if next(x for x in c["options"] if x["id"] == i)["recommended"]]
+            v["rec_actionable"] = rec
+            pick = (c["best"] if c["best"] in rec else rec[0] if rec else
+                    c["best"] if c["best"] in v["actionable"] else (v["actionable"][0] if v["actionable"] else c["best"]))
             op, o = next(x for x in c["options"] if x["id"] == pick), out[pick]
             rows.append({"first_seen": v["first_seen"], "pair": pair, "strategy": strategy_of(c), "tf": c.get("range_tf"),
                          "direction": c["direction"], "matches_rules": bool(c["recommended"]),
-                         "order_placed": bool(c["recommended"] and v["actionable"]), "actionable": bool(v["actionable"]),
+                         "order_placed": bool(c["recommended"] and rec), "actionable": bool(v["actionable"]),
                          "option": pick,
                          "entry": op["entry"], "stop": op["stop"], "target": op["target"], "rr": op["rr"],
                          "status": o["status"], "state": o["state"], "R": o["R"], "fill_time": o["fill_time"],
