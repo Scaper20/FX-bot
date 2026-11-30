@@ -115,11 +115,12 @@ def sample(out_dir: str, seed: int = 46) -> None:
         charts.append({"id": r.id, "title": f"{NAMES[r.pair]}, {tfw}",
                        "period": f"{start:%d %b %Y} to {x['open_time'][k]:%d %b %Y}" if r.tf == "D1"
                        else f"{start:%d %b %H:%M} to {x['open_time'][k]:%d %b %Y %H:%M} GMT+0",
-                       "n": n, "svg": svg.replace('class="chart" ', ''), "chat_label": r.chat_label})
+                       "n": n, "svg": svg.replace('class="chart" ', ''),
+                       "chat_label": r.chat_label if isinstance(r.chat_label, str) else None})
     W.drop(columns=["k"]).to_csv(OUT / "rl46_windows.csv", index=False)
     W.to_csv(OUT / "rl46_windows_k.csv", index=False)
     Path(out_dir).mkdir(parents=True, exist_ok=True)
-    Path(out_dir, "charts.json").write_text(json.dumps(charts))
+    Path(out_dir, "charts.json").write_text(json.dumps(charts, allow_nan=False))   # strict JSON: browsers reject NaN
     print(len(charts), "charts ->", out_dir)
 
 
