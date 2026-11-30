@@ -422,8 +422,11 @@ def _watch_ore(mkt: Market, pair: str, w: dict, d: int, price: float, F: pd.Data
     open_ns = F.index.as_unit("ns").asi8
     since = int(open_ns[max(0, len(open_ns) - TAP_RECENT)])
     tapped = Z[(Z["touch"] != never) & (Z["touch"] >= since)] if len(Z) else Z
+    M15 = mkt.frames.get("M15")
+    if len(tapped) and M15 is not None and len(M15):
+        tapped = live_tapped(tapped, d, M15.index.as_unit("ns").asi8, M15["close"].to_numpy(float), price)
     if len(tapped):
-        z = tapped.sort_values("touch").iloc[-1]
+        z = tapped.iloc[0]
         lvl = float(z["hi"] if d == -1 else z["lo"])
         draw = _zone_draw(z, "Tapped H4 " + POI_WORD[z["type"]])
         draw["marks"].append({"time": _ts(int(z["touch"])), "text": "T"})
@@ -448,6 +451,25 @@ def _watch_ore(mkt: Market, pair: str, w: dict, d: int, price: float, F: pd.Data
                  f"Price must {'rise' if d == -1 else 'fall'} into it first (H4 breakers are ignored); then the M15 "
                  f"pattern is the entry model.")
     return w, _zone_draw(z, "Fresh H4 " + POI_WORD[z["type"]])
+
+
+def live_tapped(tapped: pd.DataFrame, d: int, m15_open_ns, m15_close, price: float) -> pd.DataFrame:
+    """Tapped H4 zones that still hold (spec v44, Ore 30 Nov 2026: a zone price has closed through since its tap is
+    dead), best first: the zone price is in, then the nearest, then the latest tapped."""
+    if not len(tapped):
+        return tapped
+    keep = []
+    for _, z in tapped.iterrows():
+        after = m15_close[m15_open_ns >= int(z["touch"])]
+        far = float(z["hi"] if d == -1 else z["lo"])
+        keep.append(not ((after > far).any() if d == -1 else (after < far).any()))
+    t = tapped[np.array(keep, bool)].copy()
+    if not len(t):
+        return t
+    inside = (t["lo"] <= price) & (price <= t["hi"])
+    gap = np.where(inside, 0.0, np.minimum((t["lo"] - price).abs(), (t["hi"] - price).abs()))
+    return t.assign(_in=~inside, _gap=gap).sort_values(["_in", "_gap", "touch"], ascending=[True, True, False]) \
+        .drop(columns=["_in", "_gap"])
 
 
 def _zone_draw(z, label: str) -> dict:
