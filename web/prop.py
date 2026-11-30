@@ -51,20 +51,20 @@ ACCOUNTS = {
 }
 HALVE_AT = 2.5          # % below the highest balance/equity at which the risk is halved
 TAPER_MIN = 0.25        # % of the account: the smallest risk when lowering it near the target
-# Presets from spec v35 (docs/spec-v35-risk-management.md), numbers rerun in spec v47 (30 Nov 2026, engine v2.7
-# rules incl. ranging filters): pass = share of simulated accounts funded within a
+# Presets from spec v35 (docs/spec-v35-risk-management.md), numbers rerun in spec v64 (30 Nov 2026, engine v2.13
+# live-scanner replay, docs/spec-v64-prop-rerun-v213.md): pass = share of simulated accounts funded within a
 # year (Jun 2022 - Nov 2025 starts, 8 live pairs, Ore's model + IRL/ERL); days = median days to funded.
 RISK_PLANS = {
     "1s_fast": {"label": "1-Step · fast", "account": "1step", "risk_pct": 1.5, "halve": False, "taper": False,
                 "max_open": 0, "pass": 32, "days": 39, "rules": "1.5% on every setup"},
     "1s_protect": {"label": "1-Step · fast with protection", "account": "1step", "risk_pct": 1.5, "halve": True,
-                   "taper": True, "max_open": 0, "pass": 54, "days": 66,
+                   "taper": True, "max_open": 0, "pass": 55, "days": 66,
                    "rules": "1.5%, halved while 2.5% below your high, lowered near the target"},
     "1s_safe": {"label": "1-Step · safe", "account": "1step", "risk_pct": 1.0, "halve": True, "taper": True,
                 "max_open": 0, "pass": 74, "days": 121,
                 "rules": "1.0%, halved while 2.5% below your high, lowered near the target"},
     "2s_one": {"label": "2-Step · one trade at a time", "account": "2step", "risk_pct": 1.5, "halve": False,
-               "taper": False, "max_open": 1, "pass": 82, "days": 170,
+               "taper": False, "max_open": 1, "pass": 84, "days": 171,
                "rules": "1.5%, never more than one trade open"},
 }
 PHASES = {"1": "Phase 1", "2": "Phase 2", "funded": "Funded"}

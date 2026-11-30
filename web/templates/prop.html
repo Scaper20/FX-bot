@@ -9,7 +9,7 @@
 
 <section class="card" aria-labelledby="rp-h">
   <h2 id="rp-h">Risk plan</h2>
-  <p class="small muted">Switch any time. A plan sets the account rules, the risk per trade and the protection rules; prop lot sizes and the tracker follow it. Figures from the spec v47 simulation (30 Nov 2026: current rules incl. the ranging filters, 8 live pairs, Jun 2022 – Nov 2025 starts): share of accounts funded within a year and the typical days it took. Small samples on the same history the strategies were picked on: a guide, not a promise.</p>
+  <p class="small muted">Switch any time. A plan sets the account rules, the risk per trade and the protection rules; prop lot sizes and the tracker follow it. Figures from the spec v64 simulation (30 Nov 2026: the live scanner with the current rules, engine v2.13, replayed on all 8 live pairs, Jun 2022 – Nov 2025 starts): share of accounts funded within a year and the typical days it took. Small samples on the same history the strategies were picked on: a guide, not a promise.</p>
   <form method="post" action="{{ url_for('prop_page') }}">
     <input type="hidden" name="csrf" value="{{ csrf_token() }}">
     <input type="hidden" name="what" value="risk_plan">
@@ -108,6 +108,7 @@
     <p class="small muted">Changing any rule number or tick here switches the risk plan to Custom.</p>
     <fieldset><legend>Strategies in the plan</legend>
       {% for sid, sdef in strategies.items() %}<label class="row" style="color:inherit;margin:2px 0"><input type="checkbox" name="strategies" value="{{ sid }}" style="width:auto" {{ 'checked' if sid in p.strategies }}> {{ sdef.name }}{% if sid in ('ore_poi', 'irl_erl') %} <span class="small muted">(the plan)</span>{% endif %}</label>{% endfor %}
+      <p class="small muted">Why not CRT, though it averages the most per trade (+0.47R)? It wins 30% of the time with big winners, so it has long losing runs (up to 11 in a row). A 5% trailing limit at 1.5% risk survives about 3 losses, so CRT alone funded 15–35% of accounts (Ore's model + IRL/ERL: 32–84%), and adding CRT or Lingard to the plan lowered the pass rate on every preset (spec v64).</p>
     </fieldset>
     <button class="btn" type="submit" name="what" value="plan">Save the plan</button>
   </form>

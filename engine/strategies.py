@@ -8,9 +8,11 @@ STRATEGIES = {
         "long": "Candle Range Theory",
         "rules_word": "your CRT rules",
         "short": "D1/H4 range candle swept, C2 closes back inside C1's body, lower-timeframe trigger",
-        "evidence": ("No edge found: targets reached at the chance rate in every test, about zero before costs "
-                     "and negative after the spread (specs v1–v12). Order-block entries use the Smart Risk block "
-                     "with checks since 29 Nov 2026 (spec v38: less negative, still negative)."),
+        "evidence": ("With the current rules (engine v2.13) the live scanner replayed on 8 pairs, Jun 2022 - Nov 2026: "
+                     "408 trades, +0.46R a trade, 30% reached the target vs 14% by chance, positive every year "
+                     "(specs v61/v62); without the 5 biggest winners +0.23R. Caveat: the weekly, monthly, spread and FVG "
+                     "rules were chosen on this same history, and the old rules had no edge (specs v1–v12, 1,285 "
+                     "replay trades +0.05R). The forward record is the real test."),
         "report": "backtest/reports/body_close_v12.md",
         "alert": "new",
         "practice": True,
@@ -36,9 +38,9 @@ STRATEGIES = {
         "long": "IRL → ERL · H1 order block",
         "rules_word": "the IRL/ERL rules",
         "short": "H4 draw on liquidity (IRL → ERL) agrees with the D1 trend, H1 MSS, Ore's 2/3-candle order block, 3R",
-        "evidence": ("Spec v23: +0.46R a trade on GBP/USD + gold (24 trades in 5 years) and +0.10R on EUR/USD + "
-                     "silver (32 trades); market entries with the same bias +0.20R over 177 trades. Promising but "
-                     "few trades and not proven (walk-forward failed). Live by Ore's decision."),
+        "evidence": ("Live scanner replayed on 8 pairs, Jun 2022 - Nov 2026: 108 trades, +0.45R a trade, 38% reached "
+                     "3R vs 25% by chance, positive every year (specs v61/v62). Backtest spec v23: +0.46R on GBP/USD + "
+                     "gold (24 trades), +0.10R on EUR/USD + silver (32). Few trades a year; walk-forward failed."),
         "report": "backtest/reports/irl_erl_v23.md",
         "alert": "irl_erl",
         "practice": False,
@@ -63,10 +65,10 @@ STRATEGIES = {
         "long": "Lingard · first-pullback liquidity → order block",
         "rules_word": "Lingard's rules",
         "short": "D1 trend, D1 not ranging, H4 first BOS after an MSS, Ore's order block beyond the first pullback, London/NY, 5R",
-        "evidence": ("Spec v22: H4 with the D1 trend 17 trades in 5 years on GBP/USD + gold, −0.39R; +0.38R over 33 "
-                     "on EUR/USD + silver; live-scanner replay 2025-26 on 8 pairs +0.13R over 34 (spec v43). Too few "
-                     "trades to judge; not proven. Skips ranging D1 markets since 30 Nov 2026 (spec v46: −0.31 / +0.49 / "
-                     "+0.32R). Live by Ore's decision."),
+        "evidence": ("Live scanner replayed on 8 pairs, Jun 2022 - Nov 2026: 56 trades, +0.42R a trade, 27% reached "
+                     "5R vs 17% by chance (borderline, z +2.0); without the 5 biggest winners about zero (specs "
+                     "v61/v62). Backtest spec v22: −0.39R on GBP/USD + gold (17), +0.38R on EUR/USD + silver (33). "
+                     "Skips ranging D1 markets (spec v46). Too few trades to judge."),
         "report": "backtest/reports/smc_v22.md",
         "alert": "lingard",
         "practice": False,
@@ -77,11 +79,10 @@ STRATEGIES = {
         "rules_word": "Ore's model rules",
         "short": ("D1 trend, D1 not ranging, first tap of a fresh H4 order block or FVG (breakers ignored), M15 MSS → BOS → "
                   "liquidity taken, M15 breaker else order block, 3R"),
-        "evidence": ("Spec v26 (the exact live rules, entry chosen when the order is placed): +0.32R a trade over 34 "
-                     "trades in 5 years on GBP/USD + gold (gold +0.56R over 19, GBP/USD +0.02R over 15) and +0.50R "
-                     "over 30 on EUR/USD + silver. The best result so far, but few trades and the rules were picked "
-                     "after seeing the spec v25 results; not proven. Skips ranging D1 markets since 30 Nov 2026 by Ore's "
-                     "decision (spec v46: +0.66 / +0.60 / +0.26R at 20 days, but not robust at 15). Live by Ore's decision."),
+        "evidence": ("Live scanner replayed on 8 pairs, Jun 2022 - Nov 2026: 75 trades, +0.28R a trade, 32% reached "
+                     "3R vs 25% by chance (z +1.4: not yet distinguishable from luck), positive 4 of 5 years (specs "
+                     "v61/v62). Backtest spec v26: +0.32R over 34 trades on GBP/USD + gold, +0.50R over 30 on EUR/USD + "
+                     "silver; the rules were picked after seeing spec v25. Skips ranging D1 markets (spec v46, Ore's decision)."),
         "report": "backtest/reports/ore_htf_poi_v25.md",
         "alert": "ore_poi",
         "practice": False,

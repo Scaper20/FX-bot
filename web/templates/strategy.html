@@ -6,7 +6,7 @@
 <nav class="row" aria-label="Strategies" style="gap:6px;margin-bottom:10px">
   {% for sid, s in strategies.items() %}<a class="btn small ghost" href="#{{ sid }}">{{ s.name }}: {{ s.long }}</a>{% endfor %}
 </nav>
-<div class="note">The system recommends; you decide. These rules, and every variation tested since (Romeo's models, breakers, MSnR, SMT, trend, Inter Equity's liquidity models, support/resistance, the D1/H4-bias order block), have <b>not</b> shown an edge on years or markets they weren't built on (see <a href="{{ url_for('backtest') }}">Backtest</a>). The site's job is to find setups that match your rules quickly, show their honest numbers, and measure whether your judgment adds something (<a href="{{ url_for('plan_page') }}">My test</a>).</div>
+<div class="note">The system recommends; you decide. With the current rules, the live scanner replayed on all 8 pairs from Jun 2022 to Nov 2026 made <b>+0.44R a trade over 647 trades</b> (CRT +0.46R, IRL/ERL +0.45R, Lingard +0.42R, Ore's model +0.28R; positive every year; worst drawdown 18.6R), every trade followed its rules, and CRT, IRL/ERL and Lingard reached their targets more often than chance (specs v61/v62). But the rules were chosen on this same history, and the many variations tested before them (Romeo's models, breakers, MSnR, SMT, trend, Inter Equity's liquidity models, support/resistance, turtle soup) showed no edge on unseen years or markets (see <a href="{{ url_for('backtest') }}">Backtest</a>). The forward record is the real test; <a href="{{ url_for('plan_page') }}">My test</a> measures whether your judgment adds something.</div>
 <h2 id="crt" style="margin-top:22px">1 · CRT (Candle Range Theory)</h2>
 <p class="small muted">{{ strategies.crt.evidence }}</p>
 <section class="card">
