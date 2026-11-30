@@ -56,3 +56,21 @@ set, it is positive in both halves (before 2024 / from 2024, all sets pooled) an
 chance (z >= 2, pooled). If the primary works it is proposed to Ore as a live strategy ("PR7's CRT"); if only other
 versions work, the best by pooled average R is a candidate (chosen after the fact). Everything reported with trades,
 win rate, average and total R, worst losing run.
+
+## Result (run 30 Nov 2026; `backtest/reports/pr7_v57.md`, `backtest/pr7_v57.py`, audit `backtest/audit_pr7_v57.py`)
+Audit: 1,600 sampled trades (GBP/USD, gold, EUR/USD, AUD/JPY) re-checked from the candles, 0 problems.
+**No version meets the decision rule.**
+- **Primary** (A-mss, first entry, H4 + D1, all filters): main 55 trades +0.09R (+4.7R), fresh 35 +0.01R, other 77
+  +0.09R - positive on all three sets, but **2022-23 +0.25R and 2024-26 -0.10R** (2026 -0.24R), and the target is hit
+  no more often than chance (z +0.5). Fails on halves and z. About 37 trades a year over 9 markets.
+- The plain "close back inside" trigger loses everywhere (-0.20 to -0.33R; z -10 unfiltered): the sweep alone is not
+  enough. The M5 MSS trigger is better than the close; the OTE limit is about the same as the MSS on main/fresh and
+  worse on the other pairs.
+- PR7's filters do the work: without them the A-mss trades are -0.02 to -0.16R. London/NY matters most (any session:
+  -0.21R main); trend D1 + H4 helps the main and other sets; skipping D1 ranging days helps the main set only. The
+  7 p.m. cut-off changes nothing once London/NY is required (New York's session ends at 17:00), and the Lagos time
+  removes a few winners (+0.21R main without it).
+- Classic CRT (C2 closes inside C1's body): with PR7's filters only 1-13 trades a set (the D1 close is at midnight
+  and the 50% is often reached inside C2); unfiltered -0.22 to +0.16R. Range breaks: retest +0.02 / -0.14 / -0.15R,
+  H1 FVG limit -0.21 to -0.32R; targets below chance.
+- Ranges: D1 best on main (+0.35R / 41) but negative on fresh and other; H4 the reverse; W1 negative.

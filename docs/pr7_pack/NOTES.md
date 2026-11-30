@@ -1,7 +1,9 @@
-# PR7's CRT strategy: notes (not built yet)
+# PR7's CRT strategy: notes (tested 30 Nov 2026, spec v57)
 
 Ore's friend PR7. Questionnaire (partly filled): `questionnaire_partial_2026-11-30.docx`. More answers from Ore in chat
-(30 Nov 2026). **Ore will say when to build. Do not code until then.** Screenshots of PR7's trades to follow.
+(30 Nov 2026) and 14 trade screenshots (`pr7_ss.zip`, not in the repo). Ore: PR7 cannot answer the open points, so they
+were tested as variations: **spec v57** (`docs/spec-v57-pr7-crt.md`, report `backtest/reports/pr7_v57.md`). Result: no
+version meets the rule; his full rules are about break-even (+0.09/+0.01/+0.09R, negative from 2024). Not live.
 
 ## Answers so far
 **About**
