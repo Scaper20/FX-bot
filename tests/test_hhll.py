@@ -76,3 +76,18 @@ def test_crt_weekly_rule_check():
     assert long_ck[0]["group"] == "Ore" and long_ck[0]["ok"] is False          # long against a weekly downtrend
     assert sentiment_checks(s, -1, crt=True)[0]["ok"] is True
     assert sentiment_checks({"W": {**s["W"], "structure": 0}, "M": s["M"]}, 1, crt=True)[0]["ok"] is True   # no direction
+
+
+def test_monthly_crt_rule():
+    import pandas as pd
+    from engine.htf_bias import crt_now, sentiment_checks
+    F = pd.DataFrame({"open": [1.00, 1.08], "high": [1.12, 1.15], "low": [0.98, 1.03], "close": [1.10, 1.05]},
+                     index=pd.DatetimeIndex(["2026-09-01", "2026-10-01"], tz="UTC"))
+    assert crt_now(F) == -1                      # Oct swept Sep's high, closed back inside Sep's body -> down
+    F.loc[F.index[1], "close"] = 1.11            # closed above Sep's body: no CRT
+    assert crt_now(F) == 0
+    s = {"W": {"structure": 0, "last": 0, "period": "x", "crt": 0}, "M": {"structure": 1, "last": 0, "period": "x", "crt": -1}}
+    ck = sentiment_checks(s, 1, crt=True)
+    m = [c for c in ck if "monthly CRT" in c["label"]][0]
+    assert m["group"] == "Ore" and m["ok"] is False                   # a long against a monthly sell CRT
+    assert [c for c in sentiment_checks(s, -1, crt=True) if "monthly CRT" in c["label"]][0]["ok"] is True

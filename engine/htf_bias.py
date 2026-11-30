@@ -83,8 +83,22 @@ def sentiment(D: pd.DataFrame, t_ns: int) -> dict:
         if len(F) < wu + 3:
             continue
         s = signals(F, warmup=wu).iloc[-1]
-        out[kind] = {"structure": int(s["structure"]), "last": int(s["break"]), "period": F.index[-1].date().isoformat()}
+        out[kind] = {"structure": int(s["structure"]), "last": int(s["break"]), "period": F.index[-1].date().isoformat(),
+                     "crt": crt_now(F)}
     return out
+
+
+def crt_now(F: pd.DataFrame) -> int:
+    """CRT bias for the running period (spec v56): the last two finished candles C1, C2 - C2 swept one side of C1 and
+    closed back inside C1's body -> +1 (swept the low) / -1 (swept the high); 0 if not, or if both sides were swept."""
+    if len(F) < 2:
+        return 0
+    c1, c2 = F.iloc[-2], F.iloc[-1]
+    lo, hi = sorted((float(c1["open"]), float(c1["close"])))
+    if not (lo < float(c2["close"]) < hi):
+        return 0
+    up, dn = float(c2["low"]) < float(c1["low"]), float(c2["high"]) > float(c1["high"])
+    return 0 if up == dn else (1 if up else -1)
 
 
 def sentiment_text(s: dict) -> str:
@@ -103,6 +117,14 @@ def sentiment_checks(s: dict, d: int, crt: bool = False) -> list[dict]:
             continue
         v = s[kind]["structure"]
         note = f"{name.lower()} structure {WORD[v]}; last {p} {LAST[s[kind]['last']].format(p=p)}"
+        if crt and kind == "M":                     # CRT rule since 30 Nov 2026 (Ore's decision, spec v56)
+            m = s["M"].get("crt", 0)
+            out.append({"group": "Ore", "label": "Not against an active monthly CRT (rule since 30 Nov 2026)",
+                        "ok": m != -d,
+                        "note": ("no monthly CRT this month" if m == 0 else
+                                 f"last month swept the month before's {'low' if m == 1 else 'high'} and closed back "
+                                 f"inside its body: monthly CRT points {WORD[m]}")
+                        + "; CRT replay 2022-26: trades against it averaged -0.13R on top of the weekly rule"})
         if crt and kind == "W":                     # a CRT rule since 30 Nov 2026 (Ore's decision, spec v53 Part C)
             note += "; CRT replay 2022-26: trades against it averaged -0.09R, the rest +0.17R"
             out.append({"group": "Ore", "label": "Not against the weekly structure (rule since 30 Nov 2026)",

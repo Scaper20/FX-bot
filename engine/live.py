@@ -20,7 +20,7 @@ from .calendar import next_closes
 from .htf_bias import market_now, sentiment, sentiment_checks, sentiment_text
 from .setups import Market, find_orders, track_order
 
-ENGINE_VERSION = "v2.10"  # v2.10: CRT setups against the weekly structure no longer match the rules (Ore 30 Nov 2026, spec v53 Part C); v2.9: weekly / monthly direction shown on cards and home as information only (spec v53); v2.8: live tracker reports a CRT order cancelled as soon as price reaches 50% unfilled, and flags smart-money orders whose target was reached before the fill (live audit 30 Nov 2026, spec v48); v2.7: no setups in a ranging market for Lingard (D1), order block (H4), Ore's model (D1) (spec v46, Ore's decision); v2.6: order block + Lingard back to Ore's block (spec v43), Ore's model H4 POI must hold (spec v44); v2.5: breakers need a body close through the block (Ore's model M15, spec v40); v2.4: per-strategy order block (Smart Risk + Q1/Q2 for the order-block strategy and CRT, Smart Risk for Lingard, Ore's block for IRL/ERL, Toni, Ore's model; specs v38/v39); v2.3: EUR/NZD + EUR/CAD live, pairs to watch closely flagged; v2.2: GBP/AUD + AUD/JPY live, cross lots in USD from live rates; v2.1: USD/CHF live; v2.0: EUR/USD live; scans fetch M5 only and rebuild M15/H1 on kept candles (28 Nov 2026); v1.9: weekend quotes dropped from the live feed; v1.8: long stored D1 history (D1 trend matched the backtests only ~62% of days on GBP/USD); v1.7: Ore's model (HTF POI, spec v26); v1.4: C2 closes inside C1's body; v1.5: order-block strategy is a full strategy (25 Nov 2026)
+ENGINE_VERSION = "v2.11"  # v2.11: CRT setups against an active monthly CRT no longer match the rules (Ore 30 Nov 2026, spec v56); v2.10: CRT setups against the weekly structure no longer match the rules (Ore 30 Nov 2026, spec v53 Part C); v2.9: weekly / monthly direction shown on cards and home as information only (spec v53); v2.8: live tracker reports a CRT order cancelled as soon as price reaches 50% unfilled, and flags smart-money orders whose target was reached before the fill (live audit 30 Nov 2026, spec v48); v2.7: no setups in a ranging market for Lingard (D1), order block (H4), Ore's model (D1) (spec v46, Ore's decision); v2.6: order block + Lingard back to Ore's block (spec v43), Ore's model H4 POI must hold (spec v44); v2.5: breakers need a body close through the block (Ore's model M15, spec v40); v2.4: per-strategy order block (Smart Risk + Q1/Q2 for the order-block strategy and CRT, Smart Risk for Lingard, Ore's block for IRL/ERL, Toni, Ore's model; specs v38/v39); v2.3: EUR/NZD + EUR/CAD live, pairs to watch closely flagged; v2.2: GBP/AUD + AUD/JPY live, cross lots in USD from live rates; v2.1: USD/CHF live; v2.0: EUR/USD live; scans fetch M5 only and rebuild M15/H1 on kept candles (28 Nov 2026); v1.9: weekend quotes dropped from the live feed; v1.8: long stored D1 history (D1 trend matched the backtests only ~62% of days on GBP/USD); v1.7: Ore's model (HTF POI, spec v26); v1.4: C2 closes inside C1's body; v1.5: order-block strategy is a full strategy (25 Nov 2026)
 STATS_FILE = Path(__file__).resolve().parent / "data" / "pattern_stats.json"
 MGMTS = ("M1_T1", "M1_T2", "M1_T3", "M2_T2", "M2_T3")
 LIVE_STOPS = ("S1p", "S1a", "S2")
@@ -238,9 +238,10 @@ def _finish_card(mkt: Market, c: dict) -> None:
     htf = sentiment(mkt.frames["D1"], market_now(mkt))
     d = 1 if c["direction"] == "long" else -1
     weekly_ok = htf.get("W", {}).get("structure", 0) != -d
+    monthly_crt_ok = htf.get("M", {}).get("crt", 0) != -d       # Ore's decision 30 Nov 2026 (spec v56)
     for op in opts:
-        op["rules"] = {**op["rules"], "weekly_ok": weekly_ok}
-        op["recommended"] = bool(op["recommended"] and weekly_ok)
+        op["rules"] = {**op["rules"], "weekly_ok": weekly_ok, "monthly_crt_ok": monthly_crt_ok}
+        op["recommended"] = bool(op["recommended"] and weekly_ok and monthly_crt_ok)
     # one trigger per entry timeframe: keep the earliest decision (the other becomes a confluence)
     first_dec = {}
     for op in opts:
