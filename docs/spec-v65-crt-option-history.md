@@ -32,3 +32,15 @@ result is unchanged. Cards the new ranking drops as duplicates are counted.
 pairs) and both halves (before / from 2024), total R not lower, and better on 2025-26 (the part not used to build
 either history). Otherwise keep the current history and say so. Either way the card's history text states which rules
 the figures use. Caveat: 2022-24 is inside both the history and the test.
+
+## Results (run 30 Nov 2026; `backtest/crt_history_v65.py`, report `backtest/reports/crt_history_v65.md`)
+Rebuild: 256,287 filled backtest options -> 93,564 with the v1.3 rules (the current history) -> 39,897 with FVG + spread
+cap + not GBP/AUD -> 23,658 not against weekly / monthly -> 14,994 counted once; 2,103 option keys, **none with 30+
+trades** (about 7 each), so the live ranking treats every option as "too little history" and orders them by the
+cheapest spread.
+Test: the rebuild reproduced all 408 old picks; the new history changed 372. Old +0.46R a trade (+188.8R), new -0.06R
+(-25.5R). Main +0.51 -> -0.15R, fresh +0.44 -> +0.21R, other +0.44 -> -0.09R, before 2024 +0.55 -> +0.10R, from 2024
++0.42 -> -0.13R, 2025-26 +0.51 -> -0.13R. The new picks were mostly FVG-edge / block entries with the sweep + 2 spreads
+stop (old: FVG middle / block middle with the 0.1 ATR stop).
+**Verdict: keep the current history** (fails every part of the rule). The Strategy and Help pages say which rules the
+card history uses and that the rebuild was worse.

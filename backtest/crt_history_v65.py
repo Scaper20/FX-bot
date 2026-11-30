@@ -112,6 +112,7 @@ def _use(path: Path) -> None:
 
 
 def run_pair(pair: str) -> pd.DataFrame:
+    from backtest.replay_live import track_card_options
     from web.service import actionable
     R = load_replay()
     R = R[(R["pair"] == pair) & (R["strategy"] == "crt") & R["order_placed"].astype(bool) & (R["status"] == "filled")]
@@ -129,10 +130,12 @@ def run_pair(pair: str) -> pd.DataFrame:
         _use(path)
         fr = {tf: df.iloc[max(0, int(np.searchsorted(idx[tf], t.value)) - LIVE_N[tf]):int(np.searchsorted(idx[tf], t.value))]
               for tf, df in raw.items()}
-        c = next((c for c in LV.scan_pair(Market.from_frames({**fr, "D1_hist": d1}, t), pair, sp) if c["id"] == cid), None)
+        mkt = Market.from_frames({**fr, "D1_hist": d1}, t)
+        c = next((c for c in LV.scan_pair(mkt, pair, sp) if c["id"] == cid), None)
         if c is None:
             return None, None
-        acts = [op["id"] for op in c["options"] if actionable(op, {}, t)]
+        st = track_card_options(mkt, c, sp)
+        acts = [op["id"] for op in c["options"] if actionable(op, st.get(op["id"], {}), t)]
         rec = [i for i in acts if next(x for x in c["options"] if x["id"] == i)["recommended"]]
         p = c["best"] if c["best"] in rec else (rec[0] if rec else None)
         return c, p
@@ -159,7 +162,8 @@ def run_pair(pair: str) -> pd.DataFrame:
             row["new_R"] = res.get("R") if res["status"] == "filled" else 0.0
             row["note"] = "changed, " + res["status"]
         rows.append(row)
-    out = pd.DataFrame(rows)
+    out = pd.DataFrame(rows, columns=["pair", "id", "first_seen", "live_option", "live_R", "old_pick", "new_pick", "new_R",
+                                      "note"])
     out.to_csv(OUT / f"v65_{pair}.csv", index=False)
     print(pair, len(out), "trades,", int((out["new_pick"] != out["live_option"]).sum()), "picks change,",
           int((out["old_pick"] == out["live_option"]).sum()), "old picks reproduced", flush=True)
@@ -167,8 +171,8 @@ def run_pair(pair: str) -> pd.DataFrame:
 
 
 def report() -> int:
-    d = pd.concat([pd.read_csv(OUT / f"v65_{p}.csv") for ps in SETS.values() for p in ps if (OUT / f"v65_{p}.csv").exists()],
-                  ignore_index=True)
+    fs = [OUT / f"v65_{p}.csv" for ps in SETS.values() for p in ps]
+    d = pd.concat([pd.read_csv(f) for f in fs if f.exists() and f.stat().st_size > 5], ignore_index=True)
     d["set"] = d["pair"].map({p: s for s, ps in SETS.items() for p in ps})
     d["year"] = pd.to_datetime(d["first_seen"], utc=True, format="mixed").dt.year
     d["new_R"] = d["new_R"].fillna(0.0)          # a dropped card or one with no open option = no trade

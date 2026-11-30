@@ -44,7 +44,7 @@
 <section class="card">
   <h2>Shown as checklist, not as filters</h2>
   <p>Killzone, FVG and order block present, both CISD and MSS, mid-timeframe MSS, HTF MSS, MSnR level, sweep candle size and depth. None of them changed results versus chance in any test from 2021 to 2026, so they are information for your judgment, not rules.</p>
-  <p class="muted small">Option history: {{ meta.get('trades', '?') }} simulated trades from {{ meta.get('setups', '?') }} setups, {{ meta.get('period', '') }}. 2025–2026 has since been tested too (your all-years decision); see Backtest.</p>
+  <p class="muted small">Option history (used to rank the options): {{ meta.get('trades', '?') }} simulated trades from {{ meta.get('setups', '?') }} setups, {{ meta.get('period', '') }}, with the session and daily-direction rules only, not the newer CRT rules (weekly, monthly, FVG, spread cap). A history rebuilt with all current rules was tested and picked much worse options (spec v65: −0.06R vs +0.46R a trade on the 2022–26 replay): with every rule applied each option keeps only about 7 backtest trades, too few to rank, so it was not used.</p>
 </section>
 <h2 style="margin-top:22px">Ranging markets (order block, Lingard, Ore's model)</h2>
 <section class="card">
