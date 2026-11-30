@@ -23,6 +23,13 @@ ACTIVE = ("ore_poi", "irl_erl", "lingard", "crt")
 PAIRS = ("GBPUSD", "XAUUSD", "EURUSD", "USDCHF", "GBPAUD", "AUDJPY", "EURNZD", "EURCAD")
 
 
+def load_replay() -> pd.DataFrame:
+    """All spec v61 replay parts (run in date chunks); a card seen in two chunks counts once, at its first sight."""
+    d = pd.concat([pd.read_csv(p) for p in sorted(OUT.glob("v61_replay_*.csv"))], ignore_index=True)
+    d["_t"] = pd.to_datetime(d["first_seen"], utc=True, format="mixed")
+    return d.sort_values("_t").drop_duplicates(["pair", "id"]).drop(columns="_t").reset_index(drop=True)
+
+
 def trades(path_or_df, paused_as_info=True):
     d = path_or_df if isinstance(path_or_df, pd.DataFrame) else pd.read_csv(path_or_df)
     placed = d["order_placed"].astype(bool)
@@ -55,8 +62,7 @@ def row(name, s):
 
 
 def main():
-    parts = [OUT / "v61_replay_2022_24.csv", OUT / "v61_replay_2025_26.csv"]
-    new = trades(pd.concat([pd.read_csv(p) for p in parts if p.exists()], ignore_index=True))
+    new = trades(load_replay())
     old = trades(OUT / "v47_trades_replay.csv")
     lo = new["time"].min().normalize()
     old = old[old["time"] >= lo]

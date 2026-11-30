@@ -14,6 +14,7 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+from backtest.perf_v61 import load_replay  # noqa: E402
 from backtest.replay_live import LIVE_N, MKT, load  # noqa: E402
 from engine import config as K  # noqa: E402
 from engine.candles import clean, load_m1_csv  # noqa: E402
@@ -25,7 +26,6 @@ from engine.smc_live import scan_smc_pair  # noqa: E402
 
 OUT = ROOT / "backtest" / "out"
 REPORT = ROOT / "backtest" / "reports" / "anatomy_v62.md"
-PARTS = (OUT / "v61_replay_2022_24.csv", OUT / "v61_replay_2025_26.csv")
 NAMES = {"crt": "CRT", "ore_poi": "Ore's model", "irl_erl": "IRL/ERL", "lingard": "Lingard",
          "toni": "Toni (paused)", "smc_ob": "Order block (paused)"}
 ACTIVE = ("crt", "ore_poi", "irl_erl", "lingard")
@@ -34,7 +34,7 @@ NEWS = ROOT / "data" / "news" / "high_impact_2022_2026.csv"
 
 
 def trades() -> pd.DataFrame:
-    d = pd.concat([pd.read_csv(p) for p in PARTS if p.exists()], ignore_index=True)
+    d = load_replay()
     placed = d["order_placed"].astype(bool) | (d["strategy"].isin(["toni", "smc_ob"]) & d["actionable"].astype(bool))
     t = d[placed & (d["status"] == "filled") & d["R"].notna() & d["exit_time"].notna()].copy()
     for c in ("first_seen", "fill_time", "exit_time"):
