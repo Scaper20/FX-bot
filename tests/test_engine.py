@@ -319,3 +319,37 @@ def test_dedupe_cards_keeps_one_copy_of_the_same_order():
     assert [c["id"] for c in out] == ["A-k1", "B-k2"]
     armed = {"id": "C-k1", "k": 1, "direction": "long", "best": None, "options": []}
     assert dedupe_cards([armed, armed.copy()]) == [armed, armed]
+
+
+def _crt_order(**kw):
+    import pandas as pd
+    o = {"stop_type": "S1a", "entry": 1.0, "stop": 1.01, "targets": {"T1": 0.99, "T2": 0.96, "T3": None},
+         "rr": {"T1": 0.9, "T2": 3.5, "T3": None}, "trigger": "CISD", "entry_type": "E4", "market": False,
+         "decision_time": pd.Timestamp("2025-03-04 10:00", tz="UTC"), "session": "london", "killzone": "london",
+         "friday_late": False, "t_dec": 1, "t_end": {1: 2, 2: 3}, "htf_fvg": False, "htf_ob": False,
+         "trend_struct": "with", "has_fvg": True}
+    o.update(kw)
+    return o
+
+
+def test_crt_rules_spec_v60_fvg_and_spread_cap():
+    from engine.live import _options
+    ok = _options("GBPUSD", "H4", "M5", _crt_order(), False, 0.0001)
+    assert ok and all(op["recommended"] and op["rules"]["fvg_ok"] and op["rules"]["cost_ok"] for op in ok)
+    no_fvg = _options("GBPUSD", "H4", "M5", _crt_order(has_fvg=False), False, 0.0001)
+    assert no_fvg and not any(op["recommended"] for op in no_fvg)
+    # spread 0.004 on a 0.01 stop = 40% of the risk
+    tight = _options("GBPUSD", "H4", "M5", _crt_order(rr={"T1": 0.9, "T2": 3.1, "T3": None}), False, 0.004)
+    assert tight and not any(op["recommended"] or op["rules"]["cost_ok"] for op in tight)
+
+
+def test_rules_failed_words():
+    from engine.live import rules_failed
+    assert rules_failed({"session_ok": True, "fvg_ok": False, "cost_ok": False, "pair_ok": True}) == \
+        ["no FVG in the entry move", "spread over 30% of the risk"]
+
+
+def test_paused_strategies_are_listed():
+    from engine.strategies import STRATEGIES
+    assert STRATEGIES["toni"].get("paused") and STRATEGIES["smc_ob"].get("paused")
+    assert not any(STRATEGIES[k].get("paused") for k in ("crt", "irl_erl", "lingard", "ore_poi"))

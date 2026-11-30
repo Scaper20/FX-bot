@@ -155,6 +155,7 @@ def scan_smc_pair(mkt: Market, pair: str, spread: float, only: tuple | None = No
         to = F.index.as_unit("ns").asi8
         tc = pd.DatetimeIndex(F["close_time_utc"]).as_unit("ns").asi8
         setups, _ = _setups(key, o, h, l, c, mkt, to)
+        paused = STRATEGIES[key].get("paused")             # spec v60: shown for information, never recommended
         for s in setups:
             j, d = s["decision"], s["dir"]
             if j < n - m["recent"]:
@@ -197,7 +198,9 @@ def scan_smc_pair(mkt: Market, pair: str, spread: float, only: tuple | None = No
                 "breakeven": round(float((risk + spread) / (risk + abs(tgt - e))), 3),
                 "chance_avg_R": round(-float(spread / risk), 3), "decision_time": dec.isoformat(),
                 "session": session, "killzone": in_killzone(dec) or "", "friday_late": bool(friday_late(dec)),
-                "recommended": True, "rules": {"session_ok": True, "direction_ok": True, "backed": False},
+                "recommended": not paused,
+                "rules": {"session_ok": True, "direction_ok": True, "backed": False, "strategy_ok": not paused},
+                "rules_failed": ["strategy paused"] if paused else [],
                 "stats": stats,
                 # the tracker works on buys in mirrored (negated) prices, like the CRT orders (fixed 27 Nov 2026:
                 # long SMC orders were stored unmirrored and could never fill)
@@ -239,7 +242,7 @@ def scan_smc_pair(mkt: Market, pair: str, spread: float, only: tuple | None = No
                         "origin": origin, "irl_erl": _ie_summary(mkt, t_dec, d), **_poi_info(s)},
                 "entry_status": {m["tf"]: "ok"}, "options": [option], "features": {}, "engine": ENGINE_VERSION,
                 "htf": sentiment_text(htf),
-                "state": "ready", "recommended": True, "best": oid, "decision_time": dec.isoformat(),
+                "state": "ready", "recommended": not paused, "best": oid, "decision_time": dec.isoformat(),
                 "checks": [{"group": "Bias", "label": _bias_label(tf, d), "ok": True, "note": ""} for tf in m["bias"]]
                 + ([{"group": "Bias", "label": f"{rng['tf']} not ranging", "ok": True,
                      "note": f"ranging = {RANGE_NOTE[rng['kind']]}" if rng["ranging"] is not None
@@ -251,7 +254,8 @@ def scan_smc_pair(mkt: Market, pair: str, spread: float, only: tuple | None = No
                     "ok": session != "", "note": session or "outside both sessions"}]
                 + [{"group": "Info", "label": f"IRL/ERL {tf} points the same way (not a rule yet, spec v23)",
                     "ok": v["agrees"], "note": v["text"]} for tf, v in _ie_summary(mkt, t_dec, d).items()]
-                + sentiment_checks(htf, d),
+                + sentiment_checks(htf, d)
+                + ([{"group": "Ore", "label": "Strategy active (not paused)", "ok": False, "note": paused}] if paused else []),
                 "chart": {"range": _candles(F.iloc[max(0, zf - 40):], None, 160),
                           "entry": _candles(F.iloc[max(0, zf - 40):], None, 160),
                           "entry_tf": m["tf"], "tfs": all_tf_candles(mkt)},

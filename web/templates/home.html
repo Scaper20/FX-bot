@@ -49,7 +49,7 @@
 
 {% if d.other %}
 <details class="card flat">
-  <summary>{{ d.other | length }} actionable setup(s) filtered out by the rules (session, daily direction, weekly structure or monthly CRT)</summary>
+  <summary>{{ d.other | length }} actionable setup(s) filtered out by the rules (session, daily direction, weekly structure, monthly CRT, FVG, spread, paused strategy)</summary>
   {% for item in d.other %}{{ summary_card(item) }}{% endfor %}
 </details>
 {% endif %}

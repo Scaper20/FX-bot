@@ -27,6 +27,9 @@ STRATEGIES = {
         "report": "backtest/reports/smc_v22.md",
         "alert": "smc",
         "practice": False,
+        "paused": ("Paused 30 Nov 2026 (spec v60): about break-even or worse in every test (backtest 2021-26 -0.05R over "
+                   "120 trades; live-scanner replay 2022-26 -0.07R over 92) and none of ~20 changes fixed it. Setups are "
+                   "still shown for information, never recommended."),
     },
     "irl_erl": {
         "name": "IRL/ERL",
@@ -51,6 +54,9 @@ STRATEGIES = {
         "report": "backtest/reports/smc_v22.md",
         "alert": "toni",
         "practice": False,
+        "paused": ("Paused 30 Nov 2026 (spec v60): negative in every test and all 22 variations (backtest 2021-26 -0.07R "
+                   "over 1,399 trades; live-scanner replay 2022-26 -0.10R over 1,048, -101R), losing in both halves on "
+                   "gold and EUR/USD. Setups are still shown for information, never recommended."),
     },
     "lingard": {
         "name": "Lingard",

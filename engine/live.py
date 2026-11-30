@@ -25,6 +25,10 @@ STATS_FILE = Path(__file__).resolve().parent / "data" / "pattern_stats.json"
 MGMTS = ("M1_T1", "M1_T2", "M1_T3", "M2_T2", "M2_T3")
 LIVE_STOPS = ("S1p", "S1a", "S2")
 S2_MAX_COST_SHARE = 0.15
+# Spec v60 (live 30 Nov 2026, Ore: "put live what the performance needs"): CRT options whose spread is more than 30% of
+# the risk no longer match the rules (backtest options above it averaged -0.63R on every pair; replay +0.05 -> +0.12R),
+# and the entry-timeframe move must have left a fair value gap (setups +0.14 -> +0.24R, every set and half).
+CRT_MAX_COST_SHARE = 0.30
 SHRINK_K = 50            # trades worth of "pull towards the average" when ranking
 
 ENTRY_LABEL = {"E1": "Market, at the trigger candle's close", "E2": "Limit at the FVG's near edge",
@@ -91,7 +95,7 @@ def _rules(f: dict) -> dict:
     session_ok = f["session"] in ("london", "newyork", "overlap") and not f["friday_late"]
     backed = bool(f["htf_fvg"] or f["htf_ob"])
     direction_ok = f["trend_struct"] == "with" or backed
-    return {"session_ok": session_ok, "direction_ok": direction_ok, "backed": backed}
+    return {"session_ok": session_ok, "direction_ok": direction_ok, "backed": backed, "fvg_ok": bool(f.get("has_fvg"))}
 
 
 def _options(pair: str, range_tf: str, entry_tf: str, o: dict, mirrored: bool, spread: float) -> list[dict]:
@@ -104,7 +108,7 @@ def _options(pair: str, range_tf: str, entry_tf: str, o: dict, mirrored: bool, s
     cost_share = spread / risk
     if o["stop_type"] == "S2" and cost_share > S2_MAX_COST_SHARE:
         return out
-    rules = _rules(o)
+    rules = {**_rules(o), "cost_ok": bool(cost_share <= CRT_MAX_COST_SHARE)}
     for m in MGMTS:
         tname = m.split("_")[1]
         tgt = o["targets"].get(tname)
@@ -137,7 +141,7 @@ def _options(pair: str, range_tf: str, entry_tf: str, o: dict, mirrored: bool, s
             "chance_avg_R": round(-float(cost_share), 3),
             "decision_time": o["decision_time"].isoformat(), "session": o["session"],
             "killzone": o["killzone"] or "", "friday_late": bool(o["friday_late"]),
-            "recommended": bool(rules["session_ok"] and rules["direction_ok"]),
+            "recommended": bool(rules["session_ok"] and rules["direction_ok"] and rules["fvg_ok"] and rules["cost_ok"]),
             "rules": rules, "stats": st,
             "order": {"t_dec": int(o["t_dec"]), "t_end": {"1": int(o["t_end"][1]), "2": int(o["t_end"][2])},
                       "entry": float(o["entry"]), "stop": float(o["stop"]), "market": bool(o["market"]),
@@ -255,9 +259,11 @@ def _finish_card(mkt: Market, c: dict) -> None:
     d = 1 if c["direction"] == "long" else -1
     weekly_ok = htf.get("W", {}).get("structure", 0) != -d
     monthly_crt_ok = htf.get("M", {}).get("crt", 0) != -d       # Ore's decision 30 Nov 2026 (spec v56)
+    pair_ok = c["pair"] not in K.CRT_OFF_PAIRS                  # spec v60: CRT loses on this pair in both halves
     for op in opts:
-        op["rules"] = {**op["rules"], "weekly_ok": weekly_ok, "monthly_crt_ok": monthly_crt_ok}
-        op["recommended"] = bool(op["recommended"] and weekly_ok and monthly_crt_ok)
+        op["rules"] = {**op["rules"], "weekly_ok": weekly_ok, "monthly_crt_ok": monthly_crt_ok, "pair_ok": pair_ok}
+        op["recommended"] = bool(op["recommended"] and weekly_ok and monthly_crt_ok and pair_ok)
+        op["rules_failed"] = rules_failed(op["rules"])
     # one trigger per entry timeframe: keep the earliest decision (the other becomes a confluence)
     first_dec = {}
     for op in opts:
@@ -299,6 +305,16 @@ def _finish_card(mkt: Market, c: dict) -> None:
     c.pop("_mirrored", None)
 
 
+RULE_WORDS = (("session_ok", "session"), ("direction_ok", "daily direction"), ("fvg_ok", "no FVG in the entry move"),
+              ("cost_ok", "spread over 30% of the risk"), ("weekly_ok", "weekly structure"),
+              ("monthly_crt_ok", "monthly CRT"), ("pair_ok", "CRT off on this pair"), ("strategy_ok", "strategy paused"))
+
+
+def rules_failed(rules: dict) -> list[str]:
+    """Plain words for every rule an option does not meet (shown on the setup page)."""
+    return [w for k, w in RULE_WORDS if k in rules and not rules[k]]
+
+
 def _checks(c: dict, best: dict | None) -> list[dict]:
     f = c["features"]
     out = []
@@ -321,6 +337,12 @@ def _checks(c: dict, best: dict | None) -> list[dict]:
     if best:
         add("Ore", "Trigger in London / New York session", best["rules"]["session_ok"],
             best["session"] or "outside both sessions")
+        add("Ore", "Fair value gap in the entry-timeframe move (rule since 30 Nov 2026)", bool(best["rules"].get("fvg_ok")),
+            "spec v60: setups with one averaged +0.24R, all setups +0.14R")
+        add("Ore", "Spread at most 30% of the risk (rule since 30 Nov 2026)", bool(best["rules"].get("cost_ok")),
+            f"spread is {best['cost_share'] * 100:.0f}% of the risk; spec v60: options above 30% averaged -0.63R")
+        if not best["rules"].get("pair_ok", True):
+            add("Ore", "CRT suits this pair", False, K.CRT_OFF_PAIRS.get(c["pair"], ""))
         add("ICT", "Killzone (London 07-10, NY 08:30-11 local)", bool(best["killzone"]), best["killzone"])
         add("ICT", "Fair value gap on the entry timeframe", bool(f.get("has_fvg")))
         add("ICT", "Valid order block on the entry timeframe", bool(f.get("has_ob")))

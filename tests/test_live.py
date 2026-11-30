@@ -143,7 +143,10 @@ def test_smc_live_cards_follow_spec_v22(feed):
     for c in found:
         op = c["options"][0]
         z, ln = c["smc"]["zone"], c["smc"]["line"]
-        assert c["recommended"] and op["recommended"] and c["model"] == c["strategy"]
+        from engine.strategies import STRATEGIES
+        paused = bool(STRATEGIES[c["strategy"]].get("paused"))      # spec v60: shown, never recommended
+        assert c["recommended"] == op["recommended"] == (not paused) and c["model"] == c["strategy"]
+        assert op["rules"]["strategy_ok"] == (not paused)
         sgn = 1 if c["direction"] == "long" else -1
         assert sgn * (op["entry"] - op["stop"]) > 0 and sgn * (op["target"] - op["entry"]) > 0
         assert z["low"] <= op["entry"] <= z["high"] or c["strategy"] == "toni"

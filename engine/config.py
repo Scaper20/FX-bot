@@ -149,3 +149,9 @@ MSNR_TOL_ATR = 0.10        # "at a level" = within 0.1 x D1 ATR(14)
 # Pre-registered pass rule (spec section 6)
 MIN_TRADES_DESIGN = 60
 MIN_TRADES_CHECK = 25
+
+
+# Spec v60 (30 Nov 2026, live by Ore's go-ahead): pairs where CRT setups no longer match the rules - CRT lost there in
+# both halves of the 2022-26 live-scanner replay, also with the spread cap.
+CRT_OFF_PAIRS = {"GBPAUD": "CRT lost on GBP/AUD before 2024 (-0.19R, 54 trades) and from 2024 (-0.10R, 117), and still "
+                           "with the 30% spread cap (spec v60)."}

@@ -103,3 +103,13 @@ Passes (both found after looking, so weaker evidence; both have a clear cause):
 Not passing: 1-candle ranges only, M1 management only (both close), entry TF, stop type, sweep depth / ratio, close
 position, killzone, HTF backing, MSnR.
 Live rule changes other than the duplicate fix wait for Ore's decision.
+
+## Decisions (30 Nov 2026, Ore: "do what is necessary ... put live what the performance needs") -> engine v2.13
+- CRT: options with spread > 30% of the risk no longer match the rules (`live.CRT_MAX_COST_SHARE`, rule `cost_ok`).
+- CRT: the entry-timeframe move must have left a fair value gap (rule `fvg_ok`).
+- CRT: off on GBP/AUD (`config.CRT_OFF_PAIRS`, rule `pair_ok`).
+- Toni and the order-block strategy paused (`strategies.STRATEGIES[...]["paused"]`): setups still shown for
+  information, never recommended (no alerts, not in "matches your rules").
+- Kept: Ore's model, IRL/ERL, Lingard unchanged (no change passed); the D1 trend bias everywhere; prop plan unchanged.
+- Setup page lists every rule an option fails (`live.rules_failed`). CRT card history (pattern_stats.json) is still the
+  2021-24 option history without the new rules.
