@@ -58,3 +58,14 @@ with ~30 changes per strategy, about one may pass by chance; a pass with a clear
 ## Output
 One report per phase, a summary of suggested changes with numbers, and the decision left to Ore. Live-forward results
 remain the real test.
+
+## Addendum 1 (30 Nov 2026, written after Phase 1/2 trend-power numbers, before any Phase 3 result was read)
+Phase 2 (`backtest/reports/trend_power_v60.md`): the D1 / H4 external trend predicts the next 1-20 days on gold and
+silver (54-57%) but not on any currency pair (44-51%; D1 + H4 agreeing on GBP/AUD and AUD/JPY even 39-41% at 20 days).
+Added to Phase 3, judged on the currency pairs only (sets: GBP/USD; EUR/USD; the five other pairs) with the same rule:
+- **FX: no trend bias** - on currency pairs drop the D1 / H4 trend part of each strategy's bias (IRL/ERL keeps its
+  H4 IRL/ERL draw; ranging and session filters stay); metals unchanged.
+- **FX: trend bias reversed** - on currency pairs keep only setups whose direction is against the D1 trend
+  (diagnostic: a pass here would mean the strategies work as counter-trend trades on FX).
+Phase 2 audit finding already recorded: CRT shows the same order twice when a 1-candle and a 2-candle range give the
+identical entry/stop (24 pairs of duplicate trades in the 2022-26 replay, all lost) -> show each order once.
