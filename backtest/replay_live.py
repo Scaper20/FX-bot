@@ -125,7 +125,8 @@ def main() -> int:
             op, o = next(x for x in c["options"] if x["id"] == pick), out[pick]
             rows.append({"first_seen": v["first_seen"], "pair": pair, "strategy": strategy_of(c), "tf": c.get("range_tf"),
                          "direction": c["direction"], "matches_rules": bool(c["recommended"]),
-                         "order_placed": bool(c["recommended"] and v["actionable"]), "option": pick,
+                         "order_placed": bool(c["recommended"] and v["actionable"]), "actionable": bool(v["actionable"]),
+                         "option": pick,
                          "entry": op["entry"], "stop": op["stop"], "target": op["target"], "rr": op["rr"],
                          "status": o["status"], "state": o["state"], "R": o["R"], "fill_time": o["fill_time"],
                          "exit_time": o["exit_time"], "id": c["id"]})
