@@ -9,7 +9,7 @@
 
 <section class="card" aria-labelledby="rp-h">
   <h2 id="rp-h">Risk plan</h2>
-  <p class="small muted">Switch any time. A plan sets the account rules, the risk per trade and the protection rules; prop lot sizes and the tracker follow it. Figures from the spec v35 simulation (8 live pairs, Jun 2022 – Nov 2025 starts): share of accounts funded within a year and the typical days it took. Small samples on the same history the strategies were picked on: a guide, not a promise.</p>
+  <p class="small muted">Switch any time. A plan sets the account rules, the risk per trade and the protection rules; prop lot sizes and the tracker follow it. Figures from the spec v47 simulation (30 Nov 2026: current rules incl. the ranging filters, 8 live pairs, Jun 2022 – Nov 2025 starts): share of accounts funded within a year and the typical days it took. Small samples on the same history the strategies were picked on: a guide, not a promise.</p>
   <form method="post" action="{{ url_for('prop_page') }}">
     <input type="hidden" name="csrf" value="{{ csrf_token() }}">
     <input type="hidden" name="what" value="risk_plan">
