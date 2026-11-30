@@ -34,3 +34,19 @@ Ore's spreads, 1-minute scoring, D1 trend, 3R.
 
 ## Results
 (appended after the run)
+Run 30 Nov 2026: `python -m backtest.poi_break_v44 MODE PAIR` x 20, then no args (`backtest/out/pb44_summary.csv`).
+**All four rules give exactly the same trades as live** (main 34 trades +0.32R, fresh 30 trades +0.50R; 0 trades
+removed or added).
+
+Why (checked directly on GBP/USD and gold, 173 setups):
+- **Before the order:** 0 setups had an M15 candle close through the zone between the first touch and the order.
+  The live rule (the top must lie inside the zone, within 20 M15 candles of the first touch) already rules it out.
+- **After the order:** a close through the zone comes later in 157 setups (median 200-300 M15 candles), but in
+  none of them before price reached the entry. For a sell, price has to rise through the entry (inside the zone)
+  before it can close above the zone, so the order fills first, and the stop (beyond the top, which is inside the
+  zone) takes the trade out.
+
+**Verdict:** the live model already does what Ore describes: a break through the H4 POI means no setup, or a stopped
+trade; the next setup needs a new fresh zone that agrees with the D1 trend. By the rule, the explicit check is adopted
+(no change to any trade): `ORE_POI_BREAK` default becomes "m15". No pending-order cancel is needed (it can never
+trigger before the fill).
