@@ -27,3 +27,13 @@ def test_no_look_ahead():
     full = hhll_trend(h, l, c)
     for k in range(5, len(c)):
         assert hhll_trend(h[:k + 1], l[:k + 1], c[:k + 1])[-1] == full[k]
+
+
+def test_hold_and_break_versions_always_give_a_direction_after_the_first_pattern():
+    from engine.hhll import hhll_hold, swing_break_trend
+    h, l, c = _zigzag([10, 14, 12, 16, 14, 18, 13])            # up, then a close through the last higher low
+    assert hhll_hold(h, l, c)[-1] == 1                           # hold: still up (no lower high yet)
+    assert swing_break_trend(h, l, c)[-1] == -1                  # break: the close below the swing low turns it down
+    for f in (hhll_hold, swing_break_trend):
+        full = f(h, l, c)
+        assert all(f(h[:k + 1], l[:k + 1], c[:k + 1])[-1] == full[k] for k in range(len(c)))

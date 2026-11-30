@@ -42,3 +42,38 @@ def hhll_trend(h: np.ndarray, l: np.ndarray, c: np.ndarray, n: int = 2, closes: 
         ll, hl = l0 < l1 or below, l0 > l1 and not below
         out[k] = 1 if hh and hl else -1 if ll and lh else 0
     return out
+
+
+def hhll_hold(h: np.ndarray, l: np.ndarray, c: np.ndarray, n: int = 2, closes: bool = True) -> np.ndarray:
+    """hhll_trend without sideways (spec v52): a mixed state keeps the last up/down trend until the opposite pattern
+    (LH + LL to turn down, HH + HL to turn up) forms. 0 only before the first clear pattern."""
+    t = hhll_trend(h, l, c, n, closes)
+    out = np.zeros(len(t), dtype=int)
+    cur = 0
+    for k, v in enumerate(t):
+        cur = v if v != 0 else cur
+        out[k] = cur
+    return out
+
+
+def swing_break_trend(h: np.ndarray, l: np.ndarray, c: np.ndarray, n: int = 2) -> np.ndarray:
+    """Trend = the side of the last daily close through the latest confirmed swing (spec v52): a close above the last
+    swing high -> up, below the last swing low -> down; it stays until the other side is closed through."""
+    N = len(c)
+    out = np.zeros(N, dtype=int)
+    sh = sl = None
+    cur = 0
+    for k in range(N):
+        i = k - n
+        if i >= n:
+            wh, wl = h[i - n:i + n + 1], l[i - n:i + n + 1]
+            if h[i] == wh.max() and (wh == h[i]).sum() == 1:
+                sh = h[i]
+            if l[i] == wl.min() and (wl == l[i]).sum() == 1:
+                sl = l[i]
+        if sh is not None and c[k] > sh:
+            cur, sh = 1, None          # broken: wait for the next swing high before it can count again
+        elif sl is not None and c[k] < sl:
+            cur, sl = -1, None
+        out[k] = cur
+    return out
