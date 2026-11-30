@@ -50,3 +50,38 @@ judged on the box at the time, so a "range" can still be the start of a breakout
 
 ## Results
 (appended after the run)
+Run 30 Nov 2026: `python -m backtest.range_def_v45 PAIR` for 9 markets, then no args (`backtest/out/rd45_describe.csv`,
+`rd45_part2.csv`, `rd45_part3.csv`, `rd45_trades.csv`).
+
+### Part 1: how often
+**Box range**: D1 ranging 12-23% of the time (GBP/USD 16%, gold 14%, EUR/USD 15%, silver 12%, USD/CHF 16%, GBP/AUD
+14%, AUD/JPY 18%, EUR/CAD 19%, EUR/NZD 23%); H4 15-22%. A ranging stretch lasts a median 4 D1 / 6 H4 candles past the
+point it is first recognised. **Structure range**: 0-2% only. Checked: on GBP/USD D1, 34% of days have had no BOS/MSS in
+20 days, but in almost all of them price stays at one end of the dealing range (the range spans the whole leg, from the
+protected low to the external high); swinging across it twice in 20 candles is rare. Coded as written, it cannot work as
+a filter. Example charts (box): GBP/USD D1 Jan 2024, gold D1 Jun 2023 (an edge case: a slow drift down inside the box),
+EUR/USD H4 Aug 2025, GBP/AUD H4 Mar 2026, and gold D1 late 2024 (trending, not flagged).
+
+### Part 2: skip ranging / only ranging (box; structure flags too rare)
+Average R, all trades -> kept (skip ranging), sets main / fresh / live replay:
+| Strategy | D1 box | H4 box | Verdict |
+|---|---|---|---|
+| Ore's model | +0.32->+0.30 / +0.50->+0.53 / +0.06->+0.17 | +0.32->+0.35 / +0.50->+0.60 / +0.06->+0.11 | no (fails N robustness; luck p 0.06-0.07) |
+| IRL/ERL | +0.46->+0.22 / +0.10->-0.14 / +0.34->+0.03 | +0.46->+0.63 / +0.10->+0.17 / +0.34->+0.44 | no (H4 fails at N 22) |
+| Lingard | -0.39->-0.31 / +0.38->+0.37 / +0.13->+0.48 | -0.39->-0.39 / +0.38->+0.44 / +0.13->+0.38 | no |
+| Order block | -0.59->-0.70 / -0.31->-0.52 / -0.40->-0.50 | -0.59->-0.67 / -0.31->-0.31 / -0.40->-0.53 | no (skipping makes it worse) |
+| Toni | -0.06->-0.12 / -0.17->-0.20 / -0.11->-0.11 | -0.06->-0.06 / -0.17->-0.18 / -0.11->-0.11 | no |
+| CRT | -0.11->-0.10 / -0.23->-0.23 / -0.11->-0.07 | -0.11->-0.14 / -0.23->-0.24 / -0.11->-0.10 | no |
+**Nothing passes**: skipping a defined range does not reliably help any strategy. (The v42 ADX effect was about weak
+trend strength, not ranges.)
+
+**Lead, not a pass: IRL/ERL only when D1 is in a box range** - +1.37R (5 trades) / +1.37R (5) / +1.07R (15) vs
++0.46 / +0.10 / +0.34 for all IRL/ERL trades; random picks match it < 0.1% of the time. It fails the pre-registered
+rule only because "keep at least half" cannot hold for a filter that keeps the ~17% ranging trades (a flaw in how the
+mirror check was written), and it is not stable: with a 15-day box the fresh set turns negative (-0.20R, 5 trades); the
+sets overlap (about 21 distinct trades). Consistent with the idea of IRL/ERL (internal -> external range liquidity), but
+far too few trades to act on. Not live; worth watching and re-testing on new data.
+
+### Part 3: where in the range (exploratory)
+Groups are 1-15 trades for every strategy except Toni and CRT (whose CRT counts are pooled entry options). Nothing
+readable; no conclusions drawn.
