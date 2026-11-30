@@ -130,7 +130,7 @@ def toni_setups(o, h, l, c, events) -> list[dict]:
 
 # ------------------------------------------------------------------ Lingard
 
-def lingard_setups(o, h, l, c, events, atr) -> list[dict]:
+def lingard_setups(o, h, l, c, events, atr, atr_k: float = 1.5) -> list[dict]:
     """First BOS after an MSS (wick breaks): its pullback (protected swing) is the first-pullback liquidity;
     POI = the Lingard order block (style_for("lingard"): Ore's block, spec v43) beyond that liquidity, nearest to it (within 1.5 ATR), inside the move that made the
     new trend. Limit at the block's near edge, stop beyond it; liq = the BOS extreme (next liquidity)."""
@@ -154,10 +154,10 @@ def lingard_setups(o, h, l, c, events, atr) -> list[dict]:
             if not ob or ob["last"] > j:
                 continue
             e = ob["near"]
-            if d == 1 and e < liq_px and liq_px - e <= 1.5 * atr[j] and ob["far"] < e:
+            if d == 1 and e < liq_px and liq_px - e <= atr_k * atr[j] and ob["far"] < e:
                 if best is None or e > best["near"]:
                     best = ob
-            if d == -1 and e > liq_px and e - liq_px <= 1.5 * atr[j] and ob["far"] > e:
+            if d == -1 and e > liq_px and e - liq_px <= atr_k * atr[j] and ob["far"] > e:
                 if best is None or e < best["near"]:
                     best = ob
         if best is None:
