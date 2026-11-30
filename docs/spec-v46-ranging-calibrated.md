@@ -90,3 +90,16 @@ hold at the other window lengths D1 15/30, H4 22/45; random-removal luck p < 0.0
 - **Fitted:** drift <= 0.504 and swing-high spread <= 0.297 over the window (thresholds fixed, window N varies).
 - **Ore's rule:** no BOS/MSS in the window and intact equal highs or lows within 0.25 ATR(14).
 Code: `backtest/range_test_v46.py`. Nothing goes live without passing and Ore's decision.
+
+## Results, strategy test (`python -m backtest.range_test_v46`, `backtest/out/rt46_part2.csv`)
+Flags checked against the scored windows first: both rules match all 70 labelled windows. Trades taken while ranging:
+fitted D1 25%, Ore's rule D1 14%, H4 18-20%.
+**Two filters pass every check (all three sets, every window length, luck p < 0.05), both with Ore's rule:**
+| Strategy | Filter | Avg R all -> kept (main / fresh / live replay) | Trades removed | Luck p |
+|---|---|---|---|---|
+| Lingard | skip D1 ranging (Ore's rule) | -0.39 -> -0.31 / +0.38 -> +0.49 / +0.13 -> +0.32 | 2, 6, 12 | 0.036 |
+| Order block | skip H4 ranging (Ore's rule) | -0.59 -> -0.52 / -0.31 -> -0.13 / -0.40 -> -0.31 | 4, 6, 5 (all -1R) | 0.025 |
+The order block stays negative on every set; the filter makes it lose less.
+**Near miss:** Ore's model, skip D1 ranging (fitted rule): +0.32 -> +0.66 / +0.50 -> +0.60 / +0.06 -> +0.26 at N = 20
+(luck p 0.002), also good at N = 30, but at N = 15 the live replay goes +0.06 -> +0.04 -> fails the robustness rule.
+Everything else fails (CRT, IRL/ERL, Toni; both directions). Per the spec, the two passes go to Ore to decide.

@@ -182,15 +182,18 @@ def _helps(g, keep_mask) -> bool:
                 and drop["R"].mean() < keep["R"].mean())
 
 
-def part2(t: pd.DataFrame, draws: int = 2000, seed: int = 45) -> pd.DataFrame:
+KIND_NAMES = {"box": "box range", "str": "structure range", "fit": "fitted range (v46)", "ore": "Ore's rule (v46)"}
+
+
+def part2(t: pd.DataFrame, draws: int = 2000, seed: int = 45, kinds=("box", "str")) -> pd.DataFrame:
     rng = np.random.default_rng(seed)
     rows = []
     for st, gs in t.groupby("strategy"):
         modes = [("skip ranging", False)] + ([("only ranging", True)] if st in ("IRL/ERL", "CRT") else [])
         for tf in ("D1", "H4"):
-            for kind in ("box", "str"):
+            for kind in kinds:
                 for mode, keep_ranging in modes:
-                    r = {"strategy": st, "filter": f"{tf} {'box' if kind == 'box' else 'structure'} range", "mode": mode}
+                    r = {"strategy": st, "filter": f"{tf} {KIND_NAMES[kind]}", "mode": mode}
                     ok = gs["set"].nunique() == 3
                     for n in NS[tf]:
                         good = True
