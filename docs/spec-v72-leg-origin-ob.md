@@ -82,3 +82,14 @@ days, target = leg low at the fill, leg >= 1 H4 ATR, >= 3R, 3-day hold) except t
   and the fill inside London/NY (the v72b rule). Also shown: the block formed in London/NY too.
 Judging as v72 (every set and both halves positive, >= 30 main trades, t >= 2.5, wins z >= 2). Ore's trade with this
 entry: gap 1.09157-1.09192, sell limit 1.09157, fills 1 Dec 08:15, about 4.4R. Unit tests + audit as v72.
+**v72c / v72d results (`python -m backtest.obreturn_v72 PAIR fvg`, `report_c()`, audit `audit-fvg`): both FAIL.**
+Unit tests: Ore's trade with the FVG entry = gap 30 Nov 09:15 (1.09157-1.09192), sell limit 1.09157, fill 1 Dec 08:15,
+4.4R; mirrored buy; no gap -> no trade. Audit 0 problems in 100 FVG trades; 16 of 16 corrupted rows flagged.
+- v72c FVG near edge: 2,695 trades -0.08R (main +0.11R on 407 - gold +0.18R, GBP/USD +0.05R; fresh -0.15R, other
+  -0.12R, new 15 -0.10R; before 2024 -0.07R, from 2024 -0.09R; t -1.95); target 16.2% vs 17.6% chance. Same average
+  as the block entry.
+- v72d FVG + D1 trend + London/NY fill: 1,067 trades -0.18R (main +0.10R on 179, fresh -0.18R, other -0.32R, new 15
+  -0.23R; both halves negative); target 14.0% vs 17.7% chance. The filters make it worse again.
+- Others: FVG middle -0.11R; last FVG near edge -0.04R (main +0.16R, fresh -0.08R, other -0.11R, new 15 -0.06R);
+  FVG + London/NY -0.09R; FVG + D1 trend -0.15R. The positive GBP/USD + gold numbers do not repeat on any other set.
+Not live.
