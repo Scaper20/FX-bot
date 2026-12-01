@@ -53,3 +53,18 @@ the live-feed version reproduces the backtest on recent data.
 Unit tests on synthetic candles for every model (sessions across daylight-saving changes, entry and exit prices with
 the spread, stop hits, no trade when the window is missing); a look-ahead test (results identical when every candle
 after each trade's exit is deleted); an independent re-check of 100 random trades from the raw candles.
+
+## Results (run 1 Dec 2026; `backtest/daytrade_v70.py PAIR` then no args, report `backtest/reports/daytrade_v70.md`,
+unit tests `tests/test_daytrade_v70.py`, audit `backtest/out/v70_audit.csv`)
+**Code checks:** 12 unit tests pass. The first audit flagged 5 of 100 trades: a timed trade needed a price at its
+planned exit time even when its stop had already hit, so a later data gap (early close) could drop a trade - a
+selection on the future. Fixed (exit = last price available by the exit time; test added), all markets re-run;
+audit then 0 problems in 100 trades, and it flagged all 16 trades when results were deliberately corrupted.
+**No candidate works.** All eight are negative after spread on almost every set and in both halves, though they form
+on 97-100% of trading days (ASIA-SWEEP 63%):
+FIX-PRE -0.012 to -0.068R, FIX-POST -0.015 to -0.059R, FIX-REV -0.024 to -0.057R, MOM -0.008 to -0.077R,
+GOLD-ASIA +0.018R gold / -0.055R silver, GOLD-DAY -0.012 / -0.057R, ASIA-SWEEP -0.15 to -0.21R, LONDON-ORB -0.04 to
+-0.14R; pooled t from -1.4 to -24.
+**Before spread:** the London-fix trades and intraday momentum are about zero (gross -0.005 to +0.001R a trade, t
+-1.9 to +0.4 over 11,000-31,000 trades): the 1999-2019 fix pattern is not present in 2021-26 data, so cheaper costs
+would not help. Gold in Asian hours is the only gross positive (+0.026R, t 2.0) and the spread turns it negative.
