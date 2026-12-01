@@ -6,7 +6,6 @@ from pathlib import Path
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-import numpy as np
 import pandas as pd
 
 D = Path(sys.argv[1] if len(sys.argv) > 1 else "docs/ore_trade_eurusd_2026-12-01")
@@ -54,7 +53,7 @@ fig, ax = plt.subplots(figsize=(13, 6), dpi=110)
 candles(ax, h)
 ih, il, isw = h.index.get_loc(H_T), h.index.get_loc(L_T), h.index.get_loc(T("2026-12-01 08:00"))
 ax.hlines(H, ih, len(h), color="#0F1B2D", lw=1, ls="--")
-ax.text(ih, H + 0.0004, f"H = 1.09255 (30 Nov 08:00 H4 high,\nstarted the last down leg)", fontsize=8)
+ax.text(ih, H + 0.0004, "H = 1.09255 (30 Nov 08:00 H4 high,\nstarted the last down leg)", fontsize=8)
 ax.hlines(L, il, len(h), color="#0B7A5A", lw=1, ls="--")
 ax.text(il, L - 0.0009, "L = 1.08643 leg low = target", fontsize=8, color="#0B7A5A")
 ax.annotate("sweep of H\n1 Dec 10:30 (M15)", (isw, 1.09259), (isw - 5, 1.0985), fontsize=8,

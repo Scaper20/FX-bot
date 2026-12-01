@@ -52,3 +52,18 @@ same trade as a buy; no setup when the sweep candle closes above H and the next 
 between H and L, or when the reward is under 3R. Look-ahead: the same setup is found when every candle after the
 order time is removed. Independent audit of 100 random trades from the raw candles (rules re-checked by separate
 code), checked against deliberately corrupted rows.
+
+## Results (run 1 Dec 2026; `backtest/legsweep_v71.py PAIR` then no args, report `backtest/reports/legsweep_v71.md`,
+unit tests `tests/test_legsweep_v71.py`, audit `backtest/out/v71_audit.csv`)
+**Code checks:** 7 unit tests pass on Ore's real EUR/USD candles (the trade is found with his levels: H 1.09255, L
+1.08643, block 1.09179-1.09259, entry 1.09219, stop 1.09275, 10.3R; mirrored as a buy; the three no-setup cases; no
+look-ahead). The look-ahead unit test caught one bug before the run: the "within 30 H4 candles" limit was cut at the
+last H4 candle in the data, so with fewer candles (live) a sweep could be missed - fixed (the limit only applies once
+those candles exist). Audit: 0 problems in 100 random base trades (independent re-derivation from the raw candles +
+cut-after-the-order look-ahead check); 16 of 16 deliberately corrupted rows flagged.
+**The base rule FAILS.** 9,977 trades on 24 markets, -0.39R a trade after spread (main -0.43R / fresh -0.28R / other
+-0.34R / new 15 -0.41R; before 2024 -0.44R, from 2024 -0.35R; every year and every market negative; t -22.6). Wins
+13% vs 18% chance (z -12.4); target reached 12.3% vs 17.7% chance. Before spread (main + fresh, same setups) -0.26R,
+target 11.7% vs 17.2% chance (t -5.4): the loss is not only the spread - after a small M15 sweep of the H4 leg high,
+price more often carries on through the stop than turns to the low. Every variant loses (-0.06 to -0.65R); the least
+bad is market entry at the close back below (-0.22R overall, fresh -0.06R). Not live.
