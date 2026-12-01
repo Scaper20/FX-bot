@@ -48,3 +48,18 @@ live, labelled with its evidence. Direction splits are information only.
 Unit tests on hand-built candles (H4 leg, premium inducement, zone below it in discount, sweep, M15 shift; no setup when
 the inducement is in discount or the zone is in premium or already touched; mirrored sell; no look-ahead). Independent
 audit of 100 random trades from the raw candles with a cut-after-the-decision look-ahead check, corrupted-row check.
+
+## Results (run 1 Dec 2026; `backtest/inducement_v74.py PAIR` then no args, report `backtest/reports/inducement_v74.md`,
+unit tests `tests/test_inducement_v74.py` + `tests/v74_synth.py`, audit `backtest/out/v74_audit.csv`)
+**Code checks:** 6 unit tests on hand-built candles pass (building them exposed only test-data artefacts - equal lows at
+H1 boundaries and copied wicks at turns - fixed in the test data, not the rule). Audit 0 problems in 100 random trades
+(independent re-derivation + cut-after-the-order look-ahead check); 16 of 16 corrupted rows flagged.
+**No version works.** After spread, 24 markets 2022-26:
+- limit at the H1 zone: H4-leg target 2,121 trades -0.14R (main -0.54R), fixed 3R 2,310 trades -0.18R;
+- M15 shift then its OB/FVG: 170 trades -0.00R / 213 trades -0.17R (main 19-20 trades, all lost or nearly);
+- M15 block inside the zone: 346 trades -0.39R / 368 trades -0.15R.
+Targets reached at chance (18.0% vs 18.5%). Direction as context: D1 agrees -0.14R, D1 + weekly not against -0.11R,
+both agree -0.11R, D1 against -0.20R (slightly better with direction, still negative, target hit still at chance).
+Leads only (after seeing the results): H1 order-block zones +0.06R (281) vs FVG zones -0.17R (1,840) with the zone limit
+and H4-leg target; M15 shift + H4-leg target with D1 + weekly not against +0.20R on 68 trades (main 10 trades all lost).
+Not live.
