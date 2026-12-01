@@ -66,7 +66,7 @@ def draw(ax, r, F, sp):
     # exit on the M15 candles (stop first if both in one candle), max 3 days; R in the label is the 1-minute result
     o_, h_, l_, c_, mo, _ = _arrays(M, d)
     sg = 1.0 if d == -1 else -1.0
-    e, s, tg = sg * r["entry"], sg * r["stop"], sg * r["tgt"]
+    s, tg = sg * r["stop"], sg * r["tgt"]
     end = int(np.searchsorted(t, t[fill] + pd.Timedelta("3D").value))
     ex, why = end, "time"
     for x in range(fill, min(end, len(t))):
