@@ -36,3 +36,15 @@ decision is deleted. **Passes if** 0 problems.
 ## Use
 All three pass -> the H1 A+ checklist goes live as a new strategy (Ore's standing instruction; shown and alerted,
 labelled with this evidence; not in the prop plan until a prop simulation says so). Otherwise it stays a tested idea.
+
+## Results (run 1 Dec 2026; `backtest/aplus_h1_v69.py PAIR` then no args, report `backtest/reports/aplus_h1_v69.md`,
+audit `backtest/out/v69_audit.csv`)
+The frozen rule reproduces v67 exactly (EUR/CAD: same 12 trades, same R).
+- **Test 1 (fresh markets) FAILS:** 15 new pairs, 159 trades, -0.31R a trade (-49.1R), 18% wins; before 2024 -0.04R
+  (68), from 2024 -0.51R (91); z -0.8. 9 of 15 pairs negative.
+- **Test 2 (robustness):** 7 of 11 variants positive pooled over all 24 markets (the spec counted 10; there are 11: 3
+  bands, 2 windows, 2 raid sizes, 2 validities, M2, no trend). Base +0.03R (308 trades): the +0.76R lead came from the
+  original data.
+- **Test 3 (audit) passes:** 100 random trades, 0 problems, look-ahead test included; the checker flagged every trade
+  when GBP/USD entries and targets were deliberately corrupted.
+**Verdict: does not go live** (Test 1 fails). The H1 result in v67 was luck on those markets.
