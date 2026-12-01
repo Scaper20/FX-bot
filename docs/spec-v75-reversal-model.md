@@ -59,3 +59,13 @@ the H1 level / M15 version loses in every form (-0.10R to -0.20R, 811-2,692 trad
 daily direction - 199 trades +0.37R (main +0.47R on 19, fresh -0.31R on 14, other +0.87R on 45, new 15 +0.25R on 121;
 both halves +0.36R / +0.39R; t 1.90); with the daily trend 162 trades -0.22R. The M15 version shows the same order
 (against -0.06R vs with -0.23R) but both negative. Not live.
+
+## Addendum v75b (pre-registered 2 Dec 2026, before running): fair test of the "against the daily trend" lead
+Ore chose a fair test one timeframe up. Same rule and code, **D1 level / H4 turn / H1 entry** (zone = Ore's block at the
+H1 candle with the sweep low, else the first H1 FVG of the move up; valid 16 H1 candles; hold 5 days), range target,
+no reaction filter. **Primary: only trades against the daily trend** (live D1 external trend at the decision points
+the other way). These are new trades: the lead was found on H4/H1/M15. D1 range extremes are swept rarely, so the
+30-main-trades bar cannot be met; this single pre-specified test is judged on all 24 markets pooled:
+average R after spread > 0 on every market set that has at least 10 trades and in both halves (before 2024 / from 2024),
+pooled t >= 2.0, wins above chance z >= 2. Shown too, not judged: all D1/H4 trades and those with the daily trend.
+If it holds, the H4 version against the daily trend goes to Ore as a candidate strategy (watch only first).

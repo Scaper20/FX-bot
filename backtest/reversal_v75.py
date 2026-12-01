@@ -22,7 +22,7 @@ from engine.smc_structure import external_structure, ore_order_block  # noqa: E4
 
 OUT = ROOT / "backtest" / "out"
 REPORT = ROOT / "backtest" / "reports" / "reversal_v75.md"
-TFS = {"A": ("H4", "H1", "M15"), "B": ("H1", "M15", "M15")}
+TFS = {"A": ("H4", "H1", "M15"), "B": ("H1", "M15", "M15"), "C": ("D1", "H4", "H1")}   # C = v75b
 REACTS = ("none", "fvg", "atr", "fast")
 TARGETS = ("range", "3R")
 WITHIN, SWING_BACK, FIXED, E_VALID, HOLD, MIN_RR = 24, 40, 3, 16, "5D", 3.0
@@ -124,7 +124,7 @@ def setups(L: pd.DataFrame, T: pd.DataFrame, E: pd.DataFrame, sp: float, d: int,
 
 
 # -------------------------------------------------------------------- run
-def run_pair(pair: str):
+def run_pair(pair: str, versions=("A", "B"), reacts=REACTS, tag="v75"):
     from backtest.advanced import Outcome
     from backtest.ob_v21 import trend_lookup
     sp, m1, F = load(pair)
@@ -133,8 +133,9 @@ def run_pair(pair: str):
     oc.hold = pd.Timedelta(HOLD).value
     t22 = pd.Timestamp("2022-01-01", tz="UTC").value
     rows = []
-    for ver, (lt, tt, et) in TFS.items():
-        for react in REACTS:
+    for ver in versions:
+        lt, tt, et = TFS[ver]
+        for react in reacts:
             for d in (1, -1):
                 for x in setups(F[lt], F[tt], F[et], sp, d, react):
                     if x["t_order"] < t22:
@@ -147,7 +148,7 @@ def run_pair(pair: str):
                                  "hit": res["hit_T2"], "chance": res["p_T2"], "spread": sp, "d1": d1(x["t_order"]) * d})
     out = pd.DataFrame(rows)
     OUT.mkdir(exist_ok=True)
-    out.to_csv(OUT / f"v75_{pair}.csv", index=False)
+    out.to_csv(OUT / f"{tag}_{pair}.csv", index=False)
     print(pair, len(out), flush=True)
     return out
 
@@ -295,6 +296,37 @@ def report() -> int:
     return 0
 
 
+def report_b() -> int:
+    allp = list(sum(ORIGINAL.values(), ())) + list(NEW)
+    d = pd.concat([pd.read_csv(OUT / f"v75b_{p}.csv") for p in allp if (OUT / f"v75b_{p}.csv").exists()],
+                  ignore_index=True)
+    setof = {p: s for s, ps in ORIGINAL.items() for p in ps}
+    d["year"] = pd.to_datetime(d["t_order"], unit="ns", utc=True).dt.year
+    d["set"] = d["pair"].map(setof).fillna("new")
+    d = d[d["target_type"] == "range"]
+    rows = {"**against the daily trend (primary)**": d[d["d1"] == -1], "with the daily trend": d[d["d1"] == 1],
+            "all D1/H4 reversals": d}
+    L = ["", "## v75b: fair test one timeframe up (D1 level, H4 turn, H1 entry)", "",
+         "Pre-registered addendum in `docs/spec-v75-reversal-model.md`.", "",
+         "| Trades | main | fresh | other | new 15 | all | t | z |", "|---|---|---|---|---|---|---|---|"]
+    for name, g in rows.items():
+        sv = {s: g[g["set"] == s]["R"] for s in ("main", "fresh", "other", "new")}
+        L.append(f"| {name} | " + " | ".join(_cell(sv[s]) for s in ("main", "fresh", "other", "new")) +
+                 f" | {_cell(g['R'])} | {_t(g['R']):+.2f} | {_z(g):+.1f} |")
+    p = rows["**against the daily trend (primary)**"]
+    sets_ok = all(p[p["set"] == s]["R"].mean() > 0 for s in ("main", "fresh", "other", "new") if (p["set"] == s).sum() >= 10)
+    h1, h2 = p[p["year"] < 2024]["R"], p[p["year"] >= 2024]["R"]
+    ok = bool(len(p) and sets_ok and len(h1) and h1.mean() > 0 and len(h2) and h2.mean() > 0 and _t(p["R"]) >= 2.0
+              and _z(p) >= 2)
+    L += ["", f"Primary: before 2024 {_cell(h1)}; from 2024 {_cell(h2)}; target hit {p['hit'].mean() * 100:.1f}% vs chance "
+          f"{p['chance'].mean() * 100:.1f}%; without the 5 biggest winners {_cell(p.sort_values('R').iloc[:-5]['R'])}. "
+          f"**v75b {'HOLDS' if ok else 'FAILS'}.**"]
+    txt = REPORT.read_text().split("\n## v75b")[0].rstrip("\n") + "\n" + "\n".join(L) + "\n"
+    REPORT.write_text(txt)
+    print("\n".join(L))
+    return 0
+
+
 if __name__ == "__main__":
     if len(sys.argv) > 1 and sys.argv[1] == "audit":
         r = audit()
@@ -303,6 +335,10 @@ if __name__ == "__main__":
         rc = audit(corrupt=16)
         print("corrupted rows flagged:", (rc["problems"] != "").sum(), "of 100 checked (16 corrupted)")
         print(rc[rc["problems"] != ""]["problems"].value_counts().to_string())
+    elif len(sys.argv) > 2 and sys.argv[2] == "b":
+        run_pair(sys.argv[1], versions=("C",), reacts=("none",), tag="v75b")
+    elif len(sys.argv) > 1 and sys.argv[1] == "b":
+        report_b()
     elif len(sys.argv) > 1:
         run_pair(sys.argv[1])
     else:
