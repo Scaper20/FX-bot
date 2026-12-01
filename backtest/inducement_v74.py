@@ -63,15 +63,15 @@ def h4_legs(T4: TF):
     return trend, last_ev, start, rng_lo, rng_hi, ev_j
 
 
-def h1_zones(T1: TF, a: int, s: int):
+def h1_zones(T1: TF, a: int, s: int, kinds=("FVG", "OB")):
     """Bullish H1 zones formed from candle a up to the inducement candle s: FVGs and Ore's blocks at H1 swing lows.
     Each: (top, bottom, formed_at, kind, first_candle)."""
     o, h, l, c = T1.o, T1.h, T1.l, T1.c
     out = []
-    for x in range(a, s - 1):
+    for x in range(a, s - 1) if "FVG" in kinds else ():
         if x + 2 <= s and l[x + 2] > h[x]:
             out.append((float(l[x + 2]), float(h[x]), x + 2, "FVG", x))
-    for q in range(max(a, 2), s):
+    for q in range(max(a, 2), s) if "OB" in kinds else ():
         if T1.sl[q] and q + 2 <= s:
             ob = ore_order_block(o, h, l, c, q, 1, ahead=min(2, s - q))
             if ob and ob["last"] <= s:
@@ -79,7 +79,7 @@ def h1_zones(T1: TF, a: int, s: int):
     return out
 
 
-def armed(T4: TF, T1: TF, legs):
+def armed(T4: TF, T1: TF, legs, kinds=("FVG", "OB")):
     """Every armed setup (bull space): premium H1 inducement in a bullish H4 leg + nearest untouched discount zone."""
     trend, last_ev, start, rng_lo, rng_hi, ev_j = legs
     seen = set()
@@ -101,7 +101,7 @@ def armed(T4: TF, T1: TF, legs):
         if not (top_i < s and eq < ind < hi):
             continue
         best = None
-        for top, bot, formed, kind, first in h1_zones(T1, a, s):
+        for top, bot, formed, kind, first in h1_zones(T1, a, s, kinds):
             if not (top < eq and top < ind and bot < top):
                 continue
             if formed + 1 <= k and T1.l[formed + 1:k + 1].min() <= top:      # already traded into
@@ -124,7 +124,7 @@ def armed(T4: TF, T1: TF, legs):
                "zone_kind": best[3], "t_zone": int(T1.to[best[4]]), "t_zone_formed": int(T1.to[best[2]])}
 
 
-def m15_entries(T15: TF, z: dict, sp: float):
+def m15_entries(T15: TF, z: dict, sp: float, valid: int = M15_VALID, look: int = 60):
     """The two M15 entries of one armed setup (bull space). Yields (entry_type, dict)."""
     top, bot = z["zone_top"], z["zone_bot"]
     m0 = T15.after(z["t_arm"])
@@ -144,7 +144,7 @@ def m15_entries(T15: TF, z: dict, sp: float):
             break
         if m == bottom:
             continue
-        sws = np.flatnonzero(T15.sh[max(0, bottom - 60):bottom]) + max(0, bottom - 60)
+        sws = np.flatnonzero(T15.sh[max(0, bottom - look):bottom]) + max(0, bottom - look)
         sws = sws[sws + 2 <= m]
         if not len(sws) or not c[m] > h[sws[-1]]:
             continue
@@ -158,7 +158,7 @@ def m15_entries(T15: TF, z: dict, sp: float):
                 e, src = float(l[gaps[0] + 2]), "FVG"
         if e is not None and e < c[m]:
             yield "shift", {"t_order": int(T15.tc[m]), "entry": e, "stop": float(l[bottom]) - 2 * sp,
-                            "t_win_end": int(min(T15.tc[min(m + M15_VALID, T15.n - 1)], z["t_end"])),
+                            "t_win_end": int(min(T15.tc[min(m + valid, T15.n - 1)], z["t_end"])),
                             "t_touch": int(T15.to[touch]), "t_low": int(T15.to[bottom]), "src": src}
         break
     # E-m15ob: first M15 swing low inside the zone after the touch, with Ore's block at it
@@ -174,20 +174,21 @@ def m15_entries(T15: TF, z: dict, sp: float):
         e = float(ob["near"])
         if e < c[j]:
             yield "m15ob", {"t_order": int(T15.tc[j]), "entry": e, "stop": float(ob["far"]) - 2 * sp,
-                            "t_win_end": int(min(T15.tc[min(j + M15_VALID, T15.n - 1)], z["t_end"])),
+                            "t_win_end": int(min(T15.tc[min(j + valid, T15.n - 1)], z["t_end"])),
                             "t_touch": int(T15.to[touch]), "t_low": int(T15.to[q]), "src": "OB"}
         break
 
 
-def setups(H4, H1, M15, sp, d):
+def setups(H4, H1, M15, sp, d, kinds=("FVG", "OB"), valid=M15_VALID, look=60, entries=ENTRIES):
     """All v74 orders in direction d, real prices out (before the fill). Uses only candles closed by each decision."""
     sg = 1.0 if d == 1 else -1.0
     T4, T1, T15 = TF(H4, d), TF(H1, d), TF(M15, d)
     legs = h4_legs(T4)
-    for z in armed(T4, T1, legs):
+    for z in armed(T4, T1, legs, kinds):
         orders = [("zone", {"t_order": z["t_arm"], "entry": z["zone_top"], "stop": z["zone_bot"] - 2 * sp,
                             "t_win_end": z["t_end"], "t_touch": None, "t_low": None, "src": z["zone_kind"]})]
-        orders += list(m15_entries(T15, z, sp))
+        orders += list(m15_entries(T15, z, sp, valid, look))
+        orders = [(e, x) for e, x in orders if e in entries]
         for etype, x in orders:
             risk = x["entry"] - x["stop"]
             if risk <= 0:
@@ -251,6 +252,106 @@ def run_pair(pair: str):
     out.to_csv(OUT / f"v74_{pair}.csv", index=False)
     print(pair, len(out), flush=True)
     return out
+
+
+# -------------------------------------------------------------------- v74b: the two leads on new trades
+VARIANTS_B = {"OB zones only": {"kinds": ("OB",), "tf": "M15"},
+              "M5 shift": {"kinds": ("FVG", "OB"), "tf": "M5", "valid": 48, "look": 180, "entries": ("shift",)}}
+
+
+def run_pair_b(pair: str):
+    from backtest.advanced import Outcome
+    from backtest.ob_v21 import trend_lookup
+    from engine.candles import resample
+    sp, m1, F = load(pair)
+    F["M5"] = resample(m1, "M5", "utc0")
+    d1, wk = trend_lookup(F["D1"]), weekly_lookup(F["D1"])
+    oc = Outcome(m1, sp, "H1")
+    oc.hold = pd.Timedelta(HOLD).value
+    t22 = pd.Timestamp("2022-01-01", tz="UTC").value
+    rows = []
+    for vname, v in VARIANTS_B.items():
+        kw = {k: v[k] for k in ("kinds", "valid", "look", "entries") if k in v}
+        for d in (1, -1):
+            for x in setups(F["H4"], F["H1"], F[v["tf"]], sp, d, **kw):
+                if x["t_order"] < t22:
+                    continue
+                res = oc("long" if d == 1 else "short", x["entry"], x["stop"], None, x["tgt"], None,
+                         (x["t_order"], x["t_win_end"]))
+                if not res or res["R"] is None:
+                    continue
+                rows.append({"pair": pair, "variant": vname, **x, "time": int(res["time"]), "R": res["R"],
+                             "hit": res["hit_T2"], "chance": res["p_T2"], "spread": sp,
+                             "d1": d1(x["t_order"]) * d, "wk": wk(x["t_order"]) * d})
+    out = pd.DataFrame(rows)
+    out.to_csv(OUT / f"v74b_{pair}.csv", index=False)
+    print(pair, len(out), flush=True)
+    return out
+
+
+def luck(pool: pd.Series, n: int, observed: float, draws: int = 10000, seed: int = 1) -> float:
+    """Share of random subsets of `pool` with n trades whose average is at least `observed`."""
+    rng = np.random.default_rng(seed)
+    v = pool.to_numpy(float)
+    means = np.array([v[rng.choice(len(v), n, replace=False)].mean() for _ in range(draws)])
+    return float((means >= observed - 1e-12).mean())
+
+
+def report_b() -> int:
+    allp = list(sum(ORIGINAL.values(), ())) + list(NEW)
+    a = pd.concat([pd.read_csv(OUT / f"v74_{p}.csv") for p in allp], ignore_index=True)
+    b = pd.concat([pd.read_csv(OUT / f"v74b_{p}.csv") for p in allp if (OUT / f"v74b_{p}.csv").exists()],
+                  ignore_index=True)
+    setof = {p: s for s, ps in ORIGINAL.items() for p in ps}
+    for x in (a, b):
+        x["year"] = pd.to_datetime(x["t_order"], unit="ns", utc=True).dt.year
+        x["set"] = x["pair"].map(setof).fillna("new")
+    names = {"zone": "limit at the H1 zone", "shift": "shift, then its OB/FVG", "m15ob": "M15 block inside zone"}
+    L = ["", "## v74b: the two leads tested on trades they were not picked from", "",
+         "Pre-registered addendum in `docs/spec-v74-inducement-zone.md`.", "",
+         "### Lead 1: order-block zones only (FVGs never considered)", "",
+         "| Entry | Target | main | fresh | other | new 15 | all | t | z | holds |", "|---|---|---|---|---|---|---|---|---|---|"]
+    ob = b[b["variant"] == "OB zones only"]
+    for e in ENTRIES:
+        for tg in TARGETS:
+            g = ob[(ob["entry_type"] == e) & (ob["target_type"] == tg)]
+            if not len(g):
+                continue
+            ok, sv, _, _ = verdict(g)
+            L.append(f"| {names[e]} | {'H4 leg high' if tg == 'leg' else 'fixed 3R'} | " +
+                     " | ".join(_cell(sv[s]) for s in ("main", "fresh", "other", "new")) +
+                     f" | {_cell(g['R'])} | {_t(g['R']):+.2f} | {_z(g):+.1f} | {'yes' if ok else 'no'} |")
+    prim = ob[(ob["entry_type"] == "zone") & (ob["target_type"] == "leg")]
+    pool = a[(a["entry_type"] == "zone") & (a["target_type"] == "leg")]
+    lead1 = pool[pool["zone_kind"] == "OB"]
+    p1 = luck(pool["R"], len(lead1), lead1["R"].mean())
+    ok1, _, h1, h2 = verdict(prim)
+    new_setups = len(set(prim["t_order"]) - set(lead1["t_order"]))
+    L += ["", f"Primary (limit at the zone, H4-leg target): {_cell(prim['R'])}; before 2024 {_cell(h1)}; from 2024 "
+          f"{_cell(h2)}; {new_setups} of {len(prim)} trades are setups the v74 lead did not contain. Luck check of the "
+          f"v74 lead (+{lead1['R'].mean():.2f}R on {len(lead1)}): {p1 * 100:.1f}% of random subsets do as well. "
+          f"**Lead 1 {'HOLDS' if ok1 and p1 < 0.05 else 'FAILS'}.**", "",
+          "### Lead 2: shift entry, H4-leg target, D1 agrees + weekly not against - on M5 instead of M15", "",
+          "| Version | main | fresh | other | new 15 | all | t | z |", "|---|---|---|---|---|---|---|---|"]
+    m5 = b[(b["variant"] == "M5 shift") & (b["target_type"] == "leg")]
+    rows = {"M5 shift, leg target, all": m5, "**M5 shift, leg target, D1 + weekly not against (test)**":
+            m5[(m5["d1"] == 1) & (m5["wk"] >= 0)]}
+    for name, g in rows.items():
+        sv = {s: g[g["set"] == s]["R"] for s in ("main", "fresh", "other", "new")}
+        L.append(f"| {name} | " + " | ".join(_cell(sv[s]) for s in ("main", "fresh", "other", "new")) +
+                 f" | {_cell(g['R'])} | {_t(g['R']):+.2f} | {_z(g):+.1f} |")
+    test2 = rows["**M5 shift, leg target, D1 + weekly not against (test)**"]
+    pool2 = a[(a["entry_type"] == "shift") & (a["target_type"] == "leg")]
+    lead2 = pool2[(pool2["d1"] == 1) & (pool2["wk"] >= 0)]
+    p2 = luck(pool2["R"], len(lead2), lead2["R"].mean())
+    ok2, _, h1b, h2b = verdict(test2)
+    L += ["", f"Test before 2024 {_cell(h1b)}; from 2024 {_cell(h2b)}. Luck check of the v74 lead "
+          f"(+{lead2['R'].mean():.2f}R on {len(lead2)}): {p2 * 100:.1f}% of random subsets do as well. "
+          f"**Lead 2 {'HOLDS' if ok2 and p2 < 0.05 else 'FAILS'}.**"]
+    txt = REPORT.read_text().split("\n## v74b")[0].rstrip("\n") + "\n" + "\n".join(L) + "\n"
+    REPORT.write_text(txt)
+    print("\n".join(L))
+    return 0
 
 
 # -------------------------------------------------------------------- audit
@@ -405,6 +506,10 @@ if __name__ == "__main__":
         rc = audit(corrupt=16)
         print("corrupted rows flagged:", (rc["problems"] != "").sum(), "of 100 checked (16 corrupted)")
         print(rc[rc["problems"] != ""]["problems"].value_counts().to_string())
+    elif len(sys.argv) > 2 and sys.argv[2] == "b":
+        run_pair_b(sys.argv[1])
+    elif len(sys.argv) > 1 and sys.argv[1] == "b":
+        report_b()
     elif len(sys.argv) > 1:
         run_pair(sys.argv[1])
     else:

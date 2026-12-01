@@ -91,3 +91,9 @@ def test_no_look_ahead(F):
         same = [y for y in setups(Fx["H4"], Fx["H1"], Fx["M15"], SP, 1) if y["entry_type"] == x["entry_type"]
                 and y["target_type"] == x["target_type"]]
         assert len(same) == 1 and all(same[0][k] == pytest.approx(x[k]) for k in ("entry", "stop", "tgt", "t_order"))
+
+
+def test_order_block_only_zones(F):
+    """v74b lead 1: with FVGs switched off, the zone is Ore's block below the inducement (here at the leg start)."""
+    xs = list(setups(F["H4"], F["H1"], F["M15"], SP, 1, kinds=("OB",)))
+    assert xs and all(x["zone_kind"] == "OB" and x["zone_top"] < x["eq"] < x["ind"] for x in xs)
