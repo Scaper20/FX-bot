@@ -81,3 +81,7 @@ Ore chose to re-test v75b without the 5-day cap. Identical to v75b (D1 level / H
 reaction filter, primary = against the daily trend, same judging) except the hold: up to 28 calendar days (about 20
 trading days) before closing at market. Same orders as v75b; only the exit changes. Ore also chose to add the H4
 version (against the daily trend) to the scanner as watch only, whatever this shows.
+**v75c result (`python -m backtest.reversal_v75 PAIR c`, report `... c`): FAILS.** Against the daily trend 58 trades
+-0.26R (main +1.81R on 5, fresh -1.00R on 3, other +0.78R on 10, new 15 -0.72R on 40; before 2024 -0.45R, from 2024
++0.04R; t -0.89); target 9.1% vs 11.5% chance; with the daily trend 25 trades -0.12R. With room to reach the target,
+the daily version still loses. The H4 lead stays unconfirmed; Ore chose to add it as watch only anyway (forward record).

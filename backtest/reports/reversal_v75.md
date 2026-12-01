@@ -75,3 +75,15 @@ Pre-registered addendum in `docs/spec-v75-reversal-model.md`.
 | all D1/H4 reversals | 6 · +0.63 · +3.8 · 50% | 5 · -0.25 · -1.3 · 40% | 15 · -0.02 · -0.3 · 33% | 57 · -0.28 · -15.9 · 28% | 83 · -0.16 · -13.6 · 31% | -1.06 | +5.9 |
 
 Primary: before 2024 35 · -0.12 · -4.0 · 34%; from 2024 23 · -0.05 · -1.2 · 30%; target hit 0.0% vs chance 11.5%; without the 5 biggest winners 53 · -0.43 · -22.8 · 26%. **v75b FAILS.**
+
+## v75c: fair test one timeframe up (D1 level, H4 turn, H1 entry), hold up to 28 days
+
+Pre-registered addendum in `docs/spec-v75-reversal-model.md`.
+
+| Trades | main | fresh | other | new 15 | all | t | z |
+|---|---|---|---|---|---|---|---|
+| **against the daily trend (primary)** | 5 · +1.81 · +9.0 · 40% | 3 · -1.00 · -3.0 · 0% | 10 · +0.78 · +7.8 · 20% | 40 · -0.72 · -28.8 · 8% | 58 · -0.26 · -14.9 · 12% | -0.89 | +0.1 |
+| with the daily trend | 1 · -1.00 · -1.0 · 0% | 2 · +1.84 · +3.7 · 50% | 5 · -1.00 · -5.0 · 0% | 17 · -0.04 · -0.6 · 12% | 25 · -0.12 · -2.9 · 12% | -0.24 | +0.3 |
+| all D1/H4 reversals | 6 · +1.34 · +8.0 · 33% | 5 · +0.14 · +0.7 · 20% | 15 · +0.19 · +2.8 · 13% | 57 · -0.52 · -29.4 · 9% | 83 · -0.21 · -17.8 · 12% | -0.86 | +0.3 |
+
+Primary: before 2024 35 · -0.45 · -15.8 · 9%; from 2024 23 · +0.04 · +0.9 · 17%; target hit 9.1% vs chance 11.5%; without the 5 biggest winners 53 · -0.89 · -46.9 · 4%. **v75c FAILS.**
