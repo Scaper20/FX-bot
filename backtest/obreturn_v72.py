@@ -15,7 +15,7 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from backtest.legsweep_v71 import NEW, ORIGINAL, _arrays, _cell, _t, _z, atr14, frame  # noqa: E402,F401
+from backtest.legsweep_v71 import NEW, ORIGINAL, _arrays, _cell, _t, _z, atr14  # noqa: E402
 from engine import structure as S  # noqa: E402
 
 OUT = ROOT / "backtest" / "out"

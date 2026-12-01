@@ -40,3 +40,16 @@ average R after spread > 0 on every set and both halves (before 2024 / from 2024
 wins above chance z >= 2. If it works it goes live, labelled with its evidence; a passing variant is a lead only.
 Code checks: unit tests on Ore's real candles (finds his trade at his levels, mirrored buy, no-trade cases, no
 look-ahead), an independent audit of 100 trades with a cut-after-the-decision look-ahead check, corrupted-row check.
+
+## Results (run 1 Dec 2026; `backtest/obreturn_v72.py PAIR` then no args, report `backtest/reports/obreturn_v72.md`,
+unit tests `tests/test_obreturn_v72.py`, audit `backtest/out/v72_audit.csv`)
+**Code checks:** 6 unit tests pass on Ore's real candles (his trade found: block 30 Nov 09:00 1.09143-1.09251, top
+09:15 1.09255 sweeping the 04:45 high 1.09252, break 09:45 below the 1.09108 swing low, fill 1 Dec 08:00, entry
+1.09143, stop 1.09275, target 1.08643, 3.8R; mirrored buy; no trade without the sweep, without the break or under 3R;
+no look-ahead). Audit 0 problems in 100 random base trades; 16 of 16 corrupted rows flagged.
+**The base rule FAILS.** 4,095 trades, -0.08R a trade after spread (main -0.03R / fresh -0.12R / other -0.12R / new
+15 -0.07R; before 2024 -0.07R, from 2024 -0.09R; t -2.7). Wins 20% vs 18% chance (z +3.3, includes time exits) but
+the target is reached 16.4% vs 17.6% chance. Before spread (main + fresh, same trades) +0.03R, t +0.4: about zero, so
+the spread decides the sign. The swept-liquidity condition helps a little (no-sweep version -0.12R on 22,194 trades).
+No variant meets every test; best: M30 (-0.07R overall, main +0.02R, fresh -0.14R), target just beyond L (main +0.03R,
+fresh -0.11R). Much better than v71 (-0.39R) but no edge. Not live.
