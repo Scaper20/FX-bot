@@ -75,3 +75,20 @@ rule against live CRT. Each primary is named above; other versions that work are
 Ore's standing instruction (30 Nov 2026): what works goes live, labelled with its evidence - a working primary as a
 new strategy (shown and alerted, not in the prop plan until a prop simulation says so); a working A1/A2 as a CRT
 change. The 1m Craig version cannot run live on the current feed; if only it works, that is reported instead.
+
+## Results (run 1 Dec 2026; report `backtest/reports/packs_v67.md`, scripts `backtest/sr_aplus_v67.py`,
+`ttrades_v67.py`, `craig_v67.py`, `crt_cisd_v67.py`, `packs_v67.py`)
+**Nothing works or passes.**
+- **A0:** the live CRT trigger is TTrades' CISD. **A1** strict version (skip the 15 of 406 trades whose CISD candle is
+  the high itself, -0.05R): +0.46 -> +0.48R, below the +0.05R the v60 rule needs. **A2** -2 / -2.5 projection targets:
+  +0.18R / +0.24R vs +0.46R live (the live targets are better). Simulator reproduced all 408 live results.
+- **A3** CISD entry model standalone: negative everywhere (-0.03 to -0.17R a trade, tens of thousands of trades) with
+  every context, entry, timeframe and target.
+- **B** A+ checklist: primary M15 +0.07 / +0.00 / -0.28R; any array -0.07 to -0.31R. Lead only (post-hoc, not
+  pre-registered as primary): H1 +0.76R main (54) / -0.12R fresh (37) / +0.37R other (58).
+- **C** Smart Risk A+: primary -0.30 / -0.43 / -0.08R (27 / 21 / 42 trades); premium/discount doesn't help; aggressive
+  H1 +0.14 / -0.27 / +0.02R.
+- **D** Craig Percoco 1m: -0.21R main / -0.27R fresh over 3,649 trades (break-even rule cuts the losing run 56 -> 24 but
+  not the loss); live-feasible H1 + M5: +0.04 / +0.03 / -0.22R.
+Caveat on z: with time stops, "target reached vs chance" understates every model (see spec v68); the verdicts fail on
+average R anyway.
