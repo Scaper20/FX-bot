@@ -355,7 +355,7 @@ def report_b() -> int:
 
 
 # -------------------------------------------------------------------- audit
-def _check(r, F, m1, sp):
+def _check(r, F, m1, sp, kw=None):
     """Re-derive one trade from the raw candles with separate code. Returns a list of problems."""
     pr = []
     d = int(r["dir"])
@@ -404,12 +404,35 @@ def _check(r, F, m1, sp):
     # look-ahead: drop every candle that closes after the order time -> the same order must be found
     cut = pd.Timestamp(int(r["t_order"]), tz="UTC")
     Fx = {tf: F[tf][pd.DatetimeIndex(F[tf]["close_time_utc"]) <= cut] for tf in ("H4", "H1", "M15")}
-    same = [y for y in setups(Fx["H4"], Fx["H1"], Fx["M15"], sp, d) if y["entry_type"] == r["entry_type"]
+    same = [y for y in setups(Fx["H4"], Fx["H1"], Fx["M15"], sp, d, **(kw or {})) if y["entry_type"] == r["entry_type"]
             and y["target_type"] == r["target_type"] and y["t_order"] == r["t_order"]]
     if not (len(same) == 1 and abs(same[0]["entry"] - r["entry"]) < 1e-9 and abs(same[0]["stop"] - r["stop"]) < 1e-9
             and abs(same[0]["tgt"] - r["tgt"]) < 1e-9):
         pr.append("look-ahead")
     return pr
+
+
+def audit_b(n_trades: int = 60, seed: int = 4) -> pd.DataFrame:
+    """The v74 checker on a random sample of v74b trades (with each variant's settings and entry timeframe)."""
+    from engine.candles import resample
+    allp = list(sum(ORIGINAL.values(), ())) + list(NEW)
+    dd = pd.concat([pd.read_csv(OUT / f"v74b_{p}.csv") for p in allp], ignore_index=True)
+    pick = dd.sample(n_trades, random_state=seed)
+    out = []
+    for pair, gp in pick.groupby("pair"):
+        sp, m1, F = load(pair)
+        F["M5"] = resample(m1, "M5", "utc0")
+        for _, r in gp.iterrows():
+            v = VARIANTS_B[r["variant"]]
+            kw = {k: v[k] for k in ("kinds", "valid", "look", "entries") if k in v}
+            try:
+                pr = ", ".join(_check(r, {**F, "M15": F[v["tf"]]}, m1, sp, kw))
+            except (ValueError, IndexError) as e:
+                pr = f"check failed ({type(e).__name__})"
+            out.append({"pair": pair, "variant": r["variant"], "entry_type": r["entry_type"], "problems": pr})
+    res = pd.DataFrame(out)
+    res.to_csv(OUT / "v74b_audit.csv", index=False)
+    return res
 
 
 def audit(n_trades: int = 100, seed: int = 9, corrupt: int = 0) -> pd.DataFrame:

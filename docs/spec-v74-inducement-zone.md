@@ -76,3 +76,10 @@ version that produces trades it was not picked from, plus a luck check:
   an average at least as good (10,000 draws).
 - **A lead holds** only if its new version meets the v74 rule (every set and both halves positive, >= 30 main trades,
   pooled t >= 2.5, wins z >= 2) and the luck check is below 5%. Holding = goes live, labelled with its evidence.
+**v74b results (`python -m backtest.inducement_v74 PAIR b`, `... b` for the report, audit `audit_b()` 0 problems in
+60 trades): both leads FAIL.**
+- Lead 1, order-block zones only: limit at the zone + H4-leg target 722 trades -0.03R (main -0.39R, fresh +0.32R,
+  other +0.26R, new 15 -0.10R; 427 of them setups the lead did not contain); luck check 10.4% (the v74 +0.06R on 281
+  trades is what a random subset gives 1 time in 10). Other entries -0.18R to +0.12R, none on every set.
+- Lead 2 on M5: 133 trades +0.12R (main -0.33R on 10, fresh -1.00R on 8, other +0.36R, new 15 +0.20R; t +0.42);
+  luck check 20.8%. Not live.

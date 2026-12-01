@@ -48,3 +48,29 @@ Per version, D1 + weekly not against:
 |---|---|
 | FVG | 1840 · -0.17 · -319.8 · 10% |
 | OB | 281 · +0.06 · +16.1 · 20% |
+
+## v74b: the two leads tested on trades they were not picked from
+
+Pre-registered addendum in `docs/spec-v74-inducement-zone.md`.
+
+### Lead 1: order-block zones only (FVGs never considered)
+
+| Entry | Target | main | fresh | other | new 15 | all | t | z | holds |
+|---|---|---|---|---|---|---|---|---|---|
+| limit at the H1 zone | H4 leg high | 73 · -0.39 · -28.7 · 12% | 68 · +0.32 · +21.6 · 18% | 125 · +0.26 · +32.8 · 24% | 456 · -0.10 · -44.7 · 17% | 722 · -0.03 · -19.1 · 18% | -0.30 | +2.1 | no |
+| limit at the H1 zone | fixed 3R | 88 · -0.23 · -19.8 · 20% | 82 · -0.16 · -13.2 · 23% | 146 · -0.04 · -5.2 · 27% | 543 · -0.12 · -66.6 · 24% | 859 · -0.12 · -104.9 · 24% | -2.26 | -0.7 | no |
+| shift, then its OB/FVG | H4 leg high | 10 · -0.41 · -4.1 · 20% | 6 · +1.11 · +6.7 · 17% | 21 · +0.55 · +11.6 · 24% | 70 · -0.02 · -1.1 · 20% | 107 · +0.12 · +13.1 · 21% | +0.46 | +2.1 | no |
+| shift, then its OB/FVG | fixed 3R | 10 · +0.01 · +0.1 · 30% | 8 · +0.18 · +1.5 · 38% | 23 · +0.26 · +5.9 · 35% | 84 · -0.10 · -8.4 · 25% | 125 · -0.01 · -1.0 · 28% | -0.05 | +0.8 | no |
+| M15 block inside zone | H4 leg high | 21 · -0.36 · -7.6 · 10% | 22 · -0.32 · -7.1 · 14% | 37 · +0.70 · +25.9 · 19% | 126 · -0.39 · -49.3 · 9% | 206 · -0.18 · -38.1 · 11% | -0.96 | -0.5 | no |
+| M15 block inside zone | fixed 3R | 23 · -0.05 · -1.1 · 26% | 23 · -0.33 · -7.7 · 17% | 38 · +0.12 · +4.6 · 32% | 138 · -0.27 · -36.6 · 20% | 222 · -0.18 · -40.8 · 23% | -1.79 | -0.9 | no |
+
+Primary (limit at the zone, H4-leg target): 722 · -0.03 · -19.1 · 18%; before 2024 290 · -0.01 · -3.7 · 17%; from 2024 432 · -0.04 · -15.3 · 19%; 427 of 722 trades are setups the v74 lead did not contain. Luck check of the v74 lead (+0.06R on 281): 10.4% of random subsets do as well. **Lead 1 FAILS.**
+
+### Lead 2: shift entry, H4-leg target, D1 agrees + weekly not against - on M5 instead of M15
+
+| Version | main | fresh | other | new 15 | all | t | z |
+|---|---|---|---|---|---|---|---|
+| M5 shift, leg target, all | 27 · -0.75 · -20.3 · 4% | 32 · -0.11 · -3.7 · 12% | 76 · +0.13 · +9.6 · 14% | 219 · +0.02 · +3.9 · 15% | 354 · -0.03 · -10.5 · 14% | -0.19 | +1.6 |
+| **M5 shift, leg target, D1 + weekly not against (test)** | 10 · -0.33 · -3.3 · 10% | 8 · -1.00 · -8.0 · 0% | 26 · +0.36 · +9.3 · 12% | 89 · +0.20 · +17.8 · 16% | 133 · +0.12 · +15.8 · 14% | +0.42 | +0.9 |
+
+Test before 2024 70 · +0.02 · +1.5 · 14%; from 2024 63 · +0.23 · +14.3 · 13%. Luck check of the v74 lead (+0.20R on 68): 20.8% of random subsets do as well. **Lead 2 FAILS.**
