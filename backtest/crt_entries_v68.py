@@ -273,10 +273,12 @@ def _cell(g):
     return f"{len(g)} · {g['R'].mean():+.2f} · {g['R'].sum():+.1f} · {(g['R'] > 0).mean() * 100:.0f}%" if len(g) else "0"
 
 
-def _z(g):
+def _z(g, col="win"):
+    """Wins (R > 0, the spec v62 measure; a time stop in profit counts) - or target reached (col='hit') - vs chance."""
     p = g["chance"].to_numpy(float)
     v = (p * (1 - p)).sum()
-    return (g["hit"].astype(float).sum() - p.sum()) / np.sqrt(v) if v > 0 else np.nan
+    x = (g["R"] > 0) if col == "win" else g["hit"].astype(bool)
+    return (x.astype(float).sum() - p.sum()) / np.sqrt(v) if v > 0 else np.nan
 
 
 def report() -> int:
@@ -284,6 +286,8 @@ def report() -> int:
     d = pd.concat([pd.read_csv(OUT / f"v68_{p}.csv") for p in ps if (OUT / f"v68_{p}.csv").exists()], ignore_index=True)
     f = pd.concat([pd.read_csv(OUT / f"v68f_{p}.csv") for p in ps if (OUT / f"v68f_{p}.csv").exists()], ignore_index=True)
     setmap = {p: s for s, ps_ in SETS.items() for p in ps_}
+    f["pair_stage"] = f["pair"].astype(bool)            # the funnel's 'pair' column was overwritten by the pair-rule stage
+    f["pair"] = f["sid"].str.split("-").str[0]
     for g, col in ((d, "t_dec"), (f, "t")):
         g["set"] = g["pair"].map(setmap)
         g["year"] = pd.to_datetime(g[col], unit="ns", utc=True).dt.year
@@ -295,7 +299,7 @@ def report() -> int:
          "option after each rule, in order:", "",
          "| Stage | Main | Fresh | Other | All |", "|---|---|---|---|---|"]
     stages = [("valid CRT sweeps", None), ("a CISD or MSS trigger in time", "live_trigger")] + \
-        [(n, n) for n in FUNNEL]
+        [(n, "pair_stage" if n == "pair" else n) for n in FUNNEL]
     label = {"option_1to3": "an entry option with 1:3 or more", "session": "+ London / New York session",
              "direction": "+ D1 trend or HTF-backed", "weekly": "+ not against the weekly structure",
              "monthly": "+ not against a monthly CRT", "fvg": "+ an FVG in the entry move",
@@ -306,11 +310,29 @@ def report() -> int:
             g = f if s is None else f[f["set"] == s]
             cells.append(f"{len(g):,}" if col is None else f"{g[col].mean() * 100:.0f}%")
         L.append(f"| {label.get(nm, nm)} | " + " | ".join(cells) + " |")
+    # what the setups removed by each rule would have made with the live CISD trigger (limit at the FVG, else market)
+    L += ["", "What the setups each rule removes would have made, traded with the live CISD trigger (limit at the latest "
+          "FVG of the move when there is one, else market at the close), by the first rule they fail:", "",
+          "| First rule failed | Main | Fresh | Other | All |", "|---|---|---|---|---|"]
+    c0 = d[d["model"] == "cisd"].sort_values(["entry"]).drop_duplicates(["sid", "etf"], keep="last")
+    c0 = c0.sort_values("t_dec").drop_duplicates("sid")
+    first = np.select([~c0["session_ok"].astype(bool), ~c0["direction_ok"].astype(bool), ~c0["weekly_ok"].astype(bool),
+                       ~c0["monthly_ok"].astype(bool), ~c0["has_fvg"].astype(bool), c0["cost"] > 0.30,
+                       c0["pair"] == "GBPAUD"],
+                      ["session", "D1 trend / HTF-backed", "weekly structure", "monthly CRT", "FVG in the entry move",
+                       "spread over 30%", "GBP/AUD"], "passes every rule")
+    c0 = c0.assign(first=first)
+    for nm in ("session", "D1 trend / HTF-backed", "weekly structure", "monthly CRT", "FVG in the entry move",
+               "spread over 30%", "GBP/AUD", "passes every rule"):
+        g = c0[c0["first"] == nm]
+        L.append(f"| {nm} | " + " | ".join(_cell(g[g["set"] == s]) for s in SETS) + f" | {_cell(g)} |")
     ok = d["session_ok"] & d["direction_ok"] & d["weekly_ok"] & d["monthly_ok"] & (d["cost"] <= 0.30) & \
         (d["pair"] != "GBPAUD")
     g0 = d[ok].sort_values("t_dec").drop_duplicates(["sid", "model", "entry"])
     L += ["", "## 2. The models on the setups the live rules miss (no live order), all live rules except the FVG one",
           "", "Works = average R > 0 on all three sets and both halves, 20+ trades a set, targets above chance (z >= 2).",
+          "z = wins (R > 0) vs chance, as in spec v62 (a time stop in profit counts; the far CRT targets are rarely "
+          "reached inside the time stop, so target-only z is negative for every model, the live trigger included).",
           "", "| Model | Entry | Main | Fresh | Other | Before 2024 | From 2024 | z | Works |",
           "|---|---|---|---|---|---|---|---|---|"]
     works = []

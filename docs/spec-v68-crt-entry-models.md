@@ -59,3 +59,23 @@ targets reached above chance (z >= 2, pooled). Such a model is **added** to the 
 when the live triggers give no order (Ore's standing instruction: put live what works, labelled with its evidence).
 **Second question - is it better than the live trigger on the setups where both fire?** Reported, not acted on alone.
 Everything with trades, win rate, average and total R, worst losing run.
+
+## Results (run 1 Dec 2026; `backtest/crt_entries_v68.py PAIR` then no args, report `backtest/reports/crt_entries_v68.md`)
+**Where setups are lost.** 12,965 valid CRT sweeps (9 markets, Nov 2021 - Nov 2026). A live CISD or MSS trigger
+fires in time on **97%** of them; an option with 1:3 exists on 88%. The **rules** then remove most: London/NY session
+-> 50%, D1 trend or HTF-backed -> 39%, weekly structure -> 23%, monthly CRT -> 21%, FVG in the entry move -> 17%,
+spread cap -> 17%, GBP/AUD -> **15% get a live order**. So the trigger is not what misses setups; the rules are.
+**Those removed setups lose** (traded with the live CISD trigger): session -0.10R (2,669), D1 trend -0.11R (608),
+weekly -0.11R (710), FVG -0.14R (339); small exceptions: monthly CRT +0.02R (88), GBP/AUD +0.16R (67).
+**New entry models on the missed setups** (all live rules except the FVG one, so they could only add trades the live
+rules don't take): **none works** - every model is negative on at least two sets and from 2024: CISD -0.10 to -0.31R,
+loose CISD -0.20 to -0.28R, iFVG market -0.06 to -0.28R, engulfing, pin bar, MSS all negative; Silver Bullet +0.32R on
+the other pairs but -0.22 / -0.18R main / fresh; Unicorn and OTE 4-21 trades a set.
+**Same models on the setups the live rules do take** (context, not acted on): limit entries +0.10 to +0.21R
+(iFVG limit +0.17R / 379, engulfing limit +0.21R / 232, loose CISD limit +0.16R / 347, Unicorn +0.11R / 223, Silver
+Bullet +0.12R / 235) vs the standardized CISD limit +0.10R; market entries about 0 (as v63). These use one fixed stop
+and target, not the live ranked option (+0.46R on the replay), so they are not a like-for-like replacement test.
+Report fix before reading results: the funnel's last stage overwrote the pair column (pair taken from the setup id),
+and "target reached vs chance" is negative for every model (far CRT targets, 5-candle time stop), so z uses wins
+(R > 0) vs chance as in spec v62; both shown. Neither changes any trade.
+**Verdict: no model is added. The setups the scanner skips are skipped by rules that each removed losing trades.**
