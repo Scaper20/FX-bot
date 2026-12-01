@@ -83,3 +83,8 @@ version that produces trades it was not picked from, plus a luck check:
   trades is what a random subset gives 1 time in 10). Other entries -0.18R to +0.12R, none on every set.
 - Lead 2 on M5: 133 trades +0.12R (main -0.33R on 10, fresh -1.00R on 8, other +0.36R, new 15 +0.20R; t +0.42);
   luck check 20.8%. Not live.
+Check after the examples (not pre-registered, `backtest/check_v74_target_first.py`): 561 of 2,121 v74 zone + leg
+trades (26%) filled after price had already reached the target (the order stays live until the next H4 break, and an
+unfixed H4 high can extend without one); those lost -0.28R a trade vs -0.09R for the rest. Lead 1: 178 of 722, -0.04R
+vs -0.02R. Cancelling them would not make either positive. Example charts: `backtest/chart_v74.py` ->
+`docs/v74_examples/`.

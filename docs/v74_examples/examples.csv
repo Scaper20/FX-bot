@@ -1,0 +1,9 @@
+lead,pair,dir,zone,fill,entry,stop,target,rr,R,result
+"Lead 1: order-block zones only, limit at the H1 zone, H4-leg target",USDCHF,buy,OB,2026-06-26 14:00,0.80687,0.8061400000000001,0.81065,5.18,4.13,target
+"Lead 1: order-block zones only, limit at the H1 zone, H4-leg target",EURUSD,buy,OB,2025-06-22 21:00,1.14613,1.14525,1.16311,19.3,17.22,target
+"Lead 1: order-block zones only, limit at the H1 zone, H4-leg target",EURCAD,buy,OB,2026-05-13 06:45,1.60619,1.60461,1.61513,5.66,-1.0,stop
+"Lead 1: order-block zones only, limit at the H1 zone, H4-leg target",XAGUSD,buy,OB,2025-12-29 14:30,71.999,71.378,75.121,5.03,-1.0,stop
+"Lead 2: M5 shift entry, H4-leg target, daily agrees + weekly not against",CADJPY,sell,FVG,2025-01-28 09:10,108.19,108.33,107.080002,7.93,7.93,target
+"Lead 2: M5 shift entry, H4-leg target, daily agrees + weekly not against",GBPNZD,buy,OB,2025-04-02 12:50,2.2518,2.2496,2.2848,15.0,12.8,target
+"Lead 2: M5 shift entry, H4-leg target, daily agrees + weekly not against",EURNZD,buy,OB,2025-07-11 01:35,1.93685,1.93541,1.95864,15.13,-1.0,stop
+"Lead 2: M5 shift entry, H4-leg target, daily agrees + weekly not against",CADJPY,sell,FVG,2025-08-18 07:55,106.845,106.929,106.227,7.36,-1.0,stop
