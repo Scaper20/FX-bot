@@ -1,0 +1,42 @@
+# Spec v72: return to the order block that started the leg (the block swept liquidity first)
+
+Pre-registered 1 Dec 2026, before any result was looked at. Source: Ore's two charts after v71 (TradingView M30 with
+the position tool and his MT5 M30 with the trade: sell limit 1.09136, stop 1.09273, target 1.08577, closed at about
+1.08587). v71 tested the wrong reading (a new sweep on the way back up). Ore's entry was at the order block where the
+leg STARTED, and that block had swept an earlier high.
+
+## Ore's trade, read from the M15 candles (EUR/USD, GMT+0)
+- 30 Nov 04:45: M15 swing high 1.09252 (liquidity).
+- 30 Nov 09:00: up-close candle 1.09143-1.09251 = the order block; the next candle (09:15) made 1.09255 and swept
+  1.09252 by 0.3 pips.
+- 30 Nov 09:45: candle closed at 1.09015, below the 08:00 swing low (1.09108) = the break; the leg ran to 1.08643
+  (30 Nov 17:00).
+- 1 Dec 08:00: the rally reached the block's low (1.09144): sell limit filled. High afterwards 1.09259 (stop not hit),
+  target reached 15:00 (low 1.08527).
+
+## Rule (sell; buy is the mirror), M15
+1. **Top**: an M15 5-candle swing high (two lower highs each side).
+2. **Liquidity swept**: the top is above an earlier M15 5-candle swing high from the previous 40 candles, and nothing
+   between that swing and the top went above it (the top is the first to take it).
+3. **Order block**: the up-close run that made the top (`engine.structure.cisd_level` run: the last up-close candle at
+   or before the top, back to the first of its run, at most 10 candles). Zone = lowest low of the run to the top's high.
+4. **Break**: within 20 candles after the top, an M15 candle closes below the latest 5-candle swing low confirmed before
+   the top. The order is placed at that close.
+5. **Order**: sell limit at the zone's low (near edge); stop = the top + 2 spreads. Valid 5 days; only the first return
+   to the zone counts.
+6. **At the fill**: target L = the lowest price between the top and the fill candle (candles already closed). Trade
+   only if the leg (top - L) is at least 1.0 x H4 ATR(14) and the reward is at least 3 x the risk; otherwise the block
+   is used up and nothing is traded. Hold up to 3 days, then close at market.
+Scored on 1-minute candles (5-minute for the 15 Twelve Data pairs) with the spread on entry and exit.
+
+## Variants (one change at a time; leads only)
+no sweep required (measures the sweep); M30 instead of M15; entry at the zone middle; fixed 3R target; leg >= 2 ATR;
+valid 2 days; a bearish FVG between the top and the break required; 3-candle swings; D1 trend agrees; H4 trend agrees
+(external structure, close); target L minus 0.1 H4 ATR (just beyond the low, like Ore's 1.08577).
+
+## Markets, sets, judging, code checks
+Same as v71: main GBP/USD + gold, fresh EUR/USD + silver, other 5 live pairs, new 15; trades from 2022. Works only if
+average R after spread > 0 on every set and both halves (before 2024 / from 2024), >= 30 main trades, pooled t >= 2.5,
+wins above chance z >= 2. If it works it goes live, labelled with its evidence; a passing variant is a lead only.
+Code checks: unit tests on Ore's real candles (finds his trade at his levels, mirrored buy, no-trade cases, no
+look-ahead), an independent audit of 100 trades with a cut-after-the-decision look-ahead check, corrupted-row check.
