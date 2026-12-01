@@ -77,7 +77,16 @@ def setups(F: pd.DataFrame, H4: pd.DataFrame, sp: float, p: dict, d: int):
             continue
         if p["fvg"] and not any(h[x + 2] < l[x] for x in range(top, j - 1)):
             continue
-        e = zlo if p["entry"] == "near" else (zlo + zhi) / 2
+        gap = (np.nan, np.nan, -1)
+        if p["entry"].startswith("fvg"):                       # v72c: untouched bearish gaps formed top..order candle
+            gaps = [(float(h[x + 2]), float(l[x]), x) for x in range(top, jo - 1)
+                    if h[x + 2] < l[x] and (x + 3 > jo or h[x + 3:jo + 1].max() < h[x + 2])]
+            if not gaps:
+                continue
+            gap = gaps[-1] if p["entry"] == "fvg_last" else gaps[0]
+            e = (gap[0] + gap[1]) / 2 if p["entry"] == "fvg_mid" else gap[0]
+        else:
+            e = zlo if p["entry"] == "near" else (zlo + zhi) / 2
         if c[jo] >= e:
             continue
         stop = zhi + 2 * sp
@@ -104,7 +113,8 @@ def setups(F: pd.DataFrame, H4: pd.DataFrame, sp: float, p: dict, d: int):
         yield {"dir": d, "t_top": int(mo[top]), "t_zone": int(mo[first]), "t_break": int(mo[j]),
                "t_order": int(mc[jo]), "t_fill": int(mo[f]), "t_fill_end": int(mc[f]), "t_low": int(mo[lx]),
                "zone_lo": sg * zlo, "zone_hi": sg * zhi, "swing_low": sg * lvl, "entry": sg * e, "stop": sg * stop,
-               "L": sg * L, "tgt": sg * tgt, "rr": rr, "atr4": float(atr4[i4])}
+               "L": sg * L, "tgt": sg * tgt, "rr": rr, "atr4": float(atr4[i4]),
+               **({"gap_lo": sg * gap[0], "gap_hi": sg * gap[1], "t_gap": int(mo[gap[2]])} if gap[2] >= 0 else {})}
 
 
 def load_pair(pair):
@@ -115,7 +125,11 @@ def load_pair(pair):
     return sp, m1, F
 
 
-def run_pair(pair: str) -> pd.DataFrame:
+VARIANTS_C = {"fvg near edge (v72c)": {"entry": "fvg"}, "fvg middle": {"entry": "fvg_mid"},
+              "last fvg near edge": {"entry": "fvg_last"}, "fvg + D1 trend": {"entry": "fvg", "trend": "D1"}}
+
+
+def run_pair(pair: str, variants: dict | None = None, tag: str = "v72") -> pd.DataFrame:
     from backtest.advanced import Outcome
     from backtest.ob_v21 import trend_lookup
     sp, m1, F = load_pair(pair)
@@ -124,7 +138,7 @@ def run_pair(pair: str) -> pd.DataFrame:
     oc.hold = pd.Timedelta(HOLD).value
     t22 = pd.Timestamp("2022-01-01", tz="UTC").value
     rows = []
-    for vname, ch in VARIANTS.items():
+    for vname, ch in (variants or VARIANTS).items():
         p = {**BASE, **ch}
         for d in (-1, 1):
             for x in setups(F[p["tf"]], F["H4"], sp, p, d):
@@ -138,13 +152,13 @@ def run_pair(pair: str) -> pd.DataFrame:
                              "hit": res["hit_T2"], "chance": res["p_T2"], "spread": sp})
     out = pd.DataFrame(rows)
     OUT.mkdir(exist_ok=True)
-    out.to_csv(OUT / f"v72_{pair}.csv", index=False)
+    out.to_csv(OUT / f"{tag}_{pair}.csv", index=False)
     print(pair, len(out), int((out["variant"] == "base").sum()) if len(out) else 0, flush=True)
     return out
 
 
 # -------------------------------------------------------------------- audit
-def _check(r, F, H4, m1, sp):
+def _check(r, F, H4, m1, sp, p=None):
     """Re-derive one base trade from the raw M15 candles with separate code. Returns a list of problems."""
     pr = []
     d = int(r["dir"])
@@ -178,7 +192,19 @@ def _check(r, F, H4, m1, sp):
     if jo != max(j, top + 2) or hi[top + 1:jo + 1].max() >= hi[top]:
         pr.append("order time")
     e = g(r["entry"])
-    if abs(e - g(r["zone_lo"])) > 1e-9 or abs(g(r["stop"]) - (hi[top] + 2 * sp)) > 1e-9:
+    p = p or BASE
+    if p["entry"] == "fvg":                                   # v72c: first untouched bearish gap, top .. order candle
+        first_gap = None
+        for x in range(top, jo - 1):
+            if lo[x] > hi[x + 2] and (x + 3 > jo or max(hi[x + 3:jo + 1]) < hi[x + 2]):
+                first_gap = x
+                break
+        if first_gap is None or t[first_gap] != r["t_gap"] or abs(hi[first_gap + 2] - g(r["gap_lo"])) > 1e-9 \
+                or abs(lo[first_gap] - g(r["gap_hi"])) > 1e-9 or abs(e - hi[first_gap + 2]) > 1e-9:
+            pr.append("gap / entry")
+        if abs(g(r["stop"]) - (hi[top] + 2 * sp)) > 1e-9:
+            pr.append("stop")
+    elif abs(e - g(r["zone_lo"])) > 1e-9 or abs(g(r["stop"]) - (hi[top] + 2 * sp)) > 1e-9:
         pr.append("entry/stop")
     if not (hi[fx] >= e and hi[jo + 1:fx].max(initial=-np.inf) < e and t[fx] - (t[jo] + pd.Timedelta("15min").value)
             < pd.Timedelta("5D").value):
@@ -198,16 +224,17 @@ def _check(r, F, H4, m1, sp):
     Fx = F[pd.DatetimeIndex(F["close_time_utc"]) <= cut]
     H4x = H4[pd.DatetimeIndex(H4["close_time_utc"]) <= cut]
     if not any(y["t_fill"] == r["t_fill"] and abs(y["entry"] - r["entry"]) < 1e-9 and abs(y["stop"] - r["stop"]) < 1e-9
-               and abs(y["tgt"] - r["tgt"]) < 1e-9 for y in setups(Fx, H4x, sp, BASE, d)):
+               and abs(y["tgt"] - r["tgt"]) < 1e-9 for y in setups(Fx, H4x, sp, p, d)):
         pr.append("look-ahead")
     return pr
 
 
-def audit(n_trades: int = 100, seed: int = 5, corrupt: int = 0) -> pd.DataFrame:
+def audit(n_trades: int = 100, seed: int = 5, corrupt: int = 0, tag: str = "v72", variant: str = "base",
+          p=None) -> pd.DataFrame:
     allp = list(sum(ORIGINAL.values(), ())) + list(NEW)
-    dd = pd.concat([pd.read_csv(OUT / f"v72_{p}.csv") for p in allp if (OUT / f"v72_{p}.csv").exists()],
+    dd = pd.concat([pd.read_csv(OUT / f"{tag}_{x}.csv") for x in allp if (OUT / f"{tag}_{x}.csv").exists()],
                    ignore_index=True)
-    pick = dd[dd["variant"] == "base"].sample(n_trades, random_state=seed).copy()
+    pick = dd[dd["variant"] == variant].sample(n_trades, random_state=seed).copy()
     if corrupt:
         rng = np.random.default_rng(seed)
         for i, ix in enumerate(rng.choice(pick.index, corrupt, replace=False)):
@@ -219,12 +246,12 @@ def audit(n_trades: int = 100, seed: int = 5, corrupt: int = 0) -> pd.DataFrame:
         sp, m1, F = load_pair(pair)
         for _, r in gp.iterrows():
             try:
-                pr = ", ".join(_check(r, F["M15"], F["H4"], m1, sp))
+                pr = ", ".join(_check(r, F["M15"], F["H4"], m1, sp, p))
             except (ValueError, IndexError) as e:
                 pr = f"check failed ({type(e).__name__})"
             out.append({"pair": pair, "t_fill": r["t_fill"], "dir": r["dir"], "problems": pr})
     res = pd.DataFrame(out)
-    res.to_csv(OUT / ("v72_audit_corrupt.csv" if corrupt else "v72_audit.csv"), index=False)
+    res.to_csv(OUT / (f"{tag}_audit_corrupt.csv" if corrupt else f"{tag}_audit.csv"), index=False)
     return res
 
 
@@ -279,13 +306,22 @@ def report() -> int:
 
 
 if __name__ == "__main__":
-    if len(sys.argv) > 1 and sys.argv[1] == "audit":
+    if len(sys.argv) > 1 and sys.argv[1] == "audit-fvg":
+        kw = {"tag": "v72c", "variant": "fvg near edge (v72c)", "p": {**BASE, "entry": "fvg"}}
+        r = audit(**kw)
+        print((r["problems"] != "").sum(), "of", len(r), "FVG trades with problems")
+        print(r[r["problems"] != ""].to_string())
+        rc = audit(corrupt=16, **kw)
+        print("corrupted rows flagged:", (rc["problems"] != "").sum(), "of 100 checked (16 corrupted)")
+    elif len(sys.argv) > 1 and sys.argv[1] == "audit":
         r = audit()
         print((r["problems"] != "").sum(), "of", len(r), "trades with problems")
         print(r[r["problems"] != ""].to_string())
         rc = audit(corrupt=16)
         print("corrupted rows flagged:", (rc["problems"] != "").sum(), "of 100 checked (16 corrupted)")
         print(rc[rc["problems"] != ""]["problems"].value_counts().to_string())
+    elif len(sys.argv) > 2 and sys.argv[2] == "fvg":
+        run_pair(sys.argv[1], VARIANTS_C, "v72c")
     elif len(sys.argv) > 1:
         run_pair(sys.argv[1])
     else:
@@ -334,6 +370,52 @@ def report_b() -> int:
     for p_ in allp:
         L.append(f"| {p_} | {setof.get(p_, 'new')} | {_cell(prim[prim['pair'] == p_]['R'])} |")
     txt = REPORT.read_text().split("\n## v72b")[0].rstrip("\n") + "\n" + "\n".join(L) + "\n"
+    REPORT.write_text(txt)
+    print("\n".join(L))
+    return 0
+
+
+# -------------------------------------------------------------------- v72c / v72d: FVG entry (+ daily trend + sessions)
+def report_c() -> int:
+    allp = list(sum(ORIGINAL.values(), ())) + list(NEW)
+    d = pd.concat([pd.read_csv(OUT / f"v72c_{p}.csv") for p in allp if (OUT / f"v72c_{p}.csv").exists()],
+                  ignore_index=True)
+    ob = pd.concat([pd.read_csv(OUT / f"v72_{p}.csv") for p in allp if (OUT / f"v72_{p}.csv").exists()],
+                   ignore_index=True)
+    setof = {p: s for s, ps in ORIGINAL.items() for p in ps}
+    for x in (d, ob):
+        x["year"] = pd.to_datetime(x["t_fill"], unit="ns", utc=True).dt.year
+        x["set"] = x["pair"].map(setof).fillna("new")
+        x["fill_sess"] = x["t_fill"].map(in_session)
+        x["top_sess"] = x["t_top"].map(in_session)
+    V = lambda v: d[d["variant"] == v]  # noqa: E731
+    prim_c = V("fvg near edge (v72c)")
+    prim_d = V("fvg + D1 trend")[V("fvg + D1 trend")["fill_sess"]]
+    rows = {"order block entry (v72, reference)": ob[ob["variant"] == "base"],
+            "**FVG near edge (v72c)**": prim_c, "FVG middle": V("fvg middle"), "last FVG near edge": V("last fvg near edge"),
+            "FVG + London/NY only": prim_c[prim_c["fill_sess"]], "FVG + D1 trend only": V("fvg + D1 trend"),
+            "**FVG + D1 trend + London/NY (v72d)**": prim_d,
+            "FVG + D1 trend + London/NY, block also in London/NY": prim_d[prim_d["top_sess"]]}
+    L = ["", "## v72c / v72d: fair value gap entry (Ore's request)", "",
+         "Pre-registered addendum in `docs/spec-v72-leg-origin-ob.md`. Same setups as v72; entry = sell limit at the "
+         "near edge of the first untouched bearish M15 FVG of the leg (formed by the order time). Sessions = the live "
+         "London/NY rule at the fill; D1 = live D1 external trend at the order time.", "",
+         "| Version | main | fresh | other | new 15 | all | t | z |", "|---|---|---|---|---|---|---|---|"]
+    for name, g in rows.items():
+        sv = {s: g[g["set"] == s]["R"] for s in ("main", "fresh", "other", "new")}
+        L.append(f"| {name} | " + " | ".join(_cell(sv[s]) for s in ("main", "fresh", "other", "new")) +
+                 f" | {_cell(g['R'])} | {_t(g['R']):+.2f} | {_z(g):+.1f} |")
+    for name, g in (("v72c (FVG near edge)", prim_c), ("v72d (FVG + D1 trend + London/NY)", prim_d)):
+        ok, _, h1, h2 = verdict(g)
+        L += ["", f"**{name} {'WORKS' if ok else 'FAILS'}.** Before 2024 {_cell(h1)}; from 2024 {_cell(h2)}; average "
+              f"reward:risk {g['rr'].mean():.1f}; target hit {g['hit'].mean() * 100:.1f}% vs chance "
+              f"{g['chance'].mean() * 100:.1f}%.", "", "| Year | Trades · avg R · total · win |", "|---|---|"]
+        for y, gy in g.groupby("year"):
+            L.append(f"| {y} | {_cell(gy['R'])} |")
+        L += ["", "| Market | Set | Trades · avg R · total · win |", "|---|---|---|"]
+        for p_ in allp:
+            L.append(f"| {p_} | {setof.get(p_, 'new')} | {_cell(g[g['pair'] == p_]['R'])} |")
+    txt = REPORT.read_text().split("\n## v72c")[0].rstrip("\n") + "\n" + "\n".join(L) + "\n"
     REPORT.write_text(txt)
     print("\n".join(L))
     return 0

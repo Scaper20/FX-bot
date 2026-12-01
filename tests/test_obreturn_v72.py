@@ -68,3 +68,28 @@ def test_no_look_ahead(data):
     b = ore(setups(M15[pd.DatetimeIndex(M15["close_time_utc"]) <= cut],
                    H4[pd.DatetimeIndex(H4["close_time_utc"]) <= cut], SP, BASE, -1))
     assert len(b) == 1 and all(b[0][k] == pytest.approx(a[k]) for k in ("entry", "stop", "tgt", "t_fill"))
+
+
+def test_fvg_entry_on_ores_trade(data):
+    M15, H4 = data
+    x = ore(setups(M15, H4, SP, {**BASE, "entry": "fvg"}, -1))[0]
+    assert x["t_gap"] == T("2026-11-30 09:15") and x["gap_lo"] == pytest.approx(1.09157)
+    assert x["gap_hi"] == pytest.approx(1.09192) and x["entry"] == pytest.approx(1.09157)
+    assert x["t_fill"] == T("2026-12-01 08:15") and x["stop"] == pytest.approx(1.09275)
+    assert x["rr"] == pytest.approx(0.00514 / 0.00118, rel=1e-3)
+    m = ore(setups(M15, H4, SP, {**BASE, "entry": "fvg_mid"}, -1))[0]
+    assert m["entry"] == pytest.approx((1.09157 + 1.09192) / 2)
+    last = ore(setups(M15, H4, SP, {**BASE, "entry": "fvg_last"}, -1))[0]
+    # the 09:30 gap completes at 10:00, after the order (09:45 close): not known yet, so first = last here
+    assert last["t_gap"] == T("2026-11-30 09:15") and last["entry"] == pytest.approx(1.09157)
+    b = ore(setups(mirror(M15), mirror(H4), SP, {**BASE, "entry": "fvg"}, 1))[0]
+    assert b["entry"] == pytest.approx(-1.09157) and b["gap_hi"] == pytest.approx(-1.09192)
+
+
+def test_fvg_entry_needs_a_gap(data):
+    M15, H4 = data
+    M = M15.copy()
+    for hm in ("09:45", "10:00"):                     # fill both gaps: 09:45 high to 1.09195, 10:00 high to 1.09140
+        M.loc[pd.Timestamp(f"2026-11-30 {hm}", tz="UTC"), "high"] = {"09:45": 1.09195, "10:00": 1.09140}[hm]
+    assert ore(setups(M, H4, SP, {**BASE, "entry": "fvg"}, -1)) == []
+    assert len(ore(setups(M, H4, SP, BASE, -1))) == 1     # the block entry is unaffected
