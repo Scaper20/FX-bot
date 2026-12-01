@@ -53,3 +53,13 @@ the target is reached 16.4% vs 17.6% chance. Before spread (main + fresh, same t
 the spread decides the sign. The swept-liquidity condition helps a little (no-sweep version -0.12R on 22,194 trades).
 No variant meets every test; best: M30 (-0.07R overall, main +0.02R, fresh -0.14R), target just beyond L (main +0.03R,
 fresh -0.11R). Much better than v71 (-0.39R) but no edge. Not live.
+
+## Addendum v72b (pre-registered 1 Dec 2026, before the filtered numbers were computed): daily trend + London/NY
+Ore: "test it with the daily trend and London/NY session only". Applied to the v72 trades already produced:
+- **Primary (v72b):** the "D1 trend agrees" trades (live D1 external trend, close mode, at the order time) whose FILL
+  time is inside London (07:00-16:00 London time) or New York (08:00-17:00 New York time) and not Friday from 15:00
+  New York (the live CRT session rule, `engine.sessions.session_flags` + `friday_late`).
+- Also shown, not judged: session only (base trades), and the primary with the block (the top) also formed in
+  London/NY.
+Same judging as v72 (every set and both halves positive, >= 30 main trades, t >= 2.5, wins z >= 2). If it works it
+goes live labelled with its evidence. The D1-trend rule on its own was already seen (-0.12R), so this test is not blind.
