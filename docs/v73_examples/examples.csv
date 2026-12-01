@@ -1,0 +1,13 @@
+version,pair,dir,pullback,fill,entry,stop,target,rr,R,result
+"Valid pullback: buys into discount, sells into premium (your rule, primary)",XAGUSD,buy,discount,2026-09-03 14:00,65.711,65.357,66.778,3.01,2.75,target
+"Valid pullback: buys into discount, sells into premium (your rule, primary)",EURNZD,buy,discount,2026-09-11 12:00,1.98928,1.98655,2.0043,5.5,4.76,target
+"Valid pullback: buys into discount, sells into premium (your rule, primary)",USDCHF,sell,discount,2025-12-05 13:00,0.80413,0.80547,0.79921,3.67,-1.0,stop
+"Valid pullback: buys into discount, sells into premium (your rule, primary)",GBPUSD,sell,discount,2026-04-30 10:00,1.35207,1.35297,1.34539,7.42,-1.0,stop
+"Inducement pullback: buys stay in premium, sells stay in discount",XAUUSD,buy,premium,2026-06-15 20:00,4313.165,4300.165000000001,4369.485,4.33,4.24,target
+"Inducement pullback: buys stay in premium, sells stay in discount",AUDJPY,buy,premium,2025-04-29 14:00,90.9,90.508,92.221,3.37,3.16,target
+"Inducement pullback: buys stay in premium, sells stay in discount",XAGUSD,sell,premium,2025-06-12 11:00,36.288,36.493,35.44,4.14,-1.0,stop
+"Inducement pullback: buys stay in premium, sells stay in discount",GBPUSD,sell,premium,2025-01-29 19:00,1.24517,1.24651,1.23929,4.39,-1.0,stop
+Version B (inducement pullbacks don't move the protected swing),AUDJPY,sell,older valid HL,2025-09-18 10:00,98.025002,98.171,97.381,4.41,4.41,target
+Version B (inducement pullbacks don't move the protected swing),EURNZD,buy,new valid HL,2025-12-17 01:00,2.02931,2.02587,2.04,3.11,2.73,target
+Version B (inducement pullbacks don't move the protected swing),XAUUSD,sell,new valid HL,2025-05-15 12:00,3180.0,3193.035,3120.205,4.59,-1.0,stop
+Version B (inducement pullbacks don't move the protected swing),EURUSD,buy,older valid HL,2025-05-28 23:00,1.12707,1.12538,1.14185,8.75,-1.0,stop
