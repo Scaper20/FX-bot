@@ -63,3 +63,8 @@ Ore: "test it with the daily trend and London/NY session only". Applied to the v
   London/NY.
 Same judging as v72 (every set and both halves positive, >= 30 main trades, t >= 2.5, wins z >= 2). If it works it
 goes live labelled with its evidence. The D1-trend rule on its own was already seen (-0.12R), so this test is not blind.
+**v72b result (`python -c "from backtest.obreturn_v72 import report_b; report_b()"`, section in
+`backtest/reports/obreturn_v72.md`): FAILS.** D1 trend + London/NY fill: 1,554 trades -0.14R (main -0.14 / fresh
+-0.13 / other -0.16 / new 15 -0.14; before 2024 -0.19, from 2024 -0.10; t -2.9), target 16.2% vs 17.7% chance; worse
+than no filter (-0.08R). Session only -0.08R; D1 trend only -0.12R. With the block also formed in London/NY: 788
+trades -0.10R (main +0.10R on 116, fresh -0.11R, other -0.05R, new 15 -0.17R). Not live.

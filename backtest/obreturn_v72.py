@@ -290,3 +290,50 @@ if __name__ == "__main__":
         run_pair(sys.argv[1])
     else:
         report()
+
+
+# -------------------------------------------------------------------- v72b: daily trend + London/NY session
+def in_session(t_ns) -> bool:
+    """The live CRT session rule: London 07:00-16:00 or New York 08:00-17:00 local time, not Friday from 15:00 NY."""
+    from engine.sessions import friday_late, session_flags
+    t = pd.Timestamp(int(t_ns), tz="UTC")
+    return session_flags(t) != "" and not friday_late(t)
+
+
+def report_b() -> int:
+    allp = list(sum(ORIGINAL.values(), ())) + list(NEW)
+    d = pd.concat([pd.read_csv(OUT / f"v72_{p}.csv") for p in allp if (OUT / f"v72_{p}.csv").exists()],
+                  ignore_index=True)
+    d["year"] = pd.to_datetime(d["t_fill"], unit="ns", utc=True).dt.year
+    setof = {p: s for s, ps in ORIGINAL.items() for p in ps}
+    d["set"] = d["pair"].map(setof).fillna("new")
+    d["fill_sess"] = d["t_fill"].map(in_session)
+    d["top_sess"] = d["t_top"].map(in_session)
+    rows = {"base (no filter)": d[d["variant"] == "base"],
+            "session only": d[(d["variant"] == "base") & d["fill_sess"]],
+            "D1 trend only": d[d["variant"] == "D1 trend agrees"],
+            "**D1 trend + London/NY (v72b)**": d[(d["variant"] == "D1 trend agrees") & d["fill_sess"]],
+            "D1 trend + London/NY, block also formed in London/NY":
+                d[(d["variant"] == "D1 trend agrees") & d["fill_sess"] & d["top_sess"]]}
+    prim = rows["**D1 trend + London/NY (v72b)**"]
+    ok, sets, h1, h2 = verdict(prim)
+    L = ["", "## v72b: daily trend + London/NY session (Ore's request)", "",
+         "Pre-registered addendum in `docs/spec-v72-leg-origin-ob.md`. Fill inside London 07:00-16:00 London time or "
+         "New York 08:00-17:00 New York time, not Friday after 15:00 NY; D1 = live D1 external trend at the order time.",
+         "", "| Filter | main | fresh | other | new 15 | all | t | z |", "|---|---|---|---|---|---|---|---|"]
+    for name, g in rows.items():
+        sv = {s: g[g["set"] == s]["R"] for s in ("main", "fresh", "other", "new")}
+        L.append(f"| {name} | " + " | ".join(_cell(sv[s]) for s in ("main", "fresh", "other", "new")) +
+                 f" | {_cell(g['R'])} | {_t(g['R']):+.2f} | {_z(g):+.1f} |")
+    L += ["", f"Primary: before 2024 {_cell(h1)}; from 2024 {_cell(h2)}; target hit {prim['hit'].mean() * 100:.1f}% vs "
+          f"chance {prim['chance'].mean() * 100:.1f}%. **v72b {'WORKS' if ok else 'FAILS'}.**", "", "By year (primary):", "",
+          "| Year | Trades · avg R · total · win |", "|---|---|"]
+    for y, g in prim.groupby("year"):
+        L.append(f"| {y} | {_cell(g['R'])} |")
+    L += ["", "By market (primary):", "", "| Market | Set | Trades · avg R · total · win |", "|---|---|---|"]
+    for p_ in allp:
+        L.append(f"| {p_} | {setof.get(p_, 'new')} | {_cell(prim[prim['pair'] == p_]['R'])} |")
+    txt = REPORT.read_text().split("\n## v72b")[0].rstrip("\n") + "\n" + "\n".join(L) + "\n"
+    REPORT.write_text(txt)
+    print("\n".join(L))
+    return 0
