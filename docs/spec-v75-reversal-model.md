@@ -47,3 +47,15 @@ look-ahead check; corrupted-row check.
 In a downtrend the engine's range low is the running leg low, so trading below it is the trend continuing, not a
 sweep. The swept level must be a fixed range low: the same range low for at least 3 consecutive level candles (the
 engine fixes a leg low after 2 higher lows). Same for range highs (mirror).
+
+## Results (run 2 Dec 2026; `backtest/reversal_v75.py PAIR` then no args, report `backtest/reports/reversal_v75.md`,
+unit tests `tests/test_reversal_v75.py` + `tests/v75_synth.py`, audit `backtest/out/v75_audit.csv`)
+**Code checks:** 6 unit tests pass; audit 0 problems in 100 random trades, 16 of 16 corrupted rows flagged.
+**The primary FAILS.** H4 level / H1 turn / M15 entry, range target: 361 trades +0.11R (main +0.02R on 32, fresh
+-0.06R on 24, other +0.54R on 79, new 15 -0.01R on 226; before 2024 +0.06R, from 2024 +0.15R; t +0.85); target hit
+11.7% vs 13.0% chance; without the 5 biggest winners -0.04R. Every other H4 version -0.04R to +0.15R, none passes;
+the H1 level / M15 version loses in every form (-0.10R to -0.20R, 811-2,692 trades).
+**Lead (found after seeing the results, not a rule):** the H4 version against the daily trend - a true reversal of the
+daily direction - 199 trades +0.37R (main +0.47R on 19, fresh -0.31R on 14, other +0.87R on 45, new 15 +0.25R on 121;
+both halves +0.36R / +0.39R; t 1.90); with the daily trend 162 trades -0.22R. The M15 version shows the same order
+(against -0.06R vs with -0.23R) but both negative. Not live.
