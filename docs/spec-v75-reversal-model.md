@@ -75,3 +75,9 @@ new 15 -0.22R on 40; before 2024 -0.12R, from 2024 -0.05R; t -0.46). With the da
 trades -0.16R. **Design flaw in my test, noted after the run:** 0 of 58 trades reached the target - the far side of a
 daily range is usually more than the 5-day hold away, so every trade ended on time. The test could not show the rule's
 intended win; a fair version needs a hold long enough for daily targets (to be pre-registered if Ore wants it).
+
+## Addendum v75c (pre-registered 2 Dec 2026, before running): the same daily test with a long enough hold
+Ore chose to re-test v75b without the 5-day cap. Identical to v75b (D1 level / H4 turn / H1 entry, range target, no
+reaction filter, primary = against the daily trend, same judging) except the hold: up to 28 calendar days (about 20
+trading days) before closing at market. Same orders as v75b; only the exit changes. Ore also chose to add the H4
+version (against the daily trend) to the scanner as watch only, whatever this shows.

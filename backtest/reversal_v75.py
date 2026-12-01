@@ -124,13 +124,13 @@ def setups(L: pd.DataFrame, T: pd.DataFrame, E: pd.DataFrame, sp: float, d: int,
 
 
 # -------------------------------------------------------------------- run
-def run_pair(pair: str, versions=("A", "B"), reacts=REACTS, tag="v75"):
+def run_pair(pair: str, versions=("A", "B"), reacts=REACTS, tag="v75", hold=HOLD):
     from backtest.advanced import Outcome
     from backtest.ob_v21 import trend_lookup
     sp, m1, F = load(pair)
     d1 = trend_lookup(F["D1"])
     oc = Outcome(m1, sp, "H1")
-    oc.hold = pd.Timedelta(HOLD).value
+    oc.hold = pd.Timedelta(hold).value
     t22 = pd.Timestamp("2022-01-01", tz="UTC").value
     rows = []
     for ver in versions:
@@ -296,10 +296,10 @@ def report() -> int:
     return 0
 
 
-def report_b() -> int:
+def report_b(tag: str = "b") -> int:
     allp = list(sum(ORIGINAL.values(), ())) + list(NEW)
-    d = pd.concat([pd.read_csv(OUT / f"v75b_{p}.csv") for p in allp
-                   if (OUT / f"v75b_{p}.csv").exists() and (OUT / f"v75b_{p}.csv").stat().st_size > 1],
+    d = pd.concat([pd.read_csv(OUT / f"v75{tag}_{p}.csv") for p in allp
+                   if (OUT / f"v75{tag}_{p}.csv").exists() and (OUT / f"v75{tag}_{p}.csv").stat().st_size > 1],
                   ignore_index=True)                               # a market with no trades writes an empty file
     setof = {p: s for s, ps in ORIGINAL.items() for p in ps}
     d["year"] = pd.to_datetime(d["t_order"], unit="ns", utc=True).dt.year
@@ -307,7 +307,8 @@ def report_b() -> int:
     d = d[d["target_type"] == "range"]
     rows = {"**against the daily trend (primary)**": d[d["d1"] == -1], "with the daily trend": d[d["d1"] == 1],
             "all D1/H4 reversals": d}
-    L = ["", "## v75b: fair test one timeframe up (D1 level, H4 turn, H1 entry)", "",
+    L = ["", f"## v75{tag}: fair test one timeframe up (D1 level, H4 turn, H1 entry)"
+         + (", hold up to 28 days" if tag == "c" else ", hold 5 days"), "",
          "Pre-registered addendum in `docs/spec-v75-reversal-model.md`.", "",
          "| Trades | main | fresh | other | new 15 | all | t | z |", "|---|---|---|---|---|---|---|---|"]
     for name, g in rows.items():
@@ -321,8 +322,10 @@ def report_b() -> int:
               and _z(p) >= 2)
     L += ["", f"Primary: before 2024 {_cell(h1)}; from 2024 {_cell(h2)}; target hit {p['hit'].mean() * 100:.1f}% vs chance "
           f"{p['chance'].mean() * 100:.1f}%; without the 5 biggest winners {_cell(p.sort_values('R').iloc[:-5]['R'])}. "
-          f"**v75b {'HOLDS' if ok else 'FAILS'}.**"]
-    txt = REPORT.read_text().split("\n## v75b")[0].rstrip("\n") + "\n" + "\n".join(L) + "\n"
+          f"**v75{tag} {'HOLDS' if ok else 'FAILS'}.**"]
+    keep = REPORT.read_text().split(f"\n## v75{tag}")[0].rstrip("\n")
+    rest = REPORT.read_text().split(f"\n## v75{tag}")[1].split("\n## ", 1) if f"\n## v75{tag}" in REPORT.read_text() else []
+    txt = keep + "\n" + "\n".join(L) + "\n" + ("\n## " + rest[1] if len(rest) > 1 else "")
     REPORT.write_text(txt)
     print("\n".join(L))
     return 0
@@ -336,10 +339,11 @@ if __name__ == "__main__":
         rc = audit(corrupt=16)
         print("corrupted rows flagged:", (rc["problems"] != "").sum(), "of 100 checked (16 corrupted)")
         print(rc[rc["problems"] != ""]["problems"].value_counts().to_string())
-    elif len(sys.argv) > 2 and sys.argv[2] == "b":
-        run_pair(sys.argv[1], versions=("C",), reacts=("none",), tag="v75b")
-    elif len(sys.argv) > 1 and sys.argv[1] == "b":
-        report_b()
+    elif len(sys.argv) > 2 and sys.argv[2] in ("b", "c"):
+        run_pair(sys.argv[1], versions=("C",), reacts=("none",), tag="v75" + sys.argv[2],
+                 hold=HOLD if sys.argv[2] == "b" else "28D")
+    elif len(sys.argv) > 1 and sys.argv[1] in ("b", "c"):
+        report_b(sys.argv[1])
     elif len(sys.argv) > 1:
         run_pair(sys.argv[1])
     else:
