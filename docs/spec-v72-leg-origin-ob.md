@@ -68,3 +68,17 @@ goes live labelled with its evidence. The D1-trend rule on its own was already s
 -0.13 / other -0.16 / new 15 -0.14; before 2024 -0.19, from 2024 -0.10; t -2.9), target 16.2% vs 17.7% chance; worse
 than no filter (-0.08R). Session only -0.08R; D1 trend only -0.12R. With the block also formed in London/NY: 788
 trades -0.10R (main +0.10R on 116, fresh -0.11R, other -0.05R, new 15 -0.17R). Not live.
+
+## Addendum v72c (pre-registered 1 Dec 2026, before any FVG result was computed): fair value gap entry
+Ore: "test it with fair value gap entry rather than the OB entry. Then also a variation with the daily trend and
+sessions." Everything as v72 (top that swept liquidity, block, break, stop = top + 2 spreads, first return within 5
+days, target = leg low at the fill, leg >= 1 H4 ATR, >= 3R, 3-day hold) except the entry:
+- **FVG** = a bearish M15 fair value gap in the leg: candles x, x+1, x+2 with high[x+2] < low[x], x at or after the
+  top, x+2 at or before the order candle; untouched up to the order time (no later high reaching its low edge).
+- **Primary (v72c):** the first such gap after the top (nearest the block); sell limit at its near edge (the gap's
+  low, first touched on the way back up). No gap -> no trade.
+- Variants: gap middle (consequent encroachment); the last gap of the leg (nearest the price) at its near edge.
+- **Primary with daily trend + sessions (v72d):** the v72c trades with the live D1 trend agreeing at the order time
+  and the fill inside London/NY (the v72b rule). Also shown: the block formed in London/NY too.
+Judging as v72 (every set and both halves positive, >= 30 main trades, t >= 2.5, wins z >= 2). Ore's trade with this
+entry: gap 1.09157-1.09192, sell limit 1.09157, fills 1 Dec 08:15, about 4.4R. Unit tests + audit as v72.
