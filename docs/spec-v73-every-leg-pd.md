@@ -52,3 +52,12 @@ Unit tests on hand-built candles (a discount and a premium pullback in one trend
 target, fill, B keeping the valid HL after a premium pullback, mirrored sell); look-ahead test (same setups when all
 candles after the decision are removed); independent audit of 100 random trades from the raw candles; corrupted-row
 check.
+
+## Amendment (1 Dec 2026, after a trade-count check on GBP/USD, before any trade result was read)
+As first written, B measured each pullback against the range from the last VALID higher low to the high being broken.
+In a long trend that range grows without limit: on GBP/USD H1 the 2022 downtrend's protected high was never retaken,
+so B stayed bearish for years (12 bullish breaks in 5 years, 1 trade). B now measures each pullback against its own
+leg (the swing that launched the leg -> the high being broken), exactly like A; Ore's rule still decides the protected
+low (a premium pullback does not move it) and therefore the MSS (only a close beyond the last valid swing). GBP/USD H1
+then has 304 bullish BOS (152 moved the protected low, 152 kept it) and 92 MSS each way vs 234 in the engine structure.
+No average R, win rate or target hit had been looked at.

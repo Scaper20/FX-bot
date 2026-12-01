@@ -35,14 +35,16 @@ def bull_arrays(F: pd.DataFrame, d: int):
 def structure_pd(o, h, l, c, warmup: int = 20):
     """Version B structure (Ore's premium/discount rule): engine.smc_structure.external_structure (close mode) with one
     change - on a BOS, the new higher low becomes the protected low only if it went below the equilibrium (50%) of the
-    range from the current protected low to the high being broken; otherwise (premium pullback = inducement) the old
-    protected low stays. Mirror rule for bearish legs. Events carry 'valid_new' (protected moved)."""
+    leg it pulled back from (the low that launched that leg -> the high being broken, as in version A); otherwise
+    (premium pullback = inducement) the old protected low stays, so only a close below the last valid higher low is an
+    MSS. Mirror rule for bearish legs. Events carry 'valid_new' (protected moved) and 'ref' (the leg's low)."""
     from engine.smc_structure import CONFIRM
     n = len(c)
     if n <= warmup + 2:
         return []
     hi, lo = int(np.argmax(h[:warmup])), int(np.argmin(l[:warmup]))
     trend, hi_fixed, lo_fixed, events = 0, True, True, []
+    leg_lo, leg_hi = None, None                              # the swing that launched the last bull / bear leg
     for j in range(warmup, n):
         if trend >= 0 and not hi_fixed:
             if h[j] >= h[hi]:
@@ -58,25 +60,27 @@ def structure_pd(o, h, l, c, warmup: int = 20):
         bear_break = lo_fixed and c[j] < l[lo] and lo != j
         if bull_break and not bear_break:
             kind = "MSS" if trend == -1 else "BOS"
-            prot = int(hi + np.argmin(l[hi:j + 1]))
-            moved = True
+            cand = int(hi + np.argmin(l[hi:j + 1]))
+            ref, moved, prot = leg_lo if leg_lo is not None else lo, True, cand
             if trend == -1:
-                prot = lo if l[lo] <= l[prot] else prot
-            elif trend == 1 and not l[prot] < (l[lo] + h[hi]) / 2:
+                prot = cand = lo if l[lo] <= l[cand] else cand
+            elif trend == 1 and not l[cand] < (l[ref] + h[hi]) / 2:
                 prot, moved = lo, False                       # premium pullback: keep the valid higher low
             events.append({"kind": kind, "dir": 1, "j": j, "broken": hi, "protected": prot, "level": float(h[hi]),
-                           "valid_new": moved})
+                           "valid_new": moved, "ref": ref})
+            leg_lo = cand
             trend, lo, lo_fixed, hi, hi_fixed = 1, prot, True, j, False
         elif bear_break and not bull_break:
             kind = "MSS" if trend == 1 else "BOS"
-            prot = int(lo + np.argmax(h[lo:j + 1]))
-            moved = True
+            cand = int(lo + np.argmax(h[lo:j + 1]))
+            ref, moved, prot = leg_hi if leg_hi is not None else hi, True, cand
             if trend == 1:
-                prot = hi if h[hi] >= h[prot] else prot
-            elif trend == -1 and not h[prot] > (h[hi] + l[lo]) / 2:
-                prot, moved = hi, False                       # premium (for sells: discount) pullback: keep it
+                prot = cand = hi if h[hi] >= h[cand] else cand
+            elif trend == -1 and not h[cand] > (h[ref] + l[lo]) / 2:
+                prot, moved = hi, False                       # discount pullback in a downtrend: keep the lower high
             events.append({"kind": kind, "dir": -1, "j": j, "broken": lo, "protected": prot, "level": float(l[lo]),
-                           "valid_new": moved})
+                           "valid_new": moved, "ref": ref})
+            leg_hi = cand
             trend, hi, hi_fixed, lo, lo_fixed = -1, prot, True, j, False
     return events
 
@@ -104,10 +108,9 @@ def legs_b(o, h, l, c):
     for i, e in enumerate(ev):
         if e["dir"] != 1 or e["kind"] != "BOS":
             continue
-        prev = ev[i - 1]
         nxt = ev[i + 1]["j"] if i + 1 < len(ev) else None
-        yield {"j": e["j"], "prot": e["protected"], "broken": e["broken"], "prev_prot": prev["protected"],
-               "eq": (l[prev["protected"]] + h[e["broken"]]) / 2, "valid_new": e["valid_new"], "next_j": nxt}
+        yield {"j": e["j"], "prot": e["protected"], "broken": e["broken"], "prev_prot": e["ref"],
+               "eq": (l[e["ref"]] + h[e["broken"]]) / 2, "valid_new": e["valid_new"], "next_j": nxt}
 
 
 def order(o, h, l, c, to, tc, zone_at, j, nxt, sp):
