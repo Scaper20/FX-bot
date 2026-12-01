@@ -42,3 +42,8 @@ Unit tests on hand-built candles (sweep of the H4 range low, close through the l
 target; no setup when an H4 candle closes below the range low first; no setup without the close through; mirrored
 sell; no look-ahead). Independent audit of 100 random trades from the raw candles with a cut-after-the-decision
 look-ahead check; corrupted-row check.
+
+## Clarification (2 Dec 2026, while coding, before any result)
+In a downtrend the engine's range low is the running leg low, so trading below it is the trend continuing, not a
+sweep. The swept level must be a fixed range low: the same range low for at least 3 consecutive level candles (the
+engine fixes a leg low after 2 higher lows). Same for range highs (mirror).
