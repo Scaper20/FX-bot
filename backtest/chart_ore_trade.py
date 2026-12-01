@@ -108,3 +108,38 @@ hit_s = after[after.h >= stop].index.min()
 hit_t = after[after.l <= L].index.min()
 print(f"OB {ob_lo:.5f}-{ob_hi:.5f} entry {entry:.5f} stop {stop:.5f} target {L:.5f} risk {risk*1e4:.1f} pips "
       f"rr {rr:.2f}; filled {filled}; stop hit {hit_s}; target hit {hit_t}")
+
+# ---------- M15, the corrected reading (spec v72): the block that started the leg had swept an earlier high ----------
+m = M15.loc[T("2026-11-30 03:00"):T("2026-12-01 16:00")]
+fig, ax = plt.subplots(figsize=(15, 6.5), dpi=110)
+candles(ax, m, 0.7)
+gi = lambda s: m.index.get_loc(T(s))  # noqa: E731
+liq, ob_t, top_t, brk = gi("2026-11-30 04:45"), gi("2026-11-30 09:00"), gi("2026-11-30 09:15"), gi("2026-11-30 09:45")
+fill, tgt_t, sl_t = gi("2026-12-01 08:00"), gi("2026-12-01 15:00"), gi("2026-11-30 08:00")
+E2, S2, L2 = 1.09143, 1.09255 + 2 * 0.0001, 1.08643
+ax.hlines(1.09252, liq, top_t + 1, color="#0F1B2D", lw=1, ls=":")
+ax.text(liq - 3, 1.09275, "04:45 high 1.09252 (liquidity)", fontsize=8)
+ax.add_patch(plt.Rectangle((ob_t - 0.5, E2), tgt_t - ob_t + 1, 1.09255 - E2, color="#D99A1E", alpha=0.18))
+ax.text(ob_t - 10, 1.0935, "order block: 09:00 up candle 1.09143-1.09251;\n09:15 made 1.09255 and swept 1.09252",
+        fontsize=8, color="#8a5d00")
+ax.hlines(1.09108, sl_t, brk + 2, color="#0F1B2D", lw=0.8, ls="--")
+ax.annotate("09:45 closes 1.09015, below the\n08:00 swing low 1.09108 (break)", (brk, 1.09015), (brk + 3, 1.0893),
+            fontsize=8, arrowprops=dict(arrowstyle="->", lw=0.8))
+for y, s, col in ((E2, f"E {E2:.5f} sell limit at the block's low (yours 1.09136)", "#0F1B2D"),
+                  (S2, f"S {S2:.5f} (yours 1.09273)", "#C8473B"), (L2, f"T {L2:.5f} leg low (yours 1.08577)", "#0B7A5A")):
+    ax.hlines(y, fill - 2, tgt_t + 1, color=col, lw=1)
+    ax.text(tgt_t + 1.5, y, s, fontsize=8, va="center", color=col)
+ax.hlines(L2, gi("2026-11-30 17:00"), fill - 2, color="#0B7A5A", lw=0.8, ls="--")
+ax.annotate("1 Dec 08:00 first return\nto the block: filled", (fill, 1.09144), (fill - 14, 1.0937), fontsize=8,
+            arrowprops=dict(arrowstyle="->", lw=0.8))
+ax.annotate("high 1.09259, stop not hit", (gi("2026-12-01 10:30"), 1.09259), (gi("2026-12-01 10:30") - 6, 1.0940),
+            fontsize=8, arrowprops=dict(arrowstyle="->", lw=0.8))
+ax.annotate("15:00 low 1.08527: target", (tgt_t, 1.08527), (tgt_t - 12, 1.0852), fontsize=8,
+            arrowprops=dict(arrowstyle="->", lw=0.8))
+xt(ax, m, 8, "%d %b\n%H:%M")
+ax.set_ylim(1.0848, 1.0944)
+ax.set_title("EUR/USD M15 (GMT+0), your actual entry: sell the return to the block that swept liquidity and started "
+             f"the leg ({(E2 - L2) / (S2 - E2):.1f}R before spread)")
+fig.tight_layout()
+fig.savefig(D / "3_m15_origin_block.png")
+plt.close(fig)
