@@ -298,8 +298,9 @@ def report() -> int:
 
 def report_b() -> int:
     allp = list(sum(ORIGINAL.values(), ())) + list(NEW)
-    d = pd.concat([pd.read_csv(OUT / f"v75b_{p}.csv") for p in allp if (OUT / f"v75b_{p}.csv").exists()],
-                  ignore_index=True)
+    d = pd.concat([pd.read_csv(OUT / f"v75b_{p}.csv") for p in allp
+                   if (OUT / f"v75b_{p}.csv").exists() and (OUT / f"v75b_{p}.csv").stat().st_size > 1],
+                  ignore_index=True)                               # a market with no trades writes an empty file
     setof = {p: s for s, ps in ORIGINAL.items() for p in ps}
     d["year"] = pd.to_datetime(d["t_order"], unit="ns", utc=True).dt.year
     d["set"] = d["pair"].map(setof).fillna("new")

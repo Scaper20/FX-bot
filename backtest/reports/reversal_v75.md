@@ -63,3 +63,15 @@ By market (primary):
 | CADJPY | new | 9 · +0.60 · +5.4 · 22% |
 | CADCHF | new | 12 · -0.54 · -6.5 · 17% |
 | AUDCAD | new | 14 · +0.95 · +13.3 · 43% |
+
+## v75b: fair test one timeframe up (D1 level, H4 turn, H1 entry)
+
+Pre-registered addendum in `docs/spec-v75-reversal-model.md`.
+
+| Trades | main | fresh | other | new 15 | all | t | z |
+|---|---|---|---|---|---|---|---|
+| **against the daily trend (primary)** | 5 · +0.52 · +2.6 · 40% | 3 · -1.00 · -3.0 · 0% | 10 · +0.40 · +4.0 · 50% | 40 · -0.22 · -8.8 · 30% | 58 · -0.09 · -5.2 · 33% | -0.46 | +5.2 |
+| with the daily trend | 1 · +1.20 · +1.2 · 100% | 2 · +0.87 · +1.7 · 100% | 5 · -0.85 · -4.3 · 0% | 17 · -0.41 · -7.0 · 24% | 25 · -0.33 · -8.4 · 28% | -1.49 | +2.9 |
+| all D1/H4 reversals | 6 · +0.63 · +3.8 · 50% | 5 · -0.25 · -1.3 · 40% | 15 · -0.02 · -0.3 · 33% | 57 · -0.28 · -15.9 · 28% | 83 · -0.16 · -13.6 · 31% | -1.06 | +5.9 |
+
+Primary: before 2024 35 · -0.12 · -4.0 · 34%; from 2024 23 · -0.05 · -1.2 · 30%; target hit 0.0% vs chance 11.5%; without the 5 biggest winners 53 · -0.43 · -22.8 · 26%. **v75b FAILS.**

@@ -69,3 +69,9 @@ the other way). These are new trades: the lead was found on H4/H1/M15. D1 range 
 average R after spread > 0 on every market set that has at least 10 trades and in both halves (before 2024 / from 2024),
 pooled t >= 2.0, wins above chance z >= 2. Shown too, not judged: all D1/H4 trades and those with the daily trend.
 If it holds, the H4 version against the daily trend goes to Ore as a candidate strategy (watch only first).
+**v75b result (`python -m backtest.reversal_v75 PAIR b`, report `... b`; every one of the 172 order rows audited, 0
+problems): FAILS.** Against the daily trend 58 trades -0.09R (main +0.52R on 5, fresh -1.00R on 3, other +0.40R on 10,
+new 15 -0.22R on 40; before 2024 -0.12R, from 2024 -0.05R; t -0.46). With the daily trend 25 trades -0.33R; all 83
+trades -0.16R. **Design flaw in my test, noted after the run:** 0 of 58 trades reached the target - the far side of a
+daily range is usually more than the 5-day hold away, so every trade ended on time. The test could not show the rule's
+intended win; a fair version needs a hold long enough for daily targets (to be pre-registered if Ore wants it).
