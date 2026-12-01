@@ -1,4 +1,4 @@
-"""Draw how the live scanner finds a CRT CISD trigger on real placed trades (engine functions). python backtest/chart_cisd.py docs/cisd_examples
+"""Draw how the live scanner finds a CRT CISD trigger on real placed trades (engine functions). python backtest/chart_cisd.py docs/cisd_examples"""
 import sys
 from pathlib import Path
 
