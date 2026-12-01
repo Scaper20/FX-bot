@@ -63,3 +63,16 @@ both agree -0.11R, D1 against -0.20R (slightly better with direction, still nega
 Leads only (after seeing the results): H1 order-block zones +0.06R (281) vs FVG zones -0.17R (1,840) with the zone limit
 and H4-leg target; M15 shift + H4-leg target with D1 + weekly not against +0.20R on 68 trades (main 10 trades all lost).
 Not live.
+
+## Addendum v74b (pre-registered 1 Dec 2026, before running): testing the two leads
+Ore: "test them". Both leads were found after seeing v74, so re-reading the same trades proves nothing. Each gets a
+version that produces trades it was not picked from, plus a luck check:
+- **Lead 1 (order-block zones):** zones = Ore's H1 blocks only; FVGs are never considered, so the nearest zone below
+  the inducement is the nearest block (new setups wherever an FVG used to be chosen first). All three entries x two
+  targets. Primary: limit at the zone, H4-leg target.
+- **Lead 2 (M15 shift + leg target, D1 agrees + weekly not against):** the same rule with the shift on **M5** instead
+  of M15 (valid 48 M5 candles = 4 hours; swing look-back 180 M5 candles = 15 hours, same clock time as M15).
+- **Luck check:** for each lead, how often a random subset of the v74 trades of the same size (same entry/target) has
+  an average at least as good (10,000 draws).
+- **A lead holds** only if its new version meets the v74 rule (every set and both halves positive, >= 30 main trades,
+  pooled t >= 2.5, wins z >= 2) and the luck check is below 5%. Holding = goes live, labelled with its evidence.
