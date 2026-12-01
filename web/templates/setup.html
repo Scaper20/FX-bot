@@ -7,9 +7,12 @@
     {% set sid = strategy_of(card) %}
     <h1 style="font-size:28px">{{ card.pair }}{{ watch_pill(card.pair) }} {{ dir_pill(card.direction) }} <span class="pill strat">{{ strategies[sid].name }}</span>
       <span class="pill">{{ card.range_tf ~ ' CRT' if sid == 'crt' else strategies[sid].long }}</span>
-      {% if card.recommended %}<span class="pill rec">matches {{ strategies[sid].rules_word }}</span>{% else %}<span class="pill warn">a rule is not met</span>{% endif %}</h1>
+      {% if card.recommended %}<span class="pill rec">matches {{ strategies[sid].rules_word }}</span>{% else %}<span class="pill warn">watch only</span>{% endif %}</h1>
     <span class="muted small">Logged {{ loc(row.first_seen) }} · engine {{ row.engine }}</span>
   </div>
+  {% if not card.recommended %}{% set top = card.options[0] if card.options else none %}
+  <p class="note small"><b>Watch only.</b> Skipped by {{ 'the rule' if top and top.rules_failed and top.rules_failed | length == 1 else 'the rules' }}{% if top and top.rules_failed %}: <b>{{ top.rules_failed | join(', ') }}</b>{% endif %}. The scanner doesn't recommend or email it. In the 2021-26 test, setups the rules skip lost on average (-0.10 to -0.14R a trade with the live trigger, spec v68). It's shown so you can follow it and judge it yourself; if you review it, My test counts your call like any other.</p>
+  {% endif %}
   {% if watch_pairs.get(card.pair) %}<p class="note small"><b>⚠ Watch {{ pair_name(card.pair) }} closely.</b> {{ watch_pairs[card.pair] }}</p>{% endif %}
   {% if card.smc %}
   <p class="note small"><b>{{ strategies[sid].long }}.</b> {{ strategies[sid].evidence }} <a href="{{ url_for('strategy') }}#{{ sid }}">Rules</a> · <a href="{{ url_for('performance') }}#{{ sid }}">live results</a></p>

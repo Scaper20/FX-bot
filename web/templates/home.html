@@ -48,10 +48,9 @@
 {% endfor %}
 
 {% if d.other %}
-<details class="card flat">
-  <summary>{{ d.other | length }} actionable setup(s) filtered out by the rules (session, daily direction, weekly structure, monthly CRT, FVG, spread, paused strategy)</summary>
-  {% for item in d.other %}{{ summary_card(item) }}{% endfor %}
-</details>
+<h2 style="margin-top:22px">Watch only: skipped by the rules ({{ d.other | length }})</h2>
+<p class="muted small">Setups that are still actionable but fail a rule (session, daily direction, weekly structure, monthly CRT, FVG, spread, pair, paused strategy). Not recommended and not emailed: in the 2021-26 test the setups each rule skips lost on average (spec v68). Each card says which rule skipped it. Shown so you can follow them and use your judgment; My test measures your Takes either way, and Performance shows how they do.</p>
+{% for item in d.other %}{{ summary_card(item) }}{% endfor %}
 {% endif %}
 
 {% if not strat or strat == 'crt' %}

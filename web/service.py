@@ -500,13 +500,15 @@ def performance(store, source: str = "live", strategy: str | None = None) -> dic
     latest = {}
     for r in store.list_reviews():
         latest[r["setup_id"]] = r                     # reviews come oldest first: keep the latest
-    groups = {"system": [], "take": [], "skip": [], "unsure": [], "not_reviewed": []}
+    groups = {"system": [], "watch": [], "take": [], "skip": [], "unsure": [], "not_reviewed": []}
     by_reason = {}
     actual = []
     for row in rows:
         best_op, best_st = _option_outcome(row, None)
         if row.get("recommended") and best_op:
             groups["system"].append((best_op, best_st))
+        elif best_op:                                 # watch only: skipped by the rules, tracked all the same
+            groups["watch"].append((best_op, best_st))
         rv = latest.get(row["id"])
         if rv is None:
             if best_op:

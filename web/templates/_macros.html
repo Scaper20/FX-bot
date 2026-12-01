@@ -41,7 +41,7 @@
     <div class="setup-title">{{ card.pair }}{{ watch_pill(card.pair) }} {{ dir_pill(card.direction) }}
       {% set sid = strategy_of(card) %}<span class="pill strat">{{ strategies[sid].name }}</span>
       {% if sid == 'crt' %}<span class="pill">{{ card.range_tf }} range</span>{% else %}<span class="pill">{{ strategies[sid].long }}</span>{% endif %}
-      {% if card.recommended %}<span class="pill rec">matches {{ strategies[sid].rules_word }}</span>{% else %}<span class="pill warn">a rule is not met</span>{% endif %}
+      {% if card.recommended %}<span class="pill rec">matches {{ strategies[sid].rules_word }}</span>{% else %}<span class="pill warn">watch only{% if op.rules_failed %} · skipped: {{ op.rules_failed | join(', ') }}{% endif %}</span>{% endif %}
       {% if prop_plan.on %}{% if sid in prop_plan.strategies %}<span class="pill ok">in your prop plan</span>{% else %}<span class="pill">not in your prop plan</span>{% endif %}{% endif %}</div>
     <div class="muted small">first seen {{ loc(row.first_seen) }} · trigger {{ loc(op.decision_time) }}</div>
   </div>

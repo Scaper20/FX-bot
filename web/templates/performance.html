@@ -8,7 +8,7 @@
   <div class="tablewrap"><table class="rtable">
     <thead><tr><th>Group</th><th class="num">Setups</th><th class="num">Finished trades</th><th class="num">Win rate</th><th class="num">Chance win rate</th><th class="num">Avg R</th><th class="num">Chance avg R</th><th class="num">Edge</th><th class="num">z</th><th class="num">Total R</th></tr></thead>
     <tbody>
-    {% for key, label in [('take','Your Takes'), ('skip','Your Skips'), ('unsure','Unsure'), ('system','All setups matching the rules'), ('not_reviewed','Not reviewed yet')] %}
+    {% for key, label in [('take','Your Takes'), ('skip','Your Skips'), ('unsure','Unsure'), ('system','All setups matching the rules'), ('watch','Watch only (skipped by the rules)'), ('not_reviewed','Not reviewed yet')] %}
       {% set s = G[key] %}
       <tr><td class="full" data-label="Group"><b>{{ label }}</b></td><td class="num" data-label="Setups">{{ s.setups }}</td><td class="num" data-label="Finished trades">{{ s.trades }}</td>
         <td class="num" data-label="Win rate">{{ pct(s.win_rate) if s.trades else '—' }}</td><td class="num" data-label="Chance win rate">{{ pct(s.chance_win_rate) if s.trades else '—' }}</td>
