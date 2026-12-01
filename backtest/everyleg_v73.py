@@ -170,9 +170,12 @@ def _px(x, to, tc, sg):
 def bos_stats(F: pd.DataFrame, d: int):
     """Every BOS: premium/discount pullback and whether its HL low is traded through within 20 / 50 candles."""
     o, h, l, c, to, _ = bull_arrays(F, d)
+    pc = np.r_[c[0], c[:-1]]
+    atr = pd.Series(np.maximum.reduce([h - l, np.abs(h - pc), np.abs(l - pc)])).rolling(14).mean().to_numpy()
     for g in legs(o, h, l, c):
         j, hl = g["j"], l[g["prot"]]
-        row = {"dir": d, "t_bos": int(to[g["j"]]), "pd": "discount" if g["disc"] else "premium"}
+        row = {"dir": d, "t_bos": int(to[g["j"]]), "pd": "discount" if g["disc"] else "premium",
+               "dist_atr": (c[j] - hl) / atr[j] if atr[j] > 0 else np.nan}
         for k in SWEEP_N:
             seg = l[j + 1:j + 1 + k]
             row[f"swept{k}"] = bool(len(seg) == k and seg.min() < hl) if len(seg) == k else np.nan
@@ -231,7 +234,8 @@ def _check(r, F, m1, sp):
     if abs(Lo[hl] - Lo[br:j + 1].min()) > 1e-9 or abs(g(r["hl"]) - Lo[hl]) > 1e-9:
         pr.append("HL")
     eq = (Lo[pl] + H[br]) / 2
-    if abs(g(r["eq"]) - eq) > 1e-9 or (r["pd"] == "discount") != (Lo[hl] < eq) or not pl < br:
+    if abs(g(r["eq"]) - eq) > 1e-9 or (r["pd"] == "discount") != (Lo[hl] < eq) or not pl <= br:
+        # pl == br happens when one big candle made the previous leg's low and the broken high (same-candle leg)
         pr.append("premium/discount")
     # Ore's block: 2-candle (up candle then a down close below its open) or 3-candle, containing the HL candle
     if not (z <= hl <= z + 2 and abs(g(r["entry"]) - H[z]) < 1e-9):
@@ -292,6 +296,11 @@ def verdict(g):
     return bool(ok), sets, h1, h2
 
 
+def _same(g):
+    """Legs where the HL, the broken high or the previous leg's low are on the same candle (one big candle)."""
+    return (g["t_hl"] == g["t_broken"]) | (g["t_hl"] == g["t_prev_low"]) | (g["t_prev_low"] == g["t_broken"])
+
+
 def report() -> int:
     allp = list(sum(ORIGINAL.values(), ())) + list(NEW)
     d = pd.concat([pd.read_csv(OUT / f"v73_{p}.csv") for p in allp if (OUT / f"v73_{p}.csv").exists()],
@@ -306,6 +315,8 @@ def report() -> int:
     rows = {"A-all H1 (every BOS)": A("H1"), "**A-discount H1 (primary)**": A("H1")[A("H1")["pd"] == "discount"],
             "A-premium H1 (inducement)": A("H1")[A("H1")["pd"] == "premium"],
             "B H1 (premium = inducement)": d[(d["version"] == "B") & (d["tf"] == "H1")],
+            "A-discount H1 without same-candle legs (check)": A("H1")[(A("H1")["pd"] == "discount") & ~_same(A("H1"))],
+            "A-premium H1 without same-candle legs (check)": A("H1")[(A("H1")["pd"] == "premium") & ~_same(A("H1"))],
             "A-all H4": A("H4"), "A-discount H4": A("H4")[A("H4")["pd"] == "discount"],
             "A-premium H4": A("H4")[A("H4")["pd"] == "premium"], "B H4": d[(d["version"] == "B") & (d["tf"] == "H4")]}
     L = ["# Spec v73: a setup on every leg of the trend; premium/discount pullbacks", "",
@@ -334,6 +345,18 @@ def report() -> int:
         for pdv in ("discount", "premium"):
             g = b[(b["tf"] == tf) & (b["pd"] == pdv)]
             L.append(f"| {tf} | {pdv} | {len(g)} | {g['swept20'].mean() * 100:.0f}% | {g['swept50'].mean() * 100:.0f}% |")
+    L += ["", "Check added after seeing the table above (not pre-registered): a premium HL sits closer to price, so it is "
+          "hit more often for that reason alone. Same comparison within bands of distance from the BOS close to the "
+          "HL, in ATR(14) of that timeframe (swept within 20 candles):", "",
+          "| TF | distance | discount: BOS · swept | premium: BOS · swept |", "|---|---|---|---|"]
+    bands = [(0, 1), (1, 2), (2, 3), (3, 5), (5, 99)]
+    for tf in ("H1", "H4"):
+        for a_, b_ in bands:
+            cells = []
+            for pdv in ("discount", "premium"):
+                g = b[(b["tf"] == tf) & (b["pd"] == pdv) & (b["dist_atr"] >= a_) & (b["dist_atr"] < b_)]
+                cells.append(f"{len(g)} · {g['swept20'].mean() * 100:.0f}%" if len(g) else "0")
+            L.append(f"| {tf} | {a_}-{b_ if b_ < 99 else '+'} ATR | {cells[0]} | {cells[1]} |")
     L += ["", "By year (primary):", "", "| Year | Trades · avg R · total · win |", "|---|---|"]
     for y, gy in prim.groupby("year"):
         L.append(f"| {y} | {_cell(gy['R'])} |")
