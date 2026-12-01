@@ -35,3 +35,18 @@ the live choice on the same cards.
 ## Use
 Passes are put live (Ore's standing instruction 30 Nov 2026), labelled with their evidence. Part A is reported either
 way.
+
+## Results (run 1 Dec 2026; `backtest/crt_c2_v66.py PAIR` then no args, report `backtest/reports/crt_c2_v66.md`)
+**Part A: Ore is right.** All 408 placed replay entries (100%) and 99% of 39,897 backtest options sit inside C2's
+range; no entry was ever beyond the sweep extreme. It follows from the rules: the trigger move starts at the sweep
+extreme (C2's high or low) and C2 closes back inside C1's body, so the FVG / order block of that move lies between
+the two. By entry: order-block middles (E5) sit mostly in C2's sweep wick beyond C1 (66% replay / 61% backtest), FVG
+edges (E2) mostly in C2's body (54% / 49%), market entries (E1) in C2's body (backtest 94%). CISD and MSS alike.
+**Part B: the zone does not decide the result.** Replay: sweep wick +0.47R (154), body +0.50R (120), rest of C2
++0.43R (134). Backtest (setup once): wick +0.11R (320), body -0.02R (686), rest +0.13R (418). No filter passes
+(F1 keeps everything; F2-F4 fail the v60 rule on both). Post-hoc lead only: entries in the third of C2 farthest from
+the sweep extreme did best on both (replay +0.93R over 38, backtest +0.16R over 6,674 options); not pre-registered,
+would need its own test.
+**Part C: limits at C2 levels lose to the live choice.** On the same cards: C2's 50% +0.01R (180 filled) vs live
++0.47R; C2's close -0.05R (186) vs +0.58R; C1's swept side +0.02R (197) vs +0.42R. None passes.
+**Verdict: nothing goes live.** CRT has no breaker entry in the scanner, so BB was not part of the test.
