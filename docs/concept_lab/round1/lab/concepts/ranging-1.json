@@ -1,0 +1,15 @@
+{
+  "concept": "ranging",
+  "example": "ranging-1",
+  "note": "",
+  "pair": "EUR/USD",
+  "reasons": [
+    "It's ranging",
+    "Spot on"
+  ],
+  "saved_at": "2026-12-01T22:04:17.440Z",
+  "shapes": [],
+  "span": "22 May – 20 Jul 2026",
+  "tf": "D1",
+  "verdict": "right"
+}

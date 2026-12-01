@@ -1,0 +1,27 @@
+{
+  "concept": "order_block",
+  "example": "order_block-2",
+  "note": "",
+  "pair": "EUR/USD",
+  "reasons": [],
+  "saved_at": "2026-12-01T21:53:21.834Z",
+  "shapes": [
+    {
+      "c": "bull",
+      "k": "box",
+      "p": [
+        [
+          29.752771618625275,
+          1.0531723307397958
+        ],
+        [
+          53.06097560975609,
+          1.0510444082908161
+        ]
+      ]
+    }
+  ],
+  "span": "24 Jan – 29 Jan 2025",
+  "tf": "H1",
+  "verdict": "right"
+}

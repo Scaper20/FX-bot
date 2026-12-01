@@ -1,0 +1,57 @@
+{
+  "concept": "liquidity",
+  "example": "liquidity-2",
+  "note": "also, trendline liqudity could be important, because when trading reversals, build up of trendline liquidty on the other side could help because we could be in the trade that takes out those liquidity",
+  "pair": "EUR/USD",
+  "reasons": [],
+  "saved_at": "2026-12-01T21:44:13.961Z",
+  "shapes": [
+    {
+      "c": "bull",
+      "k": "hline",
+      "p": [
+        [
+          54.59977827050998,
+          1.1672020547193878
+        ]
+      ]
+    },
+    {
+      "c": "bull",
+      "k": "hline",
+      "p": [
+        [
+          77.88137472283815,
+          1.1739491485969389
+        ]
+      ]
+    },
+    {
+      "c": "bull",
+      "k": "hline",
+      "p": [
+        [
+          15.353658536585366,
+          1.1758416261479592
+        ]
+      ]
+    },
+    {
+      "c": "bull",
+      "k": "line",
+      "p": [
+        [
+          42.40465631929047,
+          1.175512499617347
+        ],
+        [
+          66.12971175166298,
+          1.1673254771683674
+        ]
+      ]
+    }
+  ],
+  "span": "30 Dec 2025 – 07 Jan 2026",
+  "tf": "H1",
+  "verdict": "partly"
+}

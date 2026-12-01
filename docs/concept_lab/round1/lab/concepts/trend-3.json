@@ -1,0 +1,27 @@
+{
+  "concept": "trend",
+  "example": "trend-3",
+  "note": "uptrend",
+  "pair": "GBP/USD",
+  "reasons": [],
+  "saved_at": "2026-12-01T22:08:29.300Z",
+  "shapes": [
+    {
+      "c": "bull",
+      "k": "line",
+      "p": [
+        [
+          101.00776053215078,
+          1.232247224107143
+        ],
+        [
+          106.06319290465632,
+          1.232247224107143
+        ]
+      ]
+    }
+  ],
+  "span": "19 Sep 2024 – 05 Feb 2025",
+  "tf": "D1",
+  "verdict": "partly"
+}

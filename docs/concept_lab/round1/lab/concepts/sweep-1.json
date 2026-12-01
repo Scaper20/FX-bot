@@ -1,0 +1,23 @@
+{
+  "concept": "sweep",
+  "example": "sweep-1",
+  "note": "",
+  "pair": "GBP/USD",
+  "reasons": [],
+  "saved_at": "2026-12-01T21:46:58.405Z",
+  "shapes": [
+    {
+      "c": "bull",
+      "k": "hline",
+      "p": [
+        [
+          0.4878048780487805,
+          1.343936400637755
+        ]
+      ]
+    }
+  ],
+  "span": "16 Dec – 22 Dec 2025",
+  "tf": "H1",
+  "verdict": "partly"
+}

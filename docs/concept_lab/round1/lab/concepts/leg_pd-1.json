@@ -1,0 +1,29 @@
+{
+  "concept": "leg_pd",
+  "example": "leg_pd-1",
+  "note": "",
+  "pair": "EUR/USD",
+  "reasons": [
+    "Leg starts in the wrong place"
+  ],
+  "saved_at": "2026-12-01T21:35:13.151Z",
+  "shapes": [
+    {
+      "c": "bull",
+      "k": "box",
+      "p": [
+        [
+          86.40687361419069,
+          1.124525406122449
+        ],
+        [
+          93.39135254988913,
+          1.1072048510204082
+        ]
+      ]
+    }
+  ],
+  "span": "22 Apr – 12 May 2025",
+  "tf": "H4",
+  "verdict": "partly"
+}

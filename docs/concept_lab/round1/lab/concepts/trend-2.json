@@ -1,0 +1,27 @@
+{
+  "concept": "trend",
+  "example": "trend-2",
+  "note": "uptrend",
+  "pair": "Gold",
+  "reasons": [],
+  "saved_at": "2026-12-01T22:07:18.418Z",
+  "shapes": [
+    {
+      "c": "bull",
+      "k": "line",
+      "p": [
+        [
+          107.39356984478935,
+          4047.476817984694
+        ],
+        [
+          115.9079822616408,
+          4047.476817984694
+        ]
+      ]
+    }
+  ],
+  "span": "27 Jun – 13 Nov 2025",
+  "tf": "D1",
+  "verdict": "right"
+}

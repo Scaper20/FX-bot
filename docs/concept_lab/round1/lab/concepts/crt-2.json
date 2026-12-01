@@ -1,0 +1,14 @@
+{
+  "concept": "crt",
+  "example": "crt-2",
+  "note": "",
+  "pair": "GBP/USD",
+  "reasons": [
+    "Spot on"
+  ],
+  "saved_at": "2026-12-01T21:58:55.970Z",
+  "shapes": [],
+  "span": "14 Jan – 23 Jan 2025",
+  "tf": "H4",
+  "verdict": "right"
+}

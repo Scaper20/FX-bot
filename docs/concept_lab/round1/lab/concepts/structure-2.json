@@ -1,0 +1,27 @@
+{
+  "concept": "structure",
+  "example": "structure-2",
+  "note": "BOS is good, MSS was placed too far.",
+  "pair": "Gold",
+  "reasons": [],
+  "saved_at": "2026-12-01T21:33:41.918Z",
+  "shapes": [
+    {
+      "c": "bull",
+      "k": "line",
+      "p": [
+        [
+          76.32926829268293,
+          3056.561619770408
+        ],
+        [
+          90.91906873614191,
+          3054.45304630102
+        ]
+      ]
+    }
+  ],
+  "span": "19 Mar – 22 Apr 2025",
+  "tf": "H4",
+  "verdict": "partly"
+}

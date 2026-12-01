@@ -1,0 +1,14 @@
+{
+  "concept": "htf_poi",
+  "example": "htf_poi-3",
+  "note": "",
+  "pair": "GBP/USD",
+  "reasons": [
+    "Not a zone I'd use"
+  ],
+  "saved_at": "2026-12-01T22:02:28.961Z",
+  "shapes": [],
+  "span": "27 Aug – 01 Sep 2025",
+  "tf": "H1",
+  "verdict": "partly"
+}

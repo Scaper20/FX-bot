@@ -1,0 +1,23 @@
+{
+  "concept": "sweep",
+  "example": "sweep-3",
+  "note": "",
+  "pair": "EUR/USD",
+  "reasons": [],
+  "saved_at": "2026-12-01T21:47:15.124Z",
+  "shapes": [
+    {
+      "c": "bull",
+      "k": "hline",
+      "p": [
+        [
+          26.170731707317074,
+          1.0856934017857143
+        ]
+      ]
+    }
+  ],
+  "span": "19 Mar – 25 Mar 2025",
+  "tf": "H1",
+  "verdict": "partly"
+}
