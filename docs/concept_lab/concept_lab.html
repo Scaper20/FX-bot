@@ -1,0 +1,593 @@
+<title>Concept Lab</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Instrument+Serif&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: a working bench. Concept rail on the left, the scanner's chart and the trader's own chart side by side,
+   the verdict tray underneath. On a phone everything stacks. Palette = the Setup Scanner site ("Version B"). */
+:root {
+  --bg: #F2F4F7; --card: #FFFFFF; --ink: #0F1B2D; --muted: #5A6577; --line: #D9DEE6; --soft: #E8ECF2;
+  --bull: #0B7A5A; --bear: #C8473B; --zone: #D99A1E; --liq: #2D6CB0; --struct: #6B4FBF; --info: #5B6575;
+  --focus: #2D6CB0; --ok-bg: #E3F3ED; --warn-bg: #FBF0DC; --bad-bg: #F8E4E1;
+  --display: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --sans: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0E1520; --card: #16202E; --ink: #E7ECF3; --muted: #9AA6B6; --line: #2A3647; --soft: #1D2938;
+  --bull: #2FB487; --bear: #E26B5E; --zone: #E7AE3A; --liq: #5E9BE0; --struct: #9C85E8; --info: #93A0B2;
+  --focus: #5E9BE0; --ok-bg: #143327; --warn-bg: #3A2E14; --bad-bg: #3B1E1B; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0E1520; --card: #16202E; --ink: #E7ECF3; --muted: #9AA6B6; --line: #2A3647; --soft: #1D2938;
+  --bull: #2FB487; --bear: #E26B5E; --zone: #E7AE3A; --liq: #5E9BE0; --struct: #9C85E8; --info: #93A0B2;
+  --focus: #5E9BE0; --ok-bg: #143327; --warn-bg: #3A2E14; --bad-bg: #3B1E1B; color-scheme: dark }
+* { box-sizing: border-box }
+body { background: var(--bg); color: var(--ink); font: 15px/1.5 var(--sans); margin: 0 }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--card) }
+.wrap { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); max-width: 1400px; margin: 0 auto }
+header { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--card); border-bottom: 1px solid var(--line) }
+.hbar { display: flex; align-items: center; gap: 16px; padding-block: 10px; flex-wrap: wrap }
+h1 { font: 400 28px/1.1 var(--display); margin: 0; letter-spacing: .2px }
+.tabs { display: flex; gap: 4px; flex-wrap: wrap }
+.tab { border: 1px solid var(--line); background: transparent; color: var(--ink); padding: 7px 12px; border-radius: 8px; font: 600 14px var(--sans); cursor: pointer }
+.tab[aria-selected="true"] { background: var(--ink); color: var(--card); border-color: var(--ink) }
+.prog { margin-left: auto; display: flex; align-items: center; gap: 8px; font: 500 13px var(--sans); color: var(--muted) }
+.bar { width: 120px; height: 8px; background: var(--soft); border-radius: 99px; overflow: hidden }
+.bar > i { display: block; height: 100%; background: var(--bull); width: 0; transition: width .4s }
+.status { font-size: 12px; color: var(--muted) }
+main { padding-block: 18px 60px }
+.grid { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 20px; align-items: start }
+@media (max-width: 900px) { .grid { grid-template-columns: minmax(0, 1fr) } }
+.rail { display: flex; flex-direction: column; gap: 14px; position: sticky; top: 80px }
+@media (max-width: 900px) { .rail { position: static; flex-direction: row; overflow-x: auto; gap: 10px; padding-bottom: 4px } }
+.rail h3 { font: 600 11px var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0 0 6px }
+.rail .grp { min-width: 0 }
+@media (max-width: 900px) { .rail .grp { flex: 0 0 auto } .rail h3 { display: none } .rail .list { flex-direction: row } }
+.list { display: flex; flex-direction: column; gap: 4px }
+.cbtn { display: flex; justify-content: space-between; gap: 8px; align-items: center; text-align: left; border: 1px solid transparent; background: transparent; color: var(--ink); padding: 7px 10px; border-radius: 8px; font: 500 14px var(--sans); cursor: pointer; white-space: nowrap }
+.cbtn:hover { background: var(--soft) }
+.cbtn[aria-current="true"] { background: var(--card); border-color: var(--line); font-weight: 700 }
+.dots { display: inline-flex; gap: 3px }
+.dots b { width: 7px; height: 7px; border-radius: 50%; background: var(--line) }
+.dots b.on { background: var(--bull) }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px }
+.concept h2 { font: 400 32px/1.1 var(--display); margin: 0 0 6px; text-wrap: balance }
+.what { max-width: 75ch; margin: 0 0 10px; color: var(--ink) }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center }
+.chip { font: 500 12px var(--sans); padding: 3px 9px; border-radius: 99px; background: var(--soft); color: var(--muted) }
+.exnav { display: flex; gap: 6px; align-items: center; margin: 16px 0 10px; flex-wrap: wrap }
+.exnav .lbl { font: 600 11px var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-right: 4px }
+.exb { min-width: 40px; height: 34px; border-radius: 8px; border: 1px solid var(--line); background: var(--card); color: var(--ink); font: 600 14px var(--mono); cursor: pointer; padding: 0 10px }
+.exb[aria-current="true"] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink) }
+.exb.done { background: var(--ok-bg) }
+.meta { font: 500 13px var(--mono); color: var(--muted); margin-left: auto }
+.panes { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px }
+@media (max-width: 1100px) { .panes { grid-template-columns: minmax(0, 1fr) } }
+.pane { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--card); min-width: 0 }
+.phead { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-bottom: 1px solid var(--line); flex-wrap: wrap; min-height: 46px }
+.phead strong { font: 600 13px var(--sans) }
+.cv { position: relative; width: 100% }
+.cv canvas { display: block; width: 100%; height: 330px }
+@media (max-width: 600px) { .cv canvas { height: 280px } }
+.caption { font-size: 13px; color: var(--muted); padding: 8px 10px 10px; margin: 0 }
+.tools { display: flex; gap: 4px; flex-wrap: wrap; align-items: center }
+.tb { height: 30px; min-width: 30px; padding: 0 8px; border-radius: 7px; border: 1px solid var(--line); background: var(--card); color: var(--ink); font: 600 12px var(--sans); cursor: pointer; display: inline-flex; align-items: center; gap: 5px }
+.tb[aria-pressed="true"] { background: var(--ink); color: var(--card); border-color: var(--ink) }
+.tb svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 2 }
+.sw { width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--card); box-shadow: 0 0 0 1px var(--line); cursor: pointer; padding: 0 }
+.sw[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--ink) }
+.sep { width: 1px; height: 22px; background: var(--line); margin: 0 2px }
+.toggle { display: inline-flex; gap: 6px; align-items: center; font: 500 12px var(--sans); color: var(--muted); margin-left: auto; cursor: pointer }
+.textin { position: absolute; font: 500 13px var(--sans); padding: 3px 6px; border: 1px solid var(--focus); border-radius: 6px; background: var(--card); color: var(--ink); width: 180px; z-index: 3 }
+.tray { margin-top: 14px; display: grid; gap: 12px }
+.q { font: 600 15px var(--sans); margin: 0 }
+.verdicts { display: flex; gap: 8px; flex-wrap: wrap }
+.vb { border: 1px solid var(--line); background: var(--card); color: var(--ink); padding: 10px 16px; border-radius: 10px; font: 600 14px var(--sans); cursor: pointer; display: inline-flex; gap: 8px; align-items: center }
+.vb kbd { font: 500 11px var(--mono); color: var(--muted); border: 1px solid var(--line); border-radius: 4px; padding: 0 4px }
+.vb[data-v="right"][aria-pressed="true"] { background: var(--ok-bg); border-color: var(--bull) }
+.vb[data-v="partly"][aria-pressed="true"] { background: var(--warn-bg); border-color: var(--zone) }
+.vb[data-v="wrong"][aria-pressed="true"] { background: var(--bad-bg); border-color: var(--bear) }
+.vb[data-v="unsure"][aria-pressed="true"] { background: var(--soft); border-color: var(--info) }
+.reasons { display: flex; gap: 6px; flex-wrap: wrap }
+.rb { border: 1px dashed var(--line); background: transparent; color: var(--ink); padding: 5px 10px; border-radius: 99px; font: 500 13px var(--sans); cursor: pointer }
+.rb[aria-pressed="true"] { border-style: solid; border-color: var(--ink); background: var(--soft) }
+textarea { width: 100%; min-height: 70px; border: 1px solid var(--line); border-radius: 10px; padding: 10px; font: 15px/1.4 var(--sans); background: var(--card); color: var(--ink); resize: vertical }
+.actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap }
+.primary { background: var(--ink); color: var(--card); border: 0; padding: 11px 18px; border-radius: 10px; font: 600 15px var(--sans); cursor: pointer }
+.primary:disabled { opacity: .5; cursor: default }
+.ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); padding: 10px 14px; border-radius: 10px; font: 600 14px var(--sans); cursor: pointer }
+.saved { font-size: 13px; color: var(--bull); font-weight: 600 }
+button:focus-visible, textarea:focus-visible, input:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px }
+.rev h2 { font: 400 30px/1.1 var(--display); margin: 0 0 6px }
+.steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 12px 0 }
+@media (max-width: 700px) { .steps { grid-template-columns: minmax(0, 1fr) } }
+.step { background: var(--soft); border-radius: 10px; padding: 10px 12px; font-size: 14px }
+.step b { display: block; font: 600 12px var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--muted) }
+.revcv canvas { height: 420px }
+@media (max-width: 600px) { .revcv canvas { height: 340px } }
+.result { border-radius: 10px; padding: 12px 14px; background: var(--soft); font-size: 14px }
+.result .big { font: 600 22px var(--mono) }
+.tbl { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums }
+.tbl th, .tbl td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line) }
+.tbl th { font: 600 11px var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--muted) }
+.scroll { overflow-x: auto }
+.pill { display: inline-block; font: 600 12px var(--sans); padding: 2px 8px; border-radius: 99px }
+.pill.r { background: var(--ok-bg); color: var(--bull) } .pill.p { background: var(--warn-bg); color: var(--zone) }
+.pill.w { background: var(--bad-bg); color: var(--bear) } .pill.u { background: var(--soft); color: var(--info) }
+.empty { color: var(--muted); font-size: 14px }
+.note { font-size: 13px; color: var(--muted) }
+.toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(18px + env(safe-area-inset-bottom, 0px)); background: var(--ink); color: var(--card); padding: 10px 16px; border-radius: 10px; font: 600 14px var(--sans); z-index: 20; opacity: 0; transition: opacity .25s; pointer-events: none }
+.toast.on { opacity: 1 }
+@media (prefers-reduced-motion: reduce) { .bar > i, .toast { transition: none } }
+</style>
+
+<header>
+  <div class="wrap hbar">
+    <h1>Concept Lab</h1>
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" id="tab-learn" data-tab="learn" aria-selected="true">Judge the concepts</button>
+      <button class="tab" role="tab" id="tab-rev" data-tab="rev" aria-selected="false">Mark reversals</button>
+      <button class="tab" role="tab" id="tab-ans" data-tab="ans" aria-selected="false">Your answers</button>
+    </div>
+    <div class="prog"><span id="progtext">0 of 75</span><div class="bar"><i id="progbar"></i></div></div>
+    <div class="status" id="status">Loading…</div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="view-learn">
+    <div class="grid">
+      <nav class="rail" id="rail" aria-label="Concepts"></nav>
+      <div class="card concept">
+        <h2 id="cname">Swing highs and lows</h2>
+        <p class="what" id="cwhat">Loading the examples…</p>
+        <div class="chips" id="cused"></div>
+        <div class="exnav" id="exnav"></div>
+        <div class="panes">
+          <div class="pane">
+            <div class="phead"><strong>The scanner's reading</strong>
+              <label class="toggle"><input type="checkbox" id="showmarks" checked> Show its drawing</label></div>
+            <div class="cv"><canvas id="cvScan" aria-label="Chart with the scanner's drawing"></canvas></div>
+            <p class="caption" id="caption"></p>
+          </div>
+          <div class="pane">
+            <div class="phead"><strong>Your drawing</strong>
+              <div class="tools" id="toolsLearn"></div>
+              <label class="toggle"><input type="checkbox" id="ghost"> Faint scanner drawing under mine</label></div>
+            <div class="cv" id="wrapMine"><canvas id="cvMine" aria-label="Same chart for your own drawing"></canvas></div>
+            <p class="caption">Pick a tool and draw what you see. Pointer mode scrolls the page.</p>
+          </div>
+        </div>
+        <div class="tray">
+          <p class="q">Is the scanner reading this right?</p>
+          <div class="verdicts" id="verdicts">
+            <button class="vb" data-v="right" aria-pressed="false">Right <kbd>1</kbd></button>
+            <button class="vb" data-v="partly" aria-pressed="false">Partly <kbd>2</kbd></button>
+            <button class="vb" data-v="wrong" aria-pressed="false">Wrong <kbd>3</kbd></button>
+            <button class="vb" data-v="unsure" aria-pressed="false">Not sure <kbd>4</kbd></button>
+          </div>
+          <div class="reasons" id="reasons"></div>
+          <textarea id="note" placeholder="Teach me: what would you mark differently, and why?"></textarea>
+          <div class="actions">
+            <button class="primary" id="saveLearn">Save and next</button>
+            <button class="ghost" id="skipLearn">Skip</button>
+            <span class="saved" id="savedLearn"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="view-rev" hidden>
+    <div class="card rev">
+      <h2>Where does a new leg start?</h2>
+      <p class="what">Thirty random charts, H4 and H1. Mark every place you see the market turning and starting a new leg, the
+        way you would trade it. Then reveal what the scanner saw on the same candles.</p>
+      <div class="steps">
+        <div class="step"><b>1 · Turn</b>Tap the candle where the new leg starts: its low for a turn up, its high for a turn down.</div>
+        <div class="step"><b>2 · Confirmed</b>Tap the candle where you'd call the turn confirmed.</div>
+        <div class="step"><b>3 · Reveal</b>See the scanner's structure shifts (MSS) and how close you were.</div>
+      </div>
+      <div class="exnav"><span class="lbl">Chart</span>
+        <button class="exb" id="revPrev" aria-label="Previous chart">‹</button>
+        <span class="meta" id="revMeta" style="margin-left:0"></span>
+        <button class="exb" id="revNext" aria-label="Next chart">›</button>
+        <span class="meta" id="revCount"></span></div>
+      <div class="pane">
+        <div class="phead"><div class="tools" id="toolsRev"></div>
+          <label class="toggle"><input type="checkbox" id="showRevScan"> Show the scanner's reading</label></div>
+        <div class="cv revcv" id="wrapRev"><canvas id="cvRev" aria-label="Chart to mark reversals on"></canvas></div>
+      </div>
+      <div class="tray">
+        <div class="actions">
+          <button class="ghost" id="noRev" aria-pressed="false">No clear new leg on this chart</button>
+          <button class="primary" id="reveal">Reveal the scanner</button>
+        </div>
+        <div class="result" id="revResult" hidden></div>
+        <textarea id="revNote" placeholder="Anything the scanner should learn from this chart?"></textarea>
+        <div class="actions">
+          <button class="primary" id="saveRev">Save and next chart</button>
+          <span class="saved" id="savedRev"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="view-ans" hidden>
+    <div class="card">
+      <h2 style="font:400 30px/1.1 var(--display);margin:0 0 6px">Your answers so far</h2>
+      <p class="note" id="ansWhere"></p>
+      <div class="scroll"><table class="tbl" id="ansTable"></table></div>
+      <h3 style="margin:22px 0 6px;font:600 16px var(--sans)">Reversals</h3>
+      <div id="ansRev" class="empty"></div>
+    </div>
+  </section>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+"use strict";
+const $ = (id) => document.getElementById(id);
+const TOOLS = [["pointer", "Pointer", '<path d="M5 3l14 8-6 2-3 6z"/>'], ["line", "Line", '<path d="M4 20L20 4"/>'],
+  ["arrow", "Arrow", '<path d="M4 20L20 4M20 4h-7M20 4v7"/>'], ["box", "Box", '<rect x="4" y="6" width="16" height="12"/>'],
+  ["hline", "Level", '<path d="M3 12h18"/>'], ["pen", "Pen", '<path d="M4 20c4-8 6 2 9-6s5-6 7-8"/>'],
+  ["text", "Text", '<path d="M5 6h14M12 6v13"/>'], ["mark", "Mark", '<path d="M6 6l12 12M18 6L6 18"/>'],
+  ["erase", "Erase", '<path d="M4 16l8-8 8 8-4 4H8z"/>']];
+const REV_TOOLS = [["start", "Turn here", '<circle cx="12" cy="12" r="6"/>'], ["confirm", "Confirmed here", '<path d="M12 3v18"/>']];
+const COLORS = ["ink", "bull", "bear", "zone", "liq"];
+const VERD = {right: "Right", partly: "Partly", wrong: "Wrong", unsure: "Not sure"};
+let DATA = null, db = null;
+const S = { tab: "learn", ci: 0, ei: 0, ri: 0, tool: "pointer", color: "ink", answers: {}, revs: {}, draft: null, rdraft: null };
+
+const css = (n) => getComputedStyle(document.documentElement).getPropertyValue("--" + n).trim() || "#888";
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+function toast(t) { const el = $("toast"); el.textContent = t; el.classList.add("on"); clearTimeout(toast.h); toast.h = setTimeout(() => el.classList.remove("on"), 1800); }
+const store = { get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* storage blocked */ } } };
+
+// ---------------------------------------------------------------- chart engine
+function decimals(ch) { return ch.pair === "Gold" ? 2 : 5; }
+function rangeOf(ch, extra) {
+  let lo = Infinity, hi = -Infinity;
+  for (const c of ch.candles) { lo = Math.min(lo, c[3]); hi = Math.max(hi, c[2]); }
+  for (const m of (extra || [])) for (const k of ["y", "y0", "y1"]) if (m[k] != null && isFinite(m[k])) {
+    const span = hi - lo; if (m[k] > lo - span && m[k] < hi + span) { lo = Math.min(lo, m[k]); hi = Math.max(hi, m[k]); } }
+  const pad = (hi - lo) * 0.07 || 1; return [lo - pad, hi + pad];
+}
+function scale(cv, n, yr) {
+  const r = cv.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
+  if (cv.width !== Math.round(r.width * dpr) || cv.height !== Math.round(r.height * dpr)) { cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr); }
+  const ctx = cv.getContext("2d"); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const W = r.width, H = r.height, L = 6, R = 64, T = 12, B = 24, cw = (W - L - R) / n;
+  return { ctx, W, H, L, R, T, B, cw, x: (i) => L + (i + 0.5) * cw, ix: (px) => (px - L) / cw - 0.5,
+    y: (p) => T + (yr[1] - p) / (yr[1] - yr[0]) * (H - T - B), iy: (py) => yr[1] - (py - T) / (H - T - B) * (yr[1] - yr[0]) };
+}
+function fmtT(sec, tf) { const d = new Date(sec * 1000); const m = d.toLocaleString("en-GB", {month: "short", timeZone: "UTC"});
+  const dd = String(d.getUTCDate()).padStart(2, "0");
+  return tf === "D1" ? dd + " " + m : dd + " " + m + " " + String(d.getUTCHours()).padStart(2, "0") + ":" + String(d.getUTCMinutes()).padStart(2, "0"); }
+function drawBase(sc, ch, yr) {
+  const { ctx, W, H, L, R, T, B, cw } = sc, n = ch.candles.length, dec = decimals(ch);
+  ctx.clearRect(0, 0, W, H); ctx.fillStyle = css("card"); ctx.fillRect(0, 0, W, H);
+  ctx.strokeStyle = css("soft"); ctx.lineWidth = 1; ctx.font = "11px " + css("mono"); ctx.fillStyle = css("muted");
+  const steps = 5; for (let k = 0; k <= steps; k++) { const p = yr[0] + (yr[1] - yr[0]) * (k + 0.5) / (steps + 1), yy = sc.y(p);
+    ctx.beginPath(); ctx.moveTo(L, yy); ctx.lineTo(W - R, yy); ctx.stroke(); ctx.fillText(p.toFixed(dec), W - R + 6, yy + 4); }
+  const slots = Math.max(2, Math.floor((W - L - R) / 120)), tick = Math.max(1, Math.round(n / slots));
+  ctx.textAlign = "center"; let lastRight = -Infinity;
+  for (let i = 0; i < n; i += tick) { const t = fmtT(ch.candles[i][0], ch.tf), w = ctx.measureText(t).width;
+    const xx = Math.min(Math.max(sc.x(i), L + w / 2), W - R - w / 2);
+    if (xx - w / 2 < lastRight + 10) continue; ctx.fillText(t, xx, H - 7); lastRight = xx + w / 2; }
+  ctx.textAlign = "left";
+  const bw = Math.max(1, Math.min(cw * 0.7, 14));
+  ch.candles.forEach((c, i) => { const up = c[4] >= c[1]; ctx.strokeStyle = ctx.fillStyle = up ? css("bull") : css("bear");
+    const xx = sc.x(i); ctx.beginPath(); ctx.moveTo(xx, sc.y(c[2])); ctx.lineTo(xx, sc.y(c[3])); ctx.stroke();
+    const y0 = sc.y(Math.max(c[1], c[4])), y1 = sc.y(Math.min(c[1], c[4])); ctx.fillRect(xx - bw / 2, y0, bw, Math.max(1, y1 - y0)); });
+}
+function label(ctx, txt, x, y, col, align) {
+  if (!txt) return; ctx.font = "600 11px " + css("sans"); const w = ctx.measureText(txt).width;
+  const lx = align === "right" ? x - w - 4 : x + 4; ctx.fillStyle = css("card"); ctx.globalAlpha *= 0.85;
+  ctx.fillRect(lx - 2, y - 11, w + 4, 14); ctx.globalAlpha /= 0.85; ctx.fillStyle = col; ctx.fillText(txt, lx, y);
+}
+function colorOf(c) { return c === "ink" ? css("ink") : css(c || "info"); }
+function dash(ctx, s) { ctx.setLineDash(s === "dash" ? [6, 4] : s === "dot" ? [2, 3] : []); }
+function drawMarks(sc, marks, alpha) {
+  const { ctx } = sc; ctx.save(); ctx.globalAlpha = alpha;
+  for (const m of marks) { const col = colorOf(m.c); ctx.strokeStyle = col; ctx.lineWidth = 1.6;
+    if (m.t === "box") { const x0 = sc.x(m.x0) - sc.cw / 2, x1 = sc.x(m.x1) + sc.cw / 2, y0 = sc.y(m.y1), y1 = sc.y(m.y0);
+      ctx.save(); ctx.globalAlpha = alpha * (m.a == null ? 0.2 : m.a); ctx.fillStyle = col; ctx.fillRect(x0, y0, x1 - x0, y1 - y0); ctx.restore();
+      dash(ctx, m.a === 0 ? "dash" : ""); ctx.strokeRect(x0, y0, x1 - x0, y1 - y0); dash(ctx, ""); label(ctx, m.label, x0, y0 + 13, col); }
+    else if (m.t === "line" || m.t === "hline") { const y0 = sc.y(m.t === "hline" ? m.y : m.y0), y1 = sc.y(m.t === "hline" ? m.y : m.y1);
+      dash(ctx, m.s); ctx.beginPath(); ctx.moveTo(sc.x(m.x0), y0); ctx.lineTo(sc.x(m.x1), y1); ctx.stroke(); dash(ctx, "");
+      label(ctx, m.label, sc.x(m.x1), y1 - 4, col, m.x1 > 0.75 * (sc.W / sc.cw) ? "right" : "left"); }
+    else if (m.t === "dot") { const yy = sc.y(m.y) + (m.pos === "above" ? -8 : m.pos === "below" ? 8 : 0);
+      ctx.fillStyle = col; ctx.beginPath(); ctx.arc(sc.x(m.x), yy, 4, 0, 7); ctx.fill();
+      label(ctx, m.label, sc.x(m.x) + 4, yy + (m.pos === "above" ? -6 : 14), col); } }
+  ctx.restore();
+}
+function drawShapes(sc, shapes, preview) {
+  const { ctx } = sc; ctx.save(); ctx.lineWidth = 2.2; ctx.lineCap = "round"; ctx.lineJoin = "round";
+  for (const s of preview ? shapes.concat([preview]) : shapes) { const col = colorOf(s.c); ctx.strokeStyle = ctx.fillStyle = col;
+    const P = s.p.map(([i, p]) => [sc.x(i), sc.y(p)]);
+    if (s.k === "line" || s.k === "arrow") { if (P.length < 2) continue; ctx.beginPath(); ctx.moveTo(...P[0]); ctx.lineTo(...P[1]); ctx.stroke();
+      if (s.k === "arrow") { const a = Math.atan2(P[1][1] - P[0][1], P[1][0] - P[0][0]); for (const d of [-0.5, 0.5]) { ctx.beginPath(); ctx.moveTo(...P[1]);
+        ctx.lineTo(P[1][0] - 11 * Math.cos(a + d), P[1][1] - 11 * Math.sin(a + d)); ctx.stroke(); } } }
+    else if (s.k === "hline") { const yy = P[0][1]; ctx.setLineDash([7, 4]); ctx.beginPath(); ctx.moveTo(P[0][0], yy); ctx.lineTo(sc.W - sc.R, yy); ctx.stroke(); ctx.setLineDash([]); }
+    else if (s.k === "box") { if (P.length < 2) continue; ctx.save(); ctx.globalAlpha = 0.15; ctx.fillRect(Math.min(P[0][0], P[1][0]), Math.min(P[0][1], P[1][1]),
+      Math.abs(P[1][0] - P[0][0]), Math.abs(P[1][1] - P[0][1])); ctx.restore();
+      ctx.strokeRect(Math.min(P[0][0], P[1][0]), Math.min(P[0][1], P[1][1]), Math.abs(P[1][0] - P[0][0]), Math.abs(P[1][1] - P[0][1])); }
+    else if (s.k === "pen") { ctx.beginPath(); P.forEach((q, j) => j ? ctx.lineTo(...q) : ctx.moveTo(...q)); ctx.stroke(); }
+    else if (s.k === "mark") { const [x, y] = P[0]; ctx.beginPath(); ctx.moveTo(x - 6, y - 6); ctx.lineTo(x + 6, y + 6); ctx.moveTo(x + 6, y - 6); ctx.lineTo(x - 6, y + 6); ctx.stroke(); }
+    else if (s.k === "text") { ctx.font = "600 13px " + css("sans"); ctx.fillText(s.text || "", P[0][0], P[0][1]); }
+    else if (s.k === "start") { const [x, y] = P[0]; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.arc(x, y + (s.dir === 1 ? 10 : -10), 7, 0, 7); ctx.stroke();
+      label(ctx, s.dir === 1 ? "turn up" : "turn down", x + 6, y + (s.dir === 1 ? 26 : -18), col); ctx.lineWidth = 2.2; }
+    else if (s.k === "confirm") { const x = P[0][0]; ctx.setLineDash([4, 4]); ctx.beginPath(); ctx.moveTo(x, sc.T); ctx.lineTo(x, sc.H - sc.B); ctx.stroke(); ctx.setLineDash([]);
+      label(ctx, "confirmed", x + 2, sc.T + 12, col); } }
+  ctx.restore();
+}
+function distToShape(sc, s, px, py) {
+  const P = s.p.map(([i, p]) => [sc.x(i), sc.y(p)]);
+  const seg = (a, b) => { const dx = b[0] - a[0], dy = b[1] - a[1], L2 = dx * dx + dy * dy || 1;
+    const t = Math.max(0, Math.min(1, ((px - a[0]) * dx + (py - a[1]) * dy) / L2)); return Math.hypot(px - a[0] - t * dx, py - a[1] - t * dy); };
+  if (s.k === "hline") return Math.abs(py - P[0][1]);
+  if (s.k === "confirm") return Math.abs(px - P[0][0]);
+  if (s.k === "box" && P.length > 1) { const [a, b] = P, c = [a[0], b[1]], d = [b[0], a[1]]; return Math.min(seg(a, c), seg(c, b), seg(b, d), seg(d, a)); }
+  if (P.length === 1) return Math.hypot(px - P[0][0], py - P[0][1]);
+  let m = Infinity; for (let j = 1; j < P.length; j++) m = Math.min(m, seg(P[j - 1], P[j])); return m;
+}
+
+// ---------------------------------------------------------------- drawing surface
+function surface(cv, wrap, getCtx) {
+  let cur = null;
+  const pos = (e) => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+  cv.addEventListener("pointerdown", (e) => {
+    const g = getCtx(); if (!g || S.tool === "pointer") return; const sc = g.sc(), [px, py] = pos(e), pt = [sc.ix(px), sc.iy(py)];
+    e.preventDefault();
+    if (S.tool === "erase") { let best = -1, bd = 14; g.shapes().forEach((s, j) => { const d = distToShape(sc, s, px, py); if (d < bd) { bd = d; best = j; } });
+      if (best >= 0) { g.shapes().splice(best, 1); g.changed(); } return; }
+    if (S.tool === "text") { const inp = document.createElement("input"); inp.className = "textin"; inp.style.left = Math.min(px, cv.clientWidth - 190) + "px";
+      inp.style.top = (py - 14) + "px"; inp.placeholder = "Type, then Enter"; inp.setAttribute("aria-label", "Text for the chart"); wrap.appendChild(inp); inp.focus();
+      const done = (keep) => { if (!inp.isConnected) return; const v = inp.value.trim(); inp.remove(); if (keep && v) { g.shapes().push({k: "text", c: S.color, p: [pt], text: v}); g.changed(); } };
+      inp.addEventListener("keydown", (k) => { if (k.key === "Enter") done(true); if (k.key === "Escape") done(false); });
+      inp.addEventListener("blur", () => done(true)); return; }
+    if (S.tool === "mark" || S.tool === "hline") { g.shapes().push({k: S.tool, c: S.color, p: [pt]}); g.changed(); return; }
+    if (S.tool === "start" || S.tool === "confirm") { g.tap(S.tool, px, py); return; }
+    cur = {k: S.tool, c: S.color, p: [pt, pt]}; cv.setPointerCapture(e.pointerId);
+  });
+  cv.addEventListener("pointermove", (e) => { if (!cur) return; const g = getCtx(), sc = g.sc(), [px, py] = pos(e), pt = [sc.ix(px), sc.iy(py)];
+    if (cur.k === "pen") cur.p.push(pt); else cur.p[1] = pt; g.render(cur); });
+  const end = () => { if (!cur) return; const g = getCtx(); const sc = g.sc(); const P = cur.p;
+    const big = cur.k === "pen" ? P.length > 2 : Math.hypot(sc.x(P[1][0]) - sc.x(P[0][0]), sc.y(P[1][1]) - sc.y(P[0][1])) > 6;
+    if (big) { if (cur.k === "pen") cur.p = P.filter((q, j) => j % 2 === 0 || j === P.length - 1); g.shapes().push(cur); }
+    cur = null; g.changed(); };
+  cv.addEventListener("pointerup", end); cv.addEventListener("pointercancel", end);
+}
+function toolbar(el, tools, onTool, withColors, extra) {
+  el.innerHTML = "";
+  for (const [k, name, svg] of tools) { const b = document.createElement("button"); b.className = "tb"; b.dataset.tool = k; b.title = name;
+    b.setAttribute("aria-label", name); b.setAttribute("aria-pressed", "false"); b.innerHTML = '<svg viewBox="0 0 24 24">' + svg + "</svg>" + (["start", "confirm"].includes(k) ? esc(name) : "");
+    b.onclick = () => onTool(k); el.appendChild(b); }
+  if (withColors) { const sp = document.createElement("span"); sp.className = "sep"; el.appendChild(sp);
+    for (const c of COLORS) { const b = document.createElement("button"); b.className = "sw"; b.dataset.color = c; b.title = c; b.setAttribute("aria-label", "Colour " + c);
+      b.style.background = colorOf(c); b.setAttribute("aria-pressed", String(c === S.color)); b.onclick = () => { S.color = c;
+        document.querySelectorAll(".sw").forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.color === c))); }; el.appendChild(b); } }
+  for (const [label2, fn] of extra) { const b = document.createElement("button"); b.className = "tb"; b.textContent = label2; b.onclick = fn; el.appendChild(b); }
+}
+function setTool(k) { S.tool = k; document.querySelectorAll(".tb[data-tool]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.tool === k)));
+  for (const id of ["cvMine", "cvRev"]) $(id).style.touchAction = k === "pointer" ? "pan-y" : "none";
+  $("cvMine").style.cursor = $("cvRev").style.cursor = k === "pointer" ? "default" : "crosshair"; }
+
+// ---------------------------------------------------------------- learn view
+const allExamples = () => DATA.concepts.flatMap((c) => c.examples);
+function concept() { return DATA.concepts[S.ci]; }
+function example() { return concept().examples[S.ei]; }
+function loadDraft() { const ex = example(), a = S.answers[ex.id];
+  S.draft = a ? JSON.parse(JSON.stringify({verdict: a.verdict || null, reasons: a.reasons || [], note: a.note || "", shapes: a.shapes || []}))
+    : {verdict: null, reasons: [], note: "", shapes: []}; }
+function renderRail() {
+  const rail = $("rail"); rail.innerHTML = ""; const groups = {};
+  DATA.concepts.forEach((c, i) => (groups[c.group] = groups[c.group] || []).push([c, i]));
+  for (const [g, items] of Object.entries(groups)) { const d = document.createElement("div"); d.className = "grp";
+    d.innerHTML = "<h3>" + esc(g) + '</h3><div class="list"></div>'; const list = d.querySelector(".list");
+    for (const [c, i] of items) { const b = document.createElement("button"); b.className = "cbtn"; b.setAttribute("aria-current", String(i === S.ci));
+      const dots = c.examples.map((e) => '<b class="' + (S.answers[e.id] ? "on" : "") + '"></b>').join("");
+      b.innerHTML = "<span>" + esc(c.name) + '</span><span class="dots">' + dots + "</span>";
+      b.onclick = () => { S.ci = i; S.ei = firstOpen(c); loadDraft(); renderLearn(); }; list.appendChild(b); }
+    rail.appendChild(d); }
+}
+function firstOpen(c) { const k = c.examples.findIndex((e) => !S.answers[e.id]); return k < 0 ? 0 : k; }
+let learnYR = null;
+function renderLearn() {
+  const c = concept(), ex = example();
+  $("cname").textContent = c.name; $("cwhat").textContent = c.what;
+  $("cused").innerHTML = '<span class="chip" style="background:transparent;padding-left:0">Used by</span>' + c.used.map((u) => '<span class="chip">' + esc(u) + "</span>").join("");
+  const nav = $("exnav"); nav.innerHTML = '<span class="lbl">Example</span>';
+  c.examples.forEach((e, j) => { const b = document.createElement("button"); b.className = "exb" + (S.answers[e.id] ? " done" : ""); b.textContent = j + 1;
+    b.setAttribute("aria-current", String(j === S.ei)); b.setAttribute("aria-label", "Example " + (j + 1)); b.onclick = () => { S.ei = j; loadDraft(); renderLearn(); }; nav.appendChild(b); });
+  const meta = document.createElement("span"); meta.className = "meta"; meta.textContent = ex.pair + " · " + ex.tf + " · " + ex.span + " (GMT+0)"; nav.appendChild(meta);
+  $("caption").textContent = ex.caption;
+  learnYR = rangeOf(ex, ex.marks);
+  document.querySelectorAll("#verdicts .vb").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.v === S.draft.verdict)));
+  const rs = $("reasons"); rs.innerHTML = "";
+  for (const r of c.reasons) { const b = document.createElement("button"); b.className = "rb"; b.textContent = r; b.setAttribute("aria-pressed", String(S.draft.reasons.includes(r)));
+    b.onclick = () => { const k = S.draft.reasons.indexOf(r); if (k < 0) S.draft.reasons.push(r); else S.draft.reasons.splice(k, 1); b.setAttribute("aria-pressed", String(k < 0)); };
+    rs.appendChild(b); }
+  $("note").value = S.draft.note; $("savedLearn").textContent = S.answers[ex.id] ? "Saved earlier" : "";
+  renderRail(); paintLearn();
+}
+function paintLearn(preview) {
+  const ex = example(), n = ex.candles.length;
+  const a = scale($("cvScan"), n, learnYR); drawBase(a, ex, learnYR); if ($("showmarks").checked) drawMarks(a, ex.marks, 1);
+  const b = scale($("cvMine"), n, learnYR); drawBase(b, ex, learnYR); if ($("ghost").checked) drawMarks(b, ex.marks, 0.28);
+  drawShapes(b, S.draft.shapes, preview);
+}
+const learnCtx = () => DATA && S.tab === "learn" ? { sc: () => scale($("cvMine"), example().candles.length, learnYR), shapes: () => S.draft.shapes,
+  render: (p) => paintLearn(p), changed: () => paintLearn() } : null;
+async function saveLearn(next) {
+  const ex = example(); S.draft.note = $("note").value.trim();
+  if (!S.draft.verdict && !S.draft.note && !S.draft.shapes.length && !S.draft.reasons.length) { toast("Pick Right, Partly, Wrong or Not sure first"); return; }
+  const doc = {concept: concept().id, example: ex.id, pair: ex.pair, tf: ex.tf, span: ex.span, verdict: S.draft.verdict, reasons: S.draft.reasons,
+    note: S.draft.note, shapes: S.draft.shapes, saved_at: new Date().toISOString()};
+  const btn = $("saveLearn"); btn.disabled = true;
+  try { await put("concepts", ex.id, doc); S.answers[ex.id] = doc; toast("Saved · " + doneCount() + " of " + total()); }
+  catch (e) { toast("Could not save: " + (e && e.message ? e.message : "try again")); btn.disabled = false; return; }
+  btn.disabled = false; updateProgress();
+  if (next) { const c = concept(); if (S.ei < c.examples.length - 1) S.ei++; else if (S.ci < DATA.concepts.length - 1) { S.ci++; S.ei = firstOpen(concept()); } }
+  loadDraft(); renderLearn();
+}
+
+// ---------------------------------------------------------------- reversal view
+function rev() { return DATA.reversals[S.ri]; }
+function loadRDraft() { const r = rev(), a = S.revs[r.id];
+  S.rdraft = a ? JSON.parse(JSON.stringify({shapes: a.shapes || [], none: !!a.none, note: a.note || "", revealed: !!a.revealed}))
+    : {shapes: [], none: false, note: "", revealed: false}; }
+let revYR = null;
+function renderRev() {
+  const r = rev(); revYR = rangeOf(r, []);
+  $("revMeta").textContent = r.pair + " · " + r.tf + " · " + r.span + " (GMT+0)";
+  $("revCount").textContent = "Chart " + (S.ri + 1) + " of " + DATA.reversals.length + " · " + Object.keys(S.revs).length + " saved";
+  $("noRev").setAttribute("aria-pressed", String(S.rdraft.none)); $("revNote").value = S.rdraft.note;
+  $("showRevScan").checked = S.rdraft.revealed; $("savedRev").textContent = S.revs[r.id] ? "Saved earlier" : "";
+  showResult(); paintRev();
+}
+function scannerMarks(r) {
+  const m = [];
+  for (const e of r.scanner) { const col = e.dir === 1 ? "bull" : "bear", mss = e.kind === "MSS";
+    m.push({t: "line", x0: e.broken, x1: e.j, y0: e.level, y1: e.level, c: mss ? col : "info", s: mss ? "solid" : "dash", label: e.kind});
+    if (mss && e.start >= 0) m.push({t: "dot", x: e.start, y: e.start_y, c: "struct", pos: e.dir === 1 ? "below" : "above", label: "scanner: new leg starts"}); }
+  return m;
+}
+function paintRev(preview) {
+  const r = rev(), sc = scale($("cvRev"), r.candles.length, revYR); drawBase(sc, r, revYR);
+  if ($("showRevScan").checked) drawMarks(sc, scannerMarks(r), 0.9);
+  drawShapes(sc, S.rdraft.shapes, preview);
+}
+function revTap(kind, px, py) {
+  const r = rev(), sc = scale($("cvRev"), r.candles.length, revYR), i = Math.max(0, Math.min(r.candles.length - 1, Math.round(sc.ix(px))));
+  const c = r.candles[i];
+  if (kind === "start") { const nearLow = Math.abs(sc.y(c[3]) - py) < Math.abs(sc.y(c[2]) - py);
+    S.rdraft.shapes.push({k: "start", c: nearLow ? "bull" : "bear", p: [[i, nearLow ? c[3] : c[2]]], dir: nearLow ? 1 : -1}); }
+  else S.rdraft.shapes.push({k: "confirm", c: "liq", p: [[i, c[4]]]});
+  S.rdraft.none = false; $("noRev").setAttribute("aria-pressed", "false"); paintRev();
+}
+const revCtx = () => DATA && S.tab === "rev" ? { sc: () => scale($("cvRev"), rev().candles.length, revYR), shapes: () => S.rdraft.shapes,
+  render: (p) => paintRev(p), changed: () => paintRev(), tap: revTap } : null;
+function compare(r, shapes) {
+  const mine = shapes.filter((s) => s.k === "start").map((s) => ({i: Math.round(s.p[0][0]), dir: s.dir}));
+  const conf = shapes.filter((s) => s.k === "confirm").map((s) => Math.round(s.p[0][0])).sort((a, b) => a - b);
+  const mss = r.scanner.filter((e) => e.kind === "MSS" && e.start >= 0);
+  const used = new Set(); let matched = 0; const lags = [];
+  for (const m of mine) { let best = -1, bd = 4;
+    mss.forEach((e, k) => { const d = Math.abs(e.start - m.i); if (!used.has(k) && e.dir === m.dir && d < bd) { bd = d; best = k; } });
+    if (best >= 0) { used.add(best); matched++; const c = conf.find((x) => x >= m.i); if (c != null) lags.push(mss[best].j - c); } }
+  return {mine: mine.length, scanner: mss.length, matched, lags};
+}
+function showResult() {
+  const r = rev(), el = $("revResult");
+  if (!S.rdraft.revealed) { el.hidden = true; return; }
+  const c = compare(r, S.rdraft.shapes); el.hidden = false;
+  const lagTxt = c.lags.length ? " On the turns you both found, the scanner confirmed " + c.lags.map((x) => x === 0 ? "on the same candle" : x > 0 ? x + " candle" + (x > 1 ? "s" : "") + " after you" : (-x) + " candle" + (x < -1 ? "s" : "") + " before you").join(", ") + "." : "";
+  el.innerHTML = '<span class="big">' + c.matched + "</span> of your " + c.mine + " turn" + (c.mine === 1 ? "" : "s") + " match the scanner (same direction, within 3 candles). The scanner saw " +
+    c.scanner + " structure shift" + (c.scanner === 1 ? "" : "s") + " (MSS) on this chart." + esc(lagTxt) +
+    (S.rdraft.none && c.scanner ? " You marked no clear new leg." : "");
+}
+async function saveRev(next) {
+  const r = rev(); S.rdraft.note = $("revNote").value.trim();
+  if (!S.rdraft.shapes.length && !S.rdraft.none) { toast("Mark a turn, or tap 'No clear new leg'"); return; }
+  const c = compare(r, S.rdraft.shapes);
+  const doc = {chart: r.id, pair: r.pair, tf: r.tf, span: r.span, none: S.rdraft.none, revealed: S.rdraft.revealed, note: S.rdraft.note,
+    shapes: S.rdraft.shapes, my_turns: c.mine, scanner_mss: c.scanner, matched: c.matched, confirm_lags: c.lags, saved_at: new Date().toISOString()};
+  $("saveRev").disabled = true;
+  try { await put("reversals", r.id, doc); S.revs[r.id] = doc; toast("Saved · chart " + (S.ri + 1)); }
+  catch (e) { toast("Could not save: " + (e && e.message ? e.message : "try again")); $("saveRev").disabled = false; return; }
+  $("saveRev").disabled = false; updateProgress();
+  if (next && S.ri < DATA.reversals.length - 1) S.ri++;
+  loadRDraft(); renderRev();
+}
+
+// ---------------------------------------------------------------- answers view
+function renderAns() {
+  $("ansWhere").textContent = db ? "Saved to this page's store, where Claude reads them." : "Saved in this browser only: open the page on claude.ai so Claude can read your answers.";
+  let html = "<thead><tr><th>Concept</th><th>Answered</th><th>Verdicts</th><th>Most picked reason</th><th>Notes</th></tr></thead><tbody>";
+  for (const c of DATA.concepts) { const as = c.examples.map((e) => S.answers[e.id]).filter(Boolean); const cnt = {};
+    as.forEach((a) => a.verdict && (cnt[a.verdict] = (cnt[a.verdict] || 0) + 1)); const rc = {};
+    as.forEach((a) => (a.reasons || []).forEach((r) => (rc[r] = (rc[r] || 0) + 1)));
+    const top = Object.entries(rc).sort((x, y) => y[1] - x[1])[0];
+    const pills = Object.entries(cnt).map(([v, n]) => '<span class="pill ' + v[0] + '">' + VERD[v] + " " + n + "</span>").join(" ");
+    html += "<tr><td>" + esc(c.name) + "</td><td>" + as.length + " / " + c.examples.length + "</td><td>" + (pills || "—") + "</td><td>" + (top ? esc(top[0]) : "—") +
+      "</td><td>" + as.filter((a) => a.note || (a.shapes || []).length).length + "</td></tr>"; }
+  $("ansTable").innerHTML = html + "</tbody>";
+  const rs = Object.values(S.revs);
+  if (!rs.length) { $("ansRev").textContent = "No reversal charts saved yet."; return; }
+  const mine = rs.reduce((s, r) => s + (r.my_turns || 0), 0), sc = rs.reduce((s, r) => s + (r.scanner_mss || 0), 0), mt = rs.reduce((s, r) => s + (r.matched || 0), 0);
+  $("ansRev").innerHTML = "<p>" + rs.length + " of " + DATA.reversals.length + " charts saved. You marked " + mine + " turns, the scanner had " + sc +
+    " structure shifts on the same charts, and " + mt + " matched. That is " + (mine ? Math.round(100 * mt / mine) : 0) + "% of your turns found by the scanner and " +
+    (sc ? Math.round(100 * mt / sc) : 0) + "% of the scanner's turns that you also marked.</p>";
+}
+
+// ---------------------------------------------------------------- store
+async function put(col, id, doc) {
+  if (db) { await db.collection(col).doc(id).set(doc); }
+  const k = "conceptlab-" + col; const all = store.get(k) || {}; all[id] = doc; store.set(k, all);
+}
+async function loadAnswers() {
+  const local = (k) => store.get("conceptlab-" + k) || {};
+  S.answers = local("concepts"); S.revs = local("reversals");
+  if (!db) return;
+  const timer = new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), 10000));
+  try { const [a, b] = await Promise.race([Promise.all([db.collection("concepts").get(), db.collection("reversals").get()]), timer]);
+    a.docs.forEach((d) => { if (d.exists) S.answers[d.id] = d.data(); }); b.docs.forEach((d) => { if (d.exists) S.revs[d.id] = d.data(); }); }
+  catch (e) { $("status").textContent = "Couldn't load saved answers yet"; }
+}
+const total = () => allExamples().length + DATA.reversals.length;
+const doneCount = () => Object.keys(S.answers).length + Object.keys(S.revs).length;
+function updateProgress() { const d = doneCount(), t = total(); $("progtext").textContent = d + " of " + t; $("progbar").style.width = (100 * d / t) + "%"; }
+
+// ---------------------------------------------------------------- tabs + wiring
+function showTab(t) { S.tab = t; for (const k of ["learn", "rev", "ans"]) { $("view-" + k).hidden = k !== t; $("tab-" + k).setAttribute("aria-selected", String(k === t)); }
+  try { history.replaceState(null, "", "#" + t); } catch (e) { location.hash = t; }
+  if (t === "learn") renderLearn(); if (t === "rev") renderRev(); if (t === "ans") renderAns(); }
+function wire() {
+  document.querySelectorAll(".tab").forEach((b) => (b.onclick = () => showTab(b.dataset.tab)));
+  toolbar($("toolsLearn"), TOOLS, setTool, true, [["Undo", () => { S.draft.shapes.pop(); paintLearn(); }], ["Clear", () => { S.draft.shapes = []; paintLearn(); }]]);
+  toolbar($("toolsRev"), REV_TOOLS.concat(TOOLS.filter(([k]) => ["pointer", "line", "box", "pen", "text", "erase"].includes(k))), setTool, false,
+    [["Undo", () => { S.rdraft.shapes.pop(); paintRev(); }], ["Clear", () => { S.rdraft.shapes = []; paintRev(); }]]);
+  setTool("pointer");
+  surface($("cvMine"), $("wrapMine"), learnCtx); surface($("cvRev"), $("wrapRev"), revCtx);
+  document.querySelectorAll("#verdicts .vb").forEach((b) => (b.onclick = () => { S.draft.verdict = b.dataset.v;
+    document.querySelectorAll("#verdicts .vb").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); }));
+  $("showmarks").onchange = () => paintLearn(); $("ghost").onchange = () => paintLearn();
+  $("saveLearn").onclick = () => saveLearn(true);
+  $("skipLearn").onclick = () => { const c = concept(); if (S.ei < c.examples.length - 1) S.ei++; else if (S.ci < DATA.concepts.length - 1) { S.ci++; S.ei = 0; } loadDraft(); renderLearn(); };
+  $("revPrev").onclick = () => { if (S.ri > 0) { S.ri--; loadRDraft(); renderRev(); } };
+  $("revNext").onclick = () => { if (S.ri < DATA.reversals.length - 1) { S.ri++; loadRDraft(); renderRev(); } };
+  $("noRev").onclick = () => { S.rdraft.none = !S.rdraft.none; $("noRev").setAttribute("aria-pressed", String(S.rdraft.none)); };
+  $("reveal").onclick = () => { S.rdraft.revealed = true; $("showRevScan").checked = true; showResult(); paintRev(); };
+  $("showRevScan").onchange = () => { if ($("showRevScan").checked) { S.rdraft.revealed = true; showResult(); } paintRev(); };
+  $("saveRev").onclick = () => saveRev(true);
+  document.addEventListener("keydown", (e) => { if (e.target.closest("textarea, input")) return;
+    if (S.tab === "learn") { const v = {"1": "right", "2": "partly", "3": "wrong", "4": "unsure"}[e.key];
+      if (v) document.querySelector('#verdicts .vb[data-v="' + v + '"]').click();
+      if (e.key === "ArrowRight" && S.ei < concept().examples.length - 1) { S.ei++; loadDraft(); renderLearn(); }
+      if (e.key === "ArrowLeft" && S.ei > 0) { S.ei--; loadDraft(); renderLearn(); } }
+    if (S.tab === "rev") { if (e.key === "ArrowRight") $("revNext").click(); if (e.key === "ArrowLeft") $("revPrev").click(); } });
+  const ro = new ResizeObserver(() => { if (!DATA) return; if (S.tab === "learn") paintLearn(); if (S.tab === "rev") paintRev(); });
+  ro.observe($("cvScan")); ro.observe($("cvRev"));
+  const mq = matchMedia("(prefers-color-scheme: dark)"); mq.addEventListener && mq.addEventListener("change", () => { if (S.tab === "learn") paintLearn(); if (S.tab === "rev") paintRev(); });
+  new MutationObserver(() => { if (DATA) { if (S.tab === "learn") paintLearn(); if (S.tab === "rev") paintRev(); } }).observe(document.documentElement, {attributes: true, attributeFilter: ["data-theme"]});
+}
+
+async function boot() {
+  wire();
+  try { DATA = await (await fetch("data.json")).json(); }
+  catch (e) { $("status").textContent = "Couldn't load the charts. Reload the page."; return; }
+  try { db = window.claude && window.claude.use ? await window.claude.use("db") : null; } catch (e) { db = null; }
+  await loadAnswers();
+  $("status").textContent = db ? "Answers save for Claude" : "Saving in this browser only";
+  S.ci = Math.max(0, DATA.concepts.findIndex((c) => c.examples.some((e) => !S.answers[e.id]))); S.ei = firstOpen(concept());
+  S.ri = Math.max(0, DATA.reversals.findIndex((r) => !S.revs[r.id]));
+  loadDraft(); loadRDraft(); updateProgress();
+  const h = (location.hash || "").slice(1); showTab(["learn", "rev", "ans"].includes(h) ? h : "learn");
+}
+boot();
+})();
+</script>
