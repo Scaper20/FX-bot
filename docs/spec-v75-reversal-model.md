@@ -85,3 +85,10 @@ version (against the daily trend) to the scanner as watch only, whatever this sh
 -0.26R (main +1.81R on 5, fresh -1.00R on 3, other +0.78R on 10, new 15 -0.72R on 40; before 2024 -0.45R, from 2024
 +0.04R; t -0.89); target 9.1% vs 11.5% chance; with the daily trend 25 trades -0.12R. With room to reach the target,
 the daily version still loses. The H4 lead stays unconfirmed; Ore chose to add it as watch only anyway (forward record).
+
+## Live, watch only (2 Dec 2026, engine v2.14)
+The H4 version against the daily trend runs on the scanner as the **Reversal** strategy, watch only (Ore's choice):
+version A, no reaction filter, range-high target, only against the live D1 trend; never recommended, never emailed.
+The rule now lives in `engine/reversal.py` and the backtest imports it (GBP/USD re-run identical). The live scanner,
+replayed at every backtest trade against the D1 trend, gave the same entry, stop and target on 12/12 GBP/USD and 7/7
+gold trades (`scripts/check_reversal_live.py`). The forward record on the site is the test.

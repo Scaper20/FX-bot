@@ -18,7 +18,8 @@ SUBJECT = "Setup Scanner: "
 
 NY = "America/New_York"
 DEFAULTS = {"new": True, "outcomes": True, "digest": True, "filtered": False, "smc": True, "irl_erl": True, "toni": True,
-            "lingard": True, "ore_poi": True, "max_per_day": 30}
+            "lingard": True, "ore_poi": True, "reversal": False,
+            "max_per_day": 30}
 
 
 def kind(card: dict) -> str:
@@ -28,7 +29,10 @@ def kind(card: dict) -> str:
 
 def wanted(card: dict, p: dict) -> bool:
     """New-setup alert switch: each strategy has its own (CRT: 'new', order block: 'smc')."""
-    if not p.get(strategies.STRATEGIES[strategies.strategy_of(card)]["alert"], True):
+    st = strategies.STRATEGIES[strategies.strategy_of(card)]
+    if st.get("watch_only"):                       # watch-only strategies are never emailed (Ore, 2 Dec 2026)
+        return False
+    if not p.get(st["alert"], True):
         return False
     return bool(card["recommended"] or p["filtered"])
 

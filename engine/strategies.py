@@ -87,6 +87,23 @@ STRATEGIES = {
         "alert": "ore_poi",
         "practice": False,
     },
+    "reversal": {
+        "name": "Reversal",
+        "long": "Reversal · H4 range swept → H1 close through the swing",
+        "rules_word": "the reversal rules",
+        "short": ("Against the D1 trend: H4 range low/high (held 3+ H4 candles) swept, an H1 candle body closes through "
+                  "the last small swing, M15 order block else FVG at the low/high, target the far side of the H4 range"),
+        "evidence": ("Spec v75 (backtest 2022-26, 24 markets): the full rule 361 trades +0.11R, fails (without the 5 "
+                     "biggest winners -0.04R). Against the D1 trend 199 trades +0.37R (t 1.90) - a lead found after "
+                     "seeing the results, not a proven edge; with the D1 trend -0.22R. Its fair tests one timeframe up "
+                     "failed: D1/H4/H1 against the daily trend -0.09R over 58 (v75b, 5-day hold) and -0.26R (v75c, "
+                     "28-day hold). The forward record here is the test."),
+        "report": "backtest/reports/reversal_v75.md",
+        "alert": "reversal",
+        "practice": False,
+        "watch_only": ("Watch only (Ore's choice, 2 Dec 2026): it failed every fair test (specs v75, v75b, v75c). Shown "
+                       "to build a real forward record; never recommended and never emailed."),
+    },
 }
 DEFAULT = "crt"
 

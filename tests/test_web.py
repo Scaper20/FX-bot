@@ -455,3 +455,27 @@ def test_losses_review_flow(env):
     assert "1 of" in st and "Against the higher-timeframe direction" in st
     assert c.post(f"/losses/{x['id']}", data={"csrf": tok, "verdict": "nope"}).status_code == 400
     assert c.get("/losses/L-nope").status_code == 404
+
+
+def test_reversal_card_is_watch_only_and_rendered(env):
+    """The Reversal strategy (spec v75, watch only): logged and shown, never recommended (a v75 backtest trade against
+    the D1 trend on GBP/USD decided on 9 Mar 2023 00:00 GMT+0)."""
+    app, store, clock = env
+    c = app.test_client()
+    login(c)
+    feed = app.extensions["feed_factory"]()
+    service.run_scan(store, feed, pd.Timestamp("2023-03-09 00:05", tz="UTC"), trigger="test", counts_credits=False)
+    rows = [r for r in store.list_setups(source="live") if r["card"].get("strategy") == "reversal"]
+    assert rows, "expected the reversal setup to be logged"
+    r = rows[0]
+    op = r["card"]["options"][0]
+    assert not r["recommended"] and r["card"]["direction"] == "long"            # a buy against the bearish D1 trend
+    assert (op["entry"], op["stop"], op["target"]) == pytest.approx((1.18371, 1.18004, 1.21473))   # = the backtest
+    page = c.get(f"/setup/{r['id']}").get_data(as_text=True)
+    assert "Reversal" in page and "strategy watch only" in page and STRATEGIES["reversal"]["evidence"][:30] in page
+    titles = {lv["title"] for lv in c.get(f"/api/chart/setup/{r['id']}").get_json()["levels"]}
+    assert {"Entry (zone edge)", "Stop", "Target", "MSS level"} <= titles
+    assert "Reversal" in c.get("/strategy").get_data(as_text=True)
+    assert r["id"] in c.get("/journal?strategy=reversal").get_data(as_text=True)
+    for path in ("/?strategy=reversal", "/performance", "/settings"):
+        assert c.get(path).status_code == 200

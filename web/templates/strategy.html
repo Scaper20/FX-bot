@@ -130,5 +130,18 @@
   </ol>
   <p class="muted small">Tracking shows: the D1 trend; every untouched H4 zone on the right side of price (all stay in play; the nearest is drawn) and how far price is from the nearest; once it's tapped, the M15 pattern it is waiting for.</p>
 </section>
+<h2 id="reversal" style="margin-top:22px">7 · Reversal (H4 range swept → H1 close through the swing)</h2>
+<section class="card">
+  <p class="small"><span class="pill warn">Watch only</span> {{ strategies.reversal.watch_only }}</p>
+  <p class="small"><b>Evidence, honestly:</b> {{ strategies.reversal.evidence }} Report: v75 on <a href="{{ url_for('backtest') }}">Backtest</a>.</p>
+  <ol>
+    <li><b>Direction:</b> only <b>against the D1 trend</b> (the start of a new daily leg). With the D1 trend the backtest lost (-0.22R).</li>
+    <li><b>Liquidity:</b> the H4 dealing-range low (buys) or high (sells), fixed for at least 3 H4 candles, is traded through for the first time. If an H4 candle <b>closes</b> beyond it first, it's a break, not a sweep: no setup.</li>
+    <li><b>Turn (your rule, Concept Lab):</b> within 24 H1 candles, an H1 candle <b>body closes through the last small swing</b> (3-candle swing) made before the low (high).</li>
+    <li><b>Entry on M15:</b> your 2/3-candle order block at the M15 candle with the sweep's low (high), else the first FVG of the move away. Limit at its near edge, valid 16 M15 candles.</li>
+    <li><b>Stop:</b> beyond the sweep + 2 spreads. <b>Target:</b> the far side of the H4 range (at least 3R, else no trade). Closed after 5 days.</li>
+  </ol>
+  <p class="muted small">Same code as the v75 backtest (engine/reversal.py); the live scanner replayed at every backtest trade against the D1 trend on GBP/USD and gold gave the same entry, stop and target (19 of 19). Not emailed, and never counted as a recommended setup.</p>
+</section>
 <p class="small"><b>Tracking on Find a setup:</b> each of these strategies shows, per pair, which step it is on (trend, structure, inducement or pullback), with the level that has to break and how far price is from it.</p>
 {% endblock %}
