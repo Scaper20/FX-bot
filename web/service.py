@@ -367,7 +367,7 @@ def run_scan(store, feed, now: pd.Timestamp | None = None, trigger: str = "manua
         st = track_card_options(markets[r["pair"]], card_like, spreads[r["pair"]])
         st = _unknown_if_uncovered(st, markets[r["pair"]], card_like)
         # trade updates for the option that matters: Ore's Take, else the top-ranked one
-        if r.get("recommended") or r["id"] in taken:
+        if r.get("recommended") or r["id"] in taken or alerts.prefs(settings).get("all_updates"):
             oid = taken.get(r["id"]) or r["card"].get("best")
             what = alerts.transition((r.get("status") or {}).get(oid), st.get(oid))
             if what:
@@ -393,7 +393,12 @@ def run_scan(store, feed, now: pd.Timestamp | None = None, trigger: str = "manua
         if note:
             notes.append(note)
     try:
-        for note in (alerts.send_scan_alert(store, settings, new_alert_cards, events, base_url),
+        try:                                          # tracking changes since the previous scan (Ore: every move)
+            steps = alerts.step_changes((store.last_scan() or {}).get("result"), res.get("smc_watch", []),
+                                        res.get("watch", []))
+        except Exception:                             # noqa: BLE001
+            steps = []
+        for note in (alerts.send_scan_alert(store, settings, new_alert_cards, events, base_url, steps),
                      alerts.maybe_send_digest(store, settings, now, base_url)):
             if note:
                 notes.append(note)

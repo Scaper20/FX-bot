@@ -19,7 +19,9 @@ SUBJECT = "Setup Scanner: "
 NY = "America/New_York"
 DEFAULTS = {"new": True, "outcomes": True, "digest": True, "filtered": False, "smc": True, "irl_erl": True, "toni": True,
             "lingard": True, "ore_poi": True, "reversal": False,
-            "max_per_day": 30}
+            "every_strategy": False, "all_updates": False, "steps": False, "max_per_day": 30}
+# every_strategy: new setups of every strategy (paused, watch only, filtered) even in prop mode; all_updates: trade
+# updates for every logged setup; steps: tracking-line step changes and new CRT sweeps (Ore, 2 Dec 2026)
 
 
 def kind(card: dict) -> str:
@@ -30,7 +32,9 @@ def kind(card: dict) -> str:
 def wanted(card: dict, p: dict) -> bool:
     """New-setup alert switch: each strategy has its own (CRT: 'new', order block: 'smc')."""
     st = strategies.STRATEGIES[strategies.strategy_of(card)]
-    if st.get("watch_only"):                       # watch-only strategies are never emailed (Ore, 2 Dec 2026)
+    if p.get("every_strategy"):                    # Ore, 2 Dec 2026: alerts for every strategy and pair
+        return True
+    if st.get("watch_only"):                       # watch-only strategies are emailed only with every_strategy
         return False
     if not p.get(st["alert"], True):
         return False
@@ -79,6 +83,57 @@ def outcome_line(ev: dict, base: str) -> tuple[str, str]:
     return text, html
 
 
+def _wkey(w: dict) -> str:
+    return f"{w.get('pair')}|{w.get('strategy')}"
+
+
+def step_changes(prev: dict | None, smc_now: list[dict], crt_now: list[dict]) -> list[dict]:
+    """What moved since the previous scan: a smart-money tracking line changed step, direction or title, or a new
+    CRT sweep heads-up appeared (or came back inside). Pairs missing from either scan are skipped (not scanned)."""
+    prev = prev or {}
+    before = {_wkey(w): w for w in prev.get("smc_watch") or []}
+    out = []
+    for w in smc_now:
+        o = before.get(_wkey(w))
+        if o is None:
+            continue
+        if (o.get("step"), o.get("direction"), o.get("title")) != (w.get("step"), w.get("direction"), w.get("title")):
+            out.append({"kind": "smc", "pair": w["pair"], "strategy": w["strategy"], "tf": w.get("tf"),
+                        "step": w.get("step"), "steps": w.get("steps"), "direction": w.get("direction"),
+                        "title": w.get("title"), "text": w.get("text", ""), "was": o.get("title")})
+    old_pairs = {w.get("pair") for w in prev.get("watch") or []} | {w.get("pair") for w in prev.get("smc_watch") or []}
+    ckey = lambda w: f"{w.get('pair')}|{w.get('range_tf')}|{w.get('range_open')}|{w.get('direction')}"  # noqa: E731
+    cb = {ckey(w): w for w in prev.get("watch") or []}
+    for w in crt_now:
+        if w.get("pair") not in old_pairs:
+            continue
+        o = cb.get(ckey(w))
+        if o is None or bool(o.get("back_inside")) != bool(w.get("back_inside")):
+            out.append({"kind": "crt", "pair": w["pair"], "range_tf": w.get("range_tf"), "direction": w.get("direction"),
+                        "back_inside": bool(w.get("back_inside")), "new": o is None,
+                        "level": w.get("range_low") if w.get("direction") == "long" else w.get("range_high")})
+    return out
+
+
+def step_line(e: dict, base: str) -> tuple[str, str]:
+    if e["kind"] == "crt":
+        side = "low" if e["direction"] == "long" else "high"
+        what = (f"{e['range_tf']} candle traded beyond the previous {side} ({_price(e['pair'], e['level'])})"
+                if e["new"] else f"{e['range_tf']} sweep of the previous {side}")
+        what += (", now back inside: possible CRT " + e["direction"]) if e["back_inside"] else ", not back inside yet"
+        text = f"{e['pair']} CRT: {what}\n  {base}/"
+        html = f'<p><b>{escape(e["pair"])}</b> CRT: {escape(what)} · <a href="{base}/">Open</a></p>'
+        return text, html
+    name = strategies.STRATEGIES.get(e["strategy"], {}).get("name", e["strategy"])
+    d = f" {e['direction']}" if e.get("direction") else ""
+    head = f"{e['pair']} {name}{d}: step {e.get('step')}/{e.get('steps')} {e.get('title')} (was: {e.get('was')})"
+    text = f"{head}\n  {e.get('text', '')}\n  {base}/?strategy={e['strategy']}"
+    html = (f'<p><b>{escape(e["pair"])} {escape(name)}{escape(d)}</b>: step {e.get("step")}/{e.get("steps")} '
+            f'<b>{escape(str(e.get("title")))}</b> (was: {escape(str(e.get("was")))})<br>{escape(e.get("text", ""))}<br>'
+            f'<a href="{base}/?strategy={escape(e["strategy"])}">Open</a></p>')
+    return text, html
+
+
 def transition(old: dict | None, new: dict | None) -> str | None:
     """What changed for one option between two scans (None = nothing worth telling)."""
     old, new = old or {}, new or {}
@@ -105,7 +160,8 @@ def _budget_ok(store, settings: dict, n: int = 1) -> bool:
     return True
 
 
-def send_scan_alert(store, settings: dict, new_cards: list[dict], events: list[dict], base: str) -> str | None:
+def send_scan_alert(store, settings: dict, new_cards: list[dict], events: list[dict], base: str,
+                    steps: list[dict] | None = None) -> str | None:
     """One email for everything found in a scan. Returns a note for the scan log, or None."""
     to = settings.get("owner_email")
     p = prefs(settings)
@@ -113,10 +169,12 @@ def send_scan_alert(store, settings: dict, new_cards: list[dict], events: list[d
         return None
     cards = [c for c in new_cards if wanted(c, p)]
     from . import prop
-    if prop.plan(settings)["on"]:                    # prop mode: only the prop plan's strategies are emailed
+    prop_on = prop.plan(settings)["on"]
+    if prop_on and not p.get("every_strategy"):      # prop mode: only the prop plan's strategies are emailed
         cards = [c for c in cards if prop.in_plan(settings, strategies.strategy_of(c))]
     evs = events if p["outcomes"] else []
-    if not cards and not evs:
+    stp = (steps or []) if p.get("steps") else []
+    if not cards and not evs and not stp:
         return None
     if not _budget_ok(store, settings):
         return "owner alert skipped: daily email cap reached"
@@ -127,6 +185,8 @@ def send_scan_alert(store, settings: dict, new_cards: list[dict], events: list[d
         parts_h.append(f"<h3>New setup{'s' if len(cards) > 1 else ''}</h3>")
         for c in cards:
             t, h = new_setup_line(c, base, tz)
+            if prop_on and not prop.in_plan(settings, strategies.strategy_of(c)):
+                t, h = t.replace("\n", " · not in your prop plan\n", 1), h.replace("<br>", " · not in your prop plan<br>", 1)
             parts_t.append(t)
             parts_h.append(h)
     if evs:
@@ -136,11 +196,20 @@ def send_scan_alert(store, settings: dict, new_cards: list[dict], events: list[d
             t, h = outcome_line(e, base)
             parts_t.append(t)
             parts_h.append(h)
+    if stp:
+        parts_t.append("TRACKING (what the scanner is waiting for)")
+        parts_h.append("<h3>Tracking: what changed</h3>")
+        for e in stp:
+            t, h = step_line(e, base)
+            parts_t.append(t)
+            parts_h.append(h)
     bits = []
     if cards:
         bits.append(f"{len(cards)} new setup{'s' if len(cards) > 1 else ''}")
     if evs:
         bits.append(f"{len(evs)} update{'s' if len(evs) > 1 else ''}")
+    if stp:
+        bits.append(f"{len(stp)} tracking change{'s' if len(stp) > 1 else ''}")
     subject = SUBJECT + ", ".join(bits)
     footer_t = "\n\nSetups that match your rules, with their historical results. Not advice; check your own chart. Change alerts in Settings."
     footer_h = ('<p style="color:#5B6577;font-size:12px">Setups that match your rules, with their historical results. '

@@ -555,6 +555,8 @@ def create_app(store=None, feed=None, now_fn=None) -> Flask:
                            "toni": bool(f.get("alert_toni")),
                            "lingard": bool(f.get("alert_lingard")),
                            "ore_poi": bool(f.get("alert_ore_poi")),
+                           "every_strategy": bool(f.get("alert_every_strategy")),
+                           "all_updates": bool(f.get("alert_all_updates")), "steps": bool(f.get("alert_steps")),
                            "max_per_day": int(_num(f.get("alert_max"), 30))},
                 "spreads_confirmed": True,
                 "reminders": {"community": bool(f.get("rem_community")), "owner": bool(f.get("rem_owner")),

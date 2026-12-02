@@ -37,6 +37,10 @@
       <label class="row" style="color:inherit;margin:4px 0"><input type="checkbox" name="alert_ore_poi" value="1" style="width:auto" {{ 'checked' if al.get('ore_poi', true) }}> New <b>Ore's model</b> setups (H4 POI → M15)</label>
       <label class="row" style="color:inherit;margin:4px 0"><input type="checkbox" name="alert_outcomes" value="1" style="width:auto" {{ 'checked' if al.get('outcomes', true) }}> Trade updates: entry filled, target, stop (my Takes and setups matching the rules, any strategy)</label>
       <label class="row" style="color:inherit;margin:4px 0"><input type="checkbox" name="alert_digest" value="1" style="width:auto" {{ 'checked' if al.get('digest', true) }}> Daily summary after the New York close</label>
+      <p class="small muted" style="margin:10px 0 2px"><b>Everything</b> (each scan still sends one email at most):</p>
+      <label class="row" style="color:inherit;margin:4px 0"><input type="checkbox" name="alert_every_strategy" value="1" style="width:auto" {{ 'checked' if al.get('every_strategy', false) }}> Every new setup from every strategy and pair: paused, watch-only (Reversal) and skipped by a rule too, even in prop mode (each line says if a rule is not met or it is not in your prop plan)</label>
+      <label class="row" style="color:inherit;margin:4px 0"><input type="checkbox" name="alert_all_updates" value="1" style="width:auto" {{ 'checked' if al.get('all_updates', false) }}> Trade updates for every logged setup, not only my Takes and rule matches</label>
+      <label class="row" style="color:inherit;margin:4px 0"><input type="checkbox" name="alert_steps" value="1" style="width:auto" {{ 'checked' if al.get('steps', false) }}> Tracking changes: a strategy moves a step on a pair (trend, MSS, zone tapped, ranging...) and new CRT sweeps</label>
       <label for="am">Maximum alert emails per day</label>
       <input id="am" name="alert_max" inputmode="numeric" value="{{ al.get('max_per_day', 30) }}" style="max-width:120px">
     </fieldset>

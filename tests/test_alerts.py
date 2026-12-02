@@ -104,3 +104,69 @@ def test_each_strategy_has_its_own_new_setup_switch():
     assert alerts.kind(ob) == "H1 order block · D1+H4 trend" and alerts.kind(crt) == "H4 CRT"
     toni = {"recommended": True, "strategy": "toni", "model": "toni"}
     assert alerts.wanted(toni, alerts.prefs({})) and not alerts.wanted(toni, alerts.prefs({"alerts": {"toni": False}}))
+
+
+def _card(strategy, cid, rec=True):
+    op = {"id": "o", "entry": 1.3, "stop": 1.29, "target": 1.33, "rr": 3.0, "chance": 0.25, "entry_tf": "H1",
+          "trigger": "SMC", "decision_time": "2026-12-01T10:00:00+00:00"}
+    return {"id": cid, "strategy": strategy, "pair": "GBPUSD", "direction": "long", "recommended": rec,
+            "range_tf": "H1", "options": [op]}
+
+
+def test_every_strategy_sends_all_even_in_prop_mode(box):
+    """Ore, 2 Dec 2026: alerts for every strategy and pair (paused, watch only, filtered), even in prop mode."""
+    from web.store import MemoryStore
+    store = MemoryStore()
+    s = store.get_settings()
+    s["owner_email"] = "me@example.com"
+    s["prop"] = {**(s.get("prop") or {}), "on": True, "strategies": ["ore_poi", "irl_erl"]}
+    cards = [_card("crt", "a"), _card("reversal", "b", rec=False), _card("toni", "c", rec=False), _card("ore_poi", "d")]
+    s["alerts"] = dict(alerts.DEFAULTS)
+    alerts.send_scan_alert(store, s, cards, [], "https://x")
+    assert len(box) == 1 and "Ore's model" in box[0]["text"] and "Reversal" not in box[0]["text"]
+    s["alerts"] = {**alerts.DEFAULTS, "every_strategy": True}
+    alerts.send_scan_alert(store, s, cards, [], "https://x")
+    t = box[1]["text"]
+    assert all(x in t for x in ("CRT", "Reversal", "Toni", "Ore's model")) and "not in your prop plan" in t
+    assert t.count("a rule is NOT met") == 2
+
+
+def test_step_changes_and_email(box):
+    from web.store import MemoryStore
+    prev = {"smc_watch": [{"pair": "GBPUSD", "strategy": "irl_erl", "step": 1, "direction": None, "title": "Bias"},
+                          {"pair": "XAUUSD", "strategy": "lingard", "step": 2, "direction": "long", "title": "Waiting"}],
+            "watch": [{"pair": "GBPUSD", "range_tf": "H4", "range_open": "t0", "direction": "short",
+                       "range_high": 1.31, "back_inside": False}]}
+    smc_now = [{"pair": "GBPUSD", "strategy": "irl_erl", "step": 2, "steps": 3, "direction": "short",
+                "title": "Waiting for the H1 MSS", "text": "A candle must close below 1.30"},
+               {"pair": "XAUUSD", "strategy": "lingard", "step": 2, "direction": "long", "title": "Waiting"},
+               {"pair": "EURUSD", "strategy": "toni", "step": 2, "title": "x"}]        # not in the previous scan
+    crt_now = [{"pair": "GBPUSD", "range_tf": "H4", "range_open": "t0", "direction": "short", "range_high": 1.31,
+                "back_inside": True},
+               {"pair": "GBPUSD", "range_tf": "D1", "range_open": "t1", "direction": "long", "range_low": 1.29,
+                "back_inside": False}]
+    ch = alerts.step_changes(prev, smc_now, crt_now)
+    assert [(c["kind"], c["pair"]) for c in ch] == [("smc", "GBPUSD"), ("crt", "GBPUSD"), ("crt", "GBPUSD")]
+    assert alerts.step_changes(None, smc_now, crt_now) == []
+    store = MemoryStore()
+    s = store.get_settings()
+    s["owner_email"] = "me@example.com"
+    s["alerts"] = dict(alerts.DEFAULTS)
+    assert alerts.send_scan_alert(store, s, [], [], "https://x", ch) is None              # switch off: nothing
+    s["alerts"] = {**alerts.DEFAULTS, "steps": True}
+    alerts.send_scan_alert(store, s, [], [], "https://x", ch)
+    t = box[0]["text"]
+    assert "3 tracking changes" in box[0]["subject"] and "Waiting for the H1 MSS" in t and "back inside" in t
+
+
+def test_all_updates_tracks_every_setup(env, box):
+    """With all_updates on, trade updates come for setups that are not recommended and not taken too."""
+    app, store, clock = env
+    owner(store, filtered=True, all_updates=True, every_strategy=True, max_per_day=500)
+    feed = app.extensions["feed_factory"]()
+    for t in pd.date_range("2023-03-01", "2023-03-24", freq="8h", tz="UTC"):
+        if t.weekday() < 5:
+            service.run_scan(store, feed, t, trigger="test", counts_credits=False, base_url="https://s")
+    other = {r["id"] for r in store.list_setups(source="live") if not r["recommended"]}
+    updates = "".join(m["text"].split("TRADE UPDATES", 1)[1] for m in box if "TRADE UPDATES" in m["text"])
+    assert other and any(f"/setup/{i}" in updates for i in other), "an update for a setup that is not recommended"
