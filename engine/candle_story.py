@@ -173,7 +173,21 @@ def stories_at(flags: pd.DataFrame, k: int) -> list[str]:
     return [s for s in STORIES if bool(row[s])]
 
 
-def narrate(F: pd.DataFrame, k: int, flags: pd.DataFrame | None = None, tf_word: str = "day") -> str:
+REL_STORIES = {"crt_bull", "crt_bear", "crt_bull_body", "crt_bear_body", "breakout_up", "breakout_down"}
+
+
+def name_for(story: str, tf_word: str = "day") -> str:
+    """Pattern name in the words of the timeframe ("yesterday" only on D1)."""
+    n = NAMES[story]
+    if tf_word == "day":
+        return n
+    return (n.replace("yesterday's", f"the previous {tf_word}'s").replace("big day", f"big {tf_word}")
+            .replace("small day", f"small {tf_word}").replace("inside day", f"inside {tf_word}")
+            .replace("outside day", f"outside {tf_word}"))
+
+
+def narrate(F: pd.DataFrame, k: int, flags: pd.DataFrame | None = None, tf_word: str = "day",
+            card: bool = False) -> str:
     """Plain-words story of candle k: who controlled, what was rejected, what it did against the last one."""
     fl = flags if flags is not None else classify(F)
     r = fl.iloc[k]
@@ -203,7 +217,81 @@ def narrate(F: pd.DataFrame, k: int, flags: pd.DataFrame | None = None, tf_word:
             rel.append(f"It stayed inside the previous {tf_word}'s range")
     if rel:
         parts.append(rel[0] + ".")
-    named = [NAMES[s] for s in stories_at(fl, k)]
+    named = ([name_for(s, tf_word) for s in stories_at(fl, k) if s not in REL_STORIES] if card
+             else [NAMES[s] for s in stories_at(fl, k)])
     if named:
         parts.append("Patterns: " + ", ".join(named) + ".")
     return " ".join(parts)
+
+
+# ---------------------------------------------------------------- the story on every setup card (display only)
+
+TF_WORD = {"W1": "week", "D1": "day", "H4": "4-hour candle", "H1": "hour", "M15": "15-minute candle"}
+LOOKBACK = 10
+CAVEAT = ("Context only. In tests (v80-v82) candle stories, single or over many candles, did not predict "
+          "direction or improve these strategies.")
+
+
+def weekly(D1: pd.DataFrame, now: pd.Timestamp) -> pd.DataFrame:
+    """W1 from complete D1 candles: week = Monday of the trading day; the week counts once Friday's day has closed."""
+    if D1.empty:
+        return D1[["open", "high", "low", "close"]]
+    lab = D1.index.normalize() - pd.to_timedelta(D1.index.weekday, unit="D")
+    W = D1.groupby(lab).agg({"open": "first", "high": "max", "low": "min", "close": "last"})
+    done = (W.index + pd.Timedelta("5D")) <= now
+    return W[done]
+
+
+def recent(F: pd.DataFrame, n: int = LOOKBACK, tf_word: str = "candle") -> str:
+    """Plain words for the last n complete candles."""
+    if len(F) < max(n, 2) + 20:
+        return "Not enough history yet."
+    x = F.tail(n)
+    o, h, l, c = (x[k].to_numpy(float) for k in ("open", "high", "low", "close"))
+    pc = F["close"].shift().to_numpy(float)[-(n + 20):]
+    tr = np.maximum(F["high"].to_numpy(float)[-(n + 20):] - F["low"].to_numpy(float)[-(n + 20):],
+                    np.maximum(np.abs(F["high"].to_numpy(float)[-(n + 20):] - pc),
+                               np.abs(F["low"].to_numpy(float)[-(n + 20):] - pc)))
+    atr = float(np.nanmean(tr[:20])) or float("nan")
+    ups, downs = int((c > o).sum()), int((c < o).sum())
+    net = (c[-1] - o[0]) / atr if atr > 0 else 0.0
+    move = "net flat" if abs(net) < 0.5 else f"net {'up' if net > 0 else 'down'} {abs(net):.1f}x a normal {tf_word}"
+    parts = [f"Last {n}: {ups} up, {downs} down, {move}."]
+    hi, lo = h.max(), l.min()
+    if hi > lo:
+        p = (c[-1] - lo) / (hi - lo)
+        where = "near the top" if p >= 2 / 3 else "near the bottom" if p <= 1 / 3 else "in the middle"
+        parts.append(f"Price is {where} of their range.")
+    r = h - l
+    a, b = r[: n // 2].mean(), r[n // 2:].mean()
+    if a > 0 and b / a <= 0.75:
+        parts.append("Candles getting smaller (compression).")
+    elif a > 0 and b / a >= 1.3:
+        parts.append("Candles getting bigger (expansion).")
+    ph, pl = h[:-1].max(), l[:-1].min()
+    if l[-1] < pl and c[-1] > pl:
+        parts.append(f"The last one swept the low of the previous {n - 1} and closed back above it.")
+    elif h[-1] > ph and c[-1] < ph:
+        parts.append(f"The last one swept the high of the previous {n - 1} and closed back below it.")
+    elif c[-1] > ph:
+        parts.append(f"The last one closed above the high of the previous {n - 1}.")
+    elif c[-1] < pl:
+        parts.append(f"The last one closed below the low of the previous {n - 1}.")
+    return " ".join(parts)
+
+
+def card_story(frames: dict, now: pd.Timestamp) -> dict:
+    """The candle story for a setup card, top-down W1 to M15, from complete candles only."""
+    out = []
+    F_by = {tf: frames.get(tf) for tf in ("D1", "H4", "H1", "M15")}
+    if F_by["D1"] is not None:
+        F_by["W1"] = weekly(F_by["D1"], now)
+    for tf in ("W1", "D1", "H4", "H1", "M15"):
+        F = F_by.get(tf)
+        if F is None or len(F) < 2:
+            continue
+        F = F[["open", "high", "low", "close"]].astype(float)
+        w = TF_WORD[tf]
+        out.append({"tf": tf, "time": F.index[-1].isoformat(), "last": narrate(F, len(F) - 1, tf_word=w, card=True),
+                    "recent": recent(F, LOOKBACK, w)})
+    return {"as_of": pd.Timestamp(now).isoformat(), "lookback": LOOKBACK, "tfs": out, "note": CAVEAT}

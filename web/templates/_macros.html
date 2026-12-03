@@ -67,6 +67,18 @@
 </div>
 {%- endmacro %}
 
+{% macro candle_story(cs, open=false) -%}
+{% if cs and cs.tfs %}
+<details class="cstory"{{ ' open' if open }}><summary>Candle story · {% for t in cs.tfs %}{{ t.tf }}{{ ' ' if not loop.last }}{% endfor %}</summary>
+  <dl>{% for t in cs.tfs %}
+    <dt>{{ t.tf }} <span class="muted small">candle of {{ t.time[:16].replace('T', ' ').replace(' 00:00', '') }}</span></dt>
+    <dd>{{ t.last }}<br><span class="muted">{{ t.recent }}</span></dd>
+  {% endfor %}</dl>
+  <p class="muted small">Complete candles when the card was first shown ({{ cs.as_of[:16].replace('T', ' ') }} GMT+0), last {{ cs.lookback }} per timeframe. {{ cs.note }}</p>
+</details>
+{% endif %}
+{%- endmacro %}
+
 {% macro summary_card(item, show_review=true) %}
 {% set card = item.card %}{% set row = item.row %}
 {% set op = card.options[0] %}
@@ -92,6 +104,7 @@
     <div title="Prop lots{% if pl.target_risk is defined %}, risk ${{ '%.0f' % pl.target_risk }}{% endif %}{% if pl.capped %}, capped by leverage (max {{ pl.max_lots }}){% endif %}"><small>Prop lots{% if pl.target_risk is defined %} · ${{ '%.0f' % pl.target_risk }}{% endif %}</small><b>{{ '%.2f' % pl.lots if not pl.too_small else '< 0.01' }}{% if pl.capped %}*{% endif %}</b></div>
     {% else %}<div><small>Spread / risk</small><b>{{ pct(op.cost_share, 1) }}</b></div>{% endif %}
   </div>
+  {{ candle_story(card.candles) }}
   <details class="hist"><summary>{{ option_line(card, op) }} · {{ history(op.stats) }}</summary>
     <p class="small" style="margin:6px 0 0">Break-even win rate {{ pct(op.breakeven) if op.breakeven else '—' }} · spread / risk {{ pct(op.cost_share, 1) }}{% if prop_plan.on and pl is defined and pl.target_risk is defined and pl.target_risk < prop_plan.size * prop_plan.risk_pct / 100 - 0.01 %} · prop risk reduced by your plan{% endif %}.
     {% if sid == 'crt' %}History of this option (2021–2024).{% else %}Backtest of this strategy on {{ pair_name(card.pair) }}. {{ strategies[sid].evidence }}{% endif %}</p></details>

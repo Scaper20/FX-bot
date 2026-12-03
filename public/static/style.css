@@ -590,3 +590,10 @@ svg.chart.bars, .card > svg.chart { max-width: 760px; }
 .qcall .qmore { font-size: 12px; color: var(--muted); margin-left: 4px; }
 .qcall.busy { opacity: .55; pointer-events: none; }
 .qcall.saved .q[aria-pressed="true"] { box-shadow: 0 0 0 3px color-mix(in oklch, var(--good) 25%, transparent); }
+
+/* candle story on setup cards (display only) */
+.cstory { margin: 8px 0 0; font-size: 13.5px; }
+.cstory summary { cursor: pointer; color: var(--ink2); font-weight: 500; }
+.cstory dl { margin: 8px 0 0; display: grid; gap: 8px; }
+.cstory dt { font-weight: 600; font-variant-numeric: tabular-nums; }
+.cstory dd { margin: 2px 0 0; line-height: 1.45; }

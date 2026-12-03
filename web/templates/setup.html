@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "_macros.html" import dir_pill, watch_pill, status_pill, history, review_form with context %}
+{% from "_macros.html" import dir_pill, watch_pill, status_pill, history, review_form, candle_story with context %}
 {% block title %}{{ card.pair }} {{ card.direction }} {{ strategy_of(card) == 'crt' and card.range_tf ~ ' CRT' or strategies[strategy_of(card)].name }} · Setup Scanner{% endblock %}
 {% block content %}
 <section class="card">
@@ -84,6 +84,13 @@
   </ul>
   <p class="muted small">In 2021–2023, none of these conditions changed how often targets were reached compared with chance (backtest page). Your judgment is what is being tested.</p>
 </section>
+
+{% if card.candles %}
+<section class="card">
+  <h2>What the candles said</h2>
+  {{ candle_story(card.candles, open=true) }}
+</section>
+{% endif %}
 
 <section class="card">
   <h2>Your review</h2>

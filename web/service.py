@@ -13,6 +13,7 @@ from engine import config as K
 from engine.feeds.twelvedata import CALLS_PER_SCAN, FeedError
 from engine.live import (ENGINE_VERSION, ENTRY_LABEL, MGMT_LABEL, STOP_LABEL, all_tf_candles, compact_candles,
                          scan, track_card_options)
+from engine.candle_story import card_story
 from engine.candles import resample_from
 from engine.setups import Market
 from engine.strategies import STRATEGIES, strategy_of
@@ -348,6 +349,10 @@ def run_scan(store, feed, now: pd.Timestamp | None = None, trigger: str = "manua
         status = track_card_options(mkt, card, spreads[card["pair"]])
         logged = store.get_setup(card["id"])
         if logged is None:
+            try:                                      # the candle story, as it stood when the card was first shown
+                card["candles"] = card_story(mkt.frames, now)
+            except Exception as e:                    # noqa: BLE001  display only: never fail a scan over it
+                errors.append(f"candle story {card['id']}: {type(e).__name__}: {e}")
             store.insert_setup_if_new({
                 "id": card["id"], "source": "live", "pair": card["pair"], "direction": card["direction"],
                 "range_tf": card["range_tf"], "k": card["k"], "range_open": card["range_open"],

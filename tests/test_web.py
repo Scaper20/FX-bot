@@ -41,6 +41,9 @@ def test_scan_review_and_tracking_flow(env):
     # setup page renders charts, options and the review form
     page = c.get(f"/setup/{sid}").get_data(as_text=True)
     assert "<svg" in page and "Entry options, ranked" in page and "Your decision" in page
+    # the candle story is saved with the card when it is first shown, and displayed
+    cs = card_before.get("candles")
+    assert cs and cs["tfs"] and cs["tfs"][-1]["tf"] == "M15" and "What the candles said" in page
     opt = card_before["options"][0]["id"]
     r = c.post(f"/setup/{sid}/review", data={"csrf": tok, "decision": "take", "option_id": opt,
                                              "reasons": ["with_trend", "bogus"], "confidence": "4", "notes": "clean"})
