@@ -220,6 +220,33 @@ def create_app(store=None, feed=None, now_fn=None) -> Flask:
         flash("Review saved. Thank you, this is what teaches the system.", "ok")
         return redirect(url_for("setup", sid=sid, option=rv.get("option_id") or None))
 
+    def _local_back(u):
+        """Only same-site paths may be used as a 'back' target."""
+        return u if (u and u.startswith("/") and not u.startswith("//") and "\\" not in u) else None
+
+    @app.route("/setup/<sid>/quick", methods=["POST"])
+    @login_required
+    def quick_review(sid):
+        """One-click Take / Skip / Unsure from the Journal. Take uses the setup's top-ranked option.
+        If the outcome was already final when the call was made, the note says so (hindsight)."""
+        check_csrf()
+        row = store().get_setup(sid)
+        if not row:
+            abort(404)
+        dec = request.form.get("decision")
+        if dec not in ("take", "skip", "unsure"):
+            abort(400, "Choose take, skip or unsure.")
+        op, st = service._option_outcome(row, None)
+        note = "Quick call from the Journal."
+        if service.is_final(st):
+            note += f" Outcome already shown: {st.get('state') or st.get('status')}."
+        store().add_review({"setup_id": sid, "decision": dec, "option_id": op["id"] if (op and dec == "take") else None,
+                            "reasons": [], "notes": note, "confidence": None})
+        if request.headers.get("X-Requested-With") == "fetch":
+            return {"ok": True, "decision": dec}
+        flash(f"Saved: {dec}.", "ok")
+        return redirect(_local_back(request.form.get("back")) or url_for("journal"))
+
     @app.route("/review/<int:rid>/result", methods=["POST"])
     @login_required
     def review_result(rid):
@@ -229,7 +256,7 @@ def create_app(store=None, feed=None, now_fn=None) -> Flask:
         fields["actual_closed_at"] = pd.Timestamp.now(tz="UTC").isoformat() if f.get("closed") else None
         store().update_review(rid, **fields)
         flash("Result saved.", "ok")
-        return redirect(request.form.get("back") or url_for("journal"))
+        return redirect(_local_back(request.form.get("back")) or url_for("journal"))
 
     @app.route("/journal")
     @login_required

@@ -34,7 +34,12 @@
     <td class="small" data-label="First seen">{{ loc(r.first_seen if r.source == 'live' else r.decision_time) }}</td>
     <td data-label="Setup"><a href="{{ url_for('setup', sid=r.id) }}">{{ r.pair }}</a> {{ dir_pill(r.direction) }} <span class="small">{{ strategies[it.strategy].name }}{{ ' ' ~ r.range_tf if it.strategy == 'crt' }}</span></td>
     <td data-label="Rules">{% if r.recommended %}<span class="pill rec">match</span>{% else %}<span class="pill warn">filtered</span>{% endif %}</td>
-    <td data-label="Your call">{% if it.review %}<span class="pill {{ 'ok' if it.review.decision == 'take' else 'bad' if it.review.decision == 'skip' else 'warn' }}">{{ it.review.decision }}</span>{% else %}<a href="{{ url_for('setup', sid=r.id) }}">review</a>{% endif %}</td>
+    <td data-label="Your call">{% set dcur = it.review.decision if it.review else '' %}
+      <form class="qcall" method="post" action="{{ url_for('quick_review', sid=r.id) }}" aria-label="Your call on {{ r.pair }}">
+        <input type="hidden" name="csrf" value="{{ csrf_token() }}"><input type="hidden" name="back" value="{{ request.full_path }}">
+        {% for d, lab in (('take', 'Take'), ('skip', 'Skip'), ('unsure', 'Unsure')) %}<button type="submit" name="decision" value="{{ d }}" class="q {{ d }}"{% if dcur == d %} aria-pressed="true"{% else %} aria-pressed="false"{% endif %}>{{ lab }}</button>{% endfor %}
+        <a class="qmore" href="{{ url_for('setup', sid=r.id) }}" title="Open the setup: chart, option, reasons and notes">more</a>
+      </form></td>
     <td class="small" data-label="Option scored">{{ it.op.id if it.op else '—' }}</td>
     <td class="num" data-label="Reward : risk">{{ '1:%.1f' % it.op.rr if it.op else '—' }}</td>
     <td data-label="Outcome">{{ status_pill(it.st) }}</td>
@@ -44,5 +49,22 @@
   </tbody>
 </table>
 </div>
-<p class="muted small">"Option scored": your chosen option for Take, otherwise the system's top-ranked option.</p>
+<p class="muted small">Your call: one click saves it (Take uses the top-ranked option). For a different option, reasons or notes, open <b>more</b>. A call made after the outcome is showing is marked as such in its note, so hindsight calls can be told apart. "Option scored": your chosen option for Take, otherwise the system's top-ranked option.</p>
+<script>
+document.querySelectorAll("form.qcall").forEach(function (f) {
+  f.addEventListener("submit", function (e) {
+    var b = e.submitter; if (!b || !window.fetch) return;           // old browsers: normal form post
+    e.preventDefault();
+    var fd = new FormData(f); fd.set("decision", b.value);
+    f.classList.add("busy");
+    fetch(f.action, { method: "POST", body: fd, headers: { "X-Requested-With": "fetch" }, credentials: "same-origin" })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function () {
+        f.querySelectorAll("button.q").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+        f.classList.remove("busy"); f.classList.add("saved"); setTimeout(function () { f.classList.remove("saved"); }, 900);
+      })
+      .catch(function () { f.classList.remove("busy"); f.submit(); });  // fall back to a normal post
+  });
+});
+</script>
 {% endblock %}

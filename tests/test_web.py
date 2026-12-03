@@ -499,3 +499,34 @@ def test_draws_on_liquidity_table_on_home(env):
                 assert r["below"]["level"] < m["price"]
     page = c.get("/").get_data(as_text=True)
     assert "Draws on liquidity" in page and "unfilled FVG" in page
+
+
+def test_quick_call_from_journal(env):
+    app, store, clock = env
+    c = app.test_client()
+    login(c)
+    tok = csrf(c, "/")
+    c.post("/scan", data={"csrf": tok, "force": "1"})
+    live = store.list_setups(source="live")
+    assert live
+    sid = live[0]["id"]
+    # one click from the Journal, sent by the page script
+    r = c.post(f"/setup/{sid}/quick", data={"csrf": tok, "decision": "take"},
+               headers={"X-Requested-With": "fetch"})
+    assert r.status_code == 200 and r.get_json() == {"ok": True, "decision": "take"}
+    revs = store.list_reviews(sid)
+    assert revs and revs[-1]["decision"] == "take" and revs[-1]["option_id"]
+    page = c.get("/journal").get_data(as_text=True)
+    assert 'value="take" class="q take" aria-pressed="true"' in page
+    # a plain form post (no script) redirects back; skip stores no option
+    r = c.post(f"/setup/{sid}/quick", data={"csrf": tok, "decision": "skip", "back": "/journal"})
+    assert r.status_code == 302
+    assert store.list_reviews(sid)[-1]["decision"] == "skip"
+    assert store.list_reviews(sid)[-1]["option_id"] is None
+    # bad input and missing csrf are refused
+    assert c.post(f"/setup/{sid}/quick", data={"csrf": tok, "decision": "buy"}).status_code == 400
+    assert c.post(f"/setup/{sid}/quick", data={"decision": "take"}).status_code in (400, 403)
+    assert c.post("/setup/nope/quick", data={"csrf": tok, "decision": "take"}).status_code == 404
+    # the back target can only be a same-site path
+    r = c.post(f"/setup/{sid}/quick", data={"csrf": tok, "decision": "unsure", "back": "https://evil.example/"})
+    assert r.status_code == 302 and r.headers["Location"].endswith("/journal")
