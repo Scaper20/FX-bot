@@ -533,3 +533,45 @@ def test_quick_call_from_journal(env):
     # the back target can only be a same-site path
     r = c.post(f"/setup/{sid}/quick", data={"csrf": tok, "decision": "unsure", "back": "https://evil.example/"})
     assert r.status_code == 302 and r.headers["Location"].endswith("/journal")
+
+
+def test_candle_read_is_saved_and_measured(env):
+    app, store, clock = env
+    c = app.test_client()
+    login(c)
+    tok = csrf(c, "/")
+    c.post("/scan", data={"csrf": tok, "force": "1"})
+    live = store.list_setups(source="live")
+    sid = live[0]["id"]
+    # the review form asks for the read as one choice and keeps it out of the reasons list
+    page = c.get(f"/setup/{sid}").get_data(as_text=True)
+    assert "Your candle read" in page and 'name="candle_read" value="confirm"' in page
+    assert 'name="reasons" value="candles_confirm"' not in page
+    c.post(f"/setup/{sid}/review", data={"csrf": tok, "decision": "skip", "candle_read": "against",
+                                         "reasons": ["news", "candles_confirm"]})
+    assert store.list_reviews(sid)[-1]["reasons"] == ["news", "candles_against"]
+    # the Journal chips: one tick is saved, both ticked is no read
+    jp = c.get("/journal").get_data(as_text=True)
+    assert 'name="candle_read" value="confirm"' in jp and "Candles ✓" in jp
+    c.post(f"/setup/{sid}/quick", data={"csrf": tok, "decision": "take", "candle_read": "confirm"},
+           headers={"X-Requested-With": "fetch"})
+    assert store.list_reviews(sid)[-1]["reasons"] == ["candles_confirm"]
+    assert 'value="confirm" checked' in c.get("/journal").get_data(as_text=True)
+    c.post(f"/setup/{sid}/quick", data={"csrf": tok, "decision": "take", "candle_read": ["confirm", "against"]},
+           headers={"X-Requested-With": "fetch"})
+    assert store.list_reviews(sid)[-1]["reasons"] == []
+    c.post(f"/setup/{sid}/quick", data={"csrf": tok, "decision": "take", "candle_read": "confirm"},
+           headers={"X-Requested-With": "fetch"})
+    # performance groups reviewed setups by the read
+    perf = service.performance(store)
+    rows = {r["tag"]: r for r in perf["candle_read"]}
+    assert rows["candles_confirm"]["setups"] == 1 and rows["candles_against"]["setups"] == 0
+    assert "Your candle read" in c.get("/performance").get_data(as_text=True)
+
+
+def test_candle_tag_helpers():
+    assert service.candle_tag(["confirm"]) == "candles_confirm"
+    assert service.candle_tag(["against", ""]) == "candles_against"
+    assert service.candle_tag(["confirm", "against"]) is None and service.candle_tag([]) is None
+    assert service.candle_read_of(["news", "candles_against"]) == "candles_against"
+    assert service.candle_read_of(["news"]) is None

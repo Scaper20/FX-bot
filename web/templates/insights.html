@@ -71,6 +71,18 @@
   {% else %}<p class="muted">Not enough overlap yet: {{ d.crowd.items_3plus }} setups have 3+ answers. Each trader sees setups in their own order, so overlap builds as people answer more.</p>{% endif %}
 </section>
 
+{% if d.candle_read and (d.candle_read[0].n or d.candle_read[1].n) %}
+<section class="card">
+  <h2>Does the candle read pay?</h2>
+  <p class="small muted">Practice answers grouped by what the trader said the candles told them, with the top option's actual result. The read is useful if "Candles confirm" is clearly above "Candles against".</p>
+  <div class="tablewrap"><table class="rtable">
+    <thead><tr><th>Candle read</th><th class="num">Answers</th><th class="num">Win rate</th><th class="num">Avg R</th></tr></thead>
+    <tbody>{% for c in d.candle_read %}<tr><td class="full" data-label="Candle read"><b>{{ c.label }}</b></td><td class="num" data-label="Answers">{{ c.n }}</td>
+      <td class="num" data-label="Win rate">{{ '%d%%' % (100 * c.win_rate) if c.win_rate is not none else '—' }}</td><td class="num" data-label="Avg R">{{ rfmt(c.avg_R) }}</td></tr>{% endfor %}</tbody>
+  </table></div>
+</section>
+{% endif %}
+
 <div class="grid two">
 <section class="card">
   <h2>Which reasons pay?</h2>

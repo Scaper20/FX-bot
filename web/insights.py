@@ -177,6 +177,16 @@ def build(store, now: dt.datetime | None = None) -> dict:
     reason_rows = sorted(({"decision": d, "reason": service.REASON_LABEL.get(t, t), "n": len(v), "avg_R": _mean(v)}
                           for (d, t), v in reasons.items()), key=lambda x: (-x["n"]))
 
+    # candle read: does what people said the candles told them separate winners from losers?
+    by_read = defaultdict(list)
+    for r in community + ore:
+        f = facts.get(r["item_id"])
+        if f and f["best_R"] is not None:
+            by_read[service.candle_read_of(r.get("reasons"))].append(f["best_R"])
+    candle_rows = [{"label": lab, "n": len(by_read[k]), "avg_R": _mean(by_read[k]),
+                    "win_rate": (sum(1 for x in by_read[k] if x > 0) / len(by_read[k])) if by_read[k] else None}
+                   for k, lab in service.CANDLE_READ_ROWS]
+
     # confidence: are confident Takes better?
     conf = defaultdict(list)
     for r in community + ore:
@@ -205,7 +215,7 @@ def build(store, now: dt.datetime | None = None) -> dict:
 
     helping = sum(1 for t in traders if t["verdict"] == "good")
     return {"traders": traders, "everyone": everyone, "you": you, "baseline": baseline, "crowd": crowd,
-            "reasons": reason_rows[:20], "confidence": conf_rows,
+            "reasons": reason_rows[:20], "confidence": conf_rows, "candle_read": candle_rows,
             "agreement": {"n": len(agree), "rate": (sum(agree) / len(agree)) if agree else None},
             "activity": activity, "active7": len(active7), "total_answers": len(community),
             "n_traders": len(traders), "helping": helping, "min_takes": MIN_TAKES,

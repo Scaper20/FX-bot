@@ -37,6 +37,11 @@
     <td data-label="Your call">{% set dcur = it.review.decision if it.review else '' %}
       <form class="qcall" method="post" action="{{ url_for('quick_review', sid=r.id) }}" aria-label="Your call on {{ r.pair }}">
         <input type="hidden" name="csrf" value="{{ csrf_token() }}"><input type="hidden" name="back" value="{{ request.full_path }}">
+        {% set crd = (it.review.reasons or []) if it.review else [] %}
+        <span class="cr" role="group" aria-label="Your candle read (optional, tick before your call)">
+          <label class="crc" title="The candles confirm the trade"><input type="checkbox" name="candle_read" value="confirm"{{ ' checked' if 'candles_confirm' in crd }}><span>Candles ✓</span></label>
+          <label class="crc" title="The candles argue against the trade"><input type="checkbox" name="candle_read" value="against"{{ ' checked' if 'candles_against' in crd }}><span>Candles ✗</span></label>
+        </span>
         {% for d, lab in (('take', 'Take'), ('skip', 'Skip'), ('unsure', 'Unsure')) %}<button type="submit" name="decision" value="{{ d }}" class="q {{ d }}"{% if dcur == d %} aria-pressed="true"{% else %} aria-pressed="false"{% endif %}>{{ lab }}</button>{% endfor %}
         <a class="qmore" href="{{ url_for('setup', sid=r.id) }}" title="Open the setup: chart, option, reasons and notes">more</a>
       </form></td>
@@ -49,8 +54,13 @@
   </tbody>
 </table>
 </div>
-<p class="muted small">Your call: one click saves it (Take uses the top-ranked option). For a different option, reasons or notes, open <b>more</b>. The outcome stays hidden until you make your call, so the result can&#39;t sway it. "Option scored": your chosen option for Take, otherwise the system's top-ranked option.</p>
+<p class="muted small">Your call: one click saves it (Take uses the top-ranked option). Tick <b>Candles ✓</b> or <b>Candles ✗</b> first if the candles at the level tell you something; your candle read is then measured on Performance. For a different option, reasons or notes, open <b>more</b>. The outcome stays hidden until you make your call, so the result can&#39;t sway it. "Option scored": your chosen option for Take, otherwise the system's top-ranked option.</p>
 <script>
+document.querySelectorAll(".qcall .cr").forEach(function (g) {          // the two candle chips: one at most
+  g.addEventListener("change", function (e) {
+    if (e.target.checked) g.querySelectorAll("input").forEach(function (x) { if (x !== e.target) x.checked = false; });
+  });
+});
 document.querySelectorAll("form.qcall").forEach(function (f) {
   f.addEventListener("submit", function (e) {
     var b = e.submitter; if (!b || !window.fetch) return;           // old browsers: normal form post

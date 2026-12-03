@@ -48,3 +48,22 @@ def test_dashboard_empty_state(env):
     assert "No answers yet" in page
     assert c.get("/insights").status_code == 200
     assert app.test_client().get("/insights").status_code == 302      # private
+
+
+def test_candle_read_rows(env):
+    app, store, clock = env
+    if not service.practice_items():
+        pytest.skip("practice set not built")
+    facts = insights.item_facts()
+    items = [i for i, f in facts.items() if f["best_R"] is not None][:40]
+    store.community_add_user("reader", "Reader", "h")
+    for i in items:                                   # a perfect candle reader
+        tag = "candles_confirm" if facts[i]["best_R"] > 0 else "candles_against"
+        store.community_add_review({"username_key": "reader", "item_id": i, "decision": "take", "option_id": None,
+                                    "reasons": [tag], "notes": "", "confidence": None})
+    rows = {r["label"]: r for r in insights.build(store)["candle_read"]}
+    assert rows["Candles confirm"]["avg_R"] > 0 > rows["Candles against"]["avg_R"]
+    assert rows["Candles confirm"]["n"] + rows["Candles against"]["n"] == 40 and rows["No candle read"]["n"] == 0
+    c = app.test_client()
+    login(c)
+    assert "Does the candle read pay?" in c.get("/insights").get_data(as_text=True)

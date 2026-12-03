@@ -240,8 +240,9 @@ def create_app(store=None, feed=None, now_fn=None) -> Flask:
         note = "Quick call from the Journal."
         if service.is_final(st):
             note += f" Outcome already shown: {st.get('state') or st.get('status')}."
+        tag = service.candle_tag(request.form.getlist("candle_read"))
         store().add_review({"setup_id": sid, "decision": dec, "option_id": op["id"] if (op and dec == "take") else None,
-                            "reasons": [], "notes": note, "confidence": None})
+                            "reasons": [tag] if tag else [], "notes": note, "confidence": None})
         if request.headers.get("X-Requested-With") == "fetch":
             return {"ok": True, "decision": dec}
         flash(f"Saved: {dec}.", "ok")
@@ -977,7 +978,10 @@ def _review_from_form(f) -> dict:
     decision = f.get("decision")
     if decision not in ("take", "skip", "unsure"):
         abort(400, "Choose take, skip or unsure.")
-    reasons = [r for r in f.getlist("reasons") if r in service.REASON_LABEL]
+    reasons = [r for r in f.getlist("reasons") if r in service.REASON_LABEL and r not in service.CANDLE_READ.values()]
+    tag = service.candle_tag(f.getlist("candle_read"))
+    if tag:
+        reasons.append(tag)
     conf = f.get("confidence")
     return {"decision": decision, "option_id": f.get("option_id") or None, "reasons": reasons,
             "notes": (f.get("notes") or "")[:2000],

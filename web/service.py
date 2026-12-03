@@ -54,10 +54,26 @@ REASONS = [
     ("rr_target", "Target or reward:risk not convincing"),
     ("already_moved", "Price already moved / entry missed"),
     ("liquidity_left", "Liquidity left unswept"),
+    ("candles_confirm", "Your candle read: the candles confirm the trade"),
+    ("candles_against", "Your candle read: the candles argue against the trade"),
     ("gut", "Gut feeling"),
     ("other", "Other (see notes)"),
 ]
 REASON_LABEL = dict(REASONS)
+# Ore's own candle read, asked as one choice (not in the reasons list) and stored as a reason tag
+CANDLE_READ = {"confirm": "candles_confirm", "against": "candles_against"}
+CANDLE_READ_ROWS = [("candles_confirm", "Candles confirm"), ("candles_against", "Candles against"), (None, "No candle read")]
+
+
+def candle_tag(values) -> str | None:
+    """The tag for a candle-read answer; None for no answer or both ticked."""
+    picked = {CANDLE_READ[v] for v in values if v in CANDLE_READ}
+    return picked.pop() if len(picked) == 1 else None
+
+
+def candle_read_of(reasons) -> str | None:
+    tags = [t for t in (reasons or []) if t in CANDLE_READ.values()]
+    return tags[0] if len(tags) == 1 else None
 
 
 class ScanError(Exception):
@@ -508,6 +524,7 @@ def performance(store, source: str = "live", strategy: str | None = None) -> dic
         latest[r["setup_id"]] = r                     # reviews come oldest first: keep the latest
     groups = {"system": [], "watch": [], "take": [], "skip": [], "unsure": [], "not_reviewed": []}
     by_reason = {}
+    by_read = {k: [] for k, _ in CANDLE_READ_ROWS}  # the setup's top option, by Ore's candle read
     actual = []
     for row in rows:
         best_op, best_st = _option_outcome(row, None)
@@ -520,6 +537,8 @@ def performance(store, source: str = "live", strategy: str | None = None) -> dic
             if best_op:
                 groups["not_reviewed"].append((best_op, best_st))
             continue
+        if best_op:
+            by_read[candle_read_of(rv.get("reasons"))].append((best_op, best_st))
         op, st = _option_outcome(row, rv.get("option_id") if rv["decision"] == "take" else None)
         if op:
             groups[rv["decision"]].append((op, st))
@@ -529,6 +548,7 @@ def performance(store, source: str = "live", strategy: str | None = None) -> dic
             actual.append(float(rv["actual_r"]))
     return {"groups": {k: group_stats(v) for k, v in groups.items()},
             "by_reason": {k: group_stats(v) for k, v in sorted(by_reason.items())},
+            "candle_read": [{"tag": k, "label": lab, **group_stats(by_read[k])} for k, lab in CANDLE_READ_ROWS],
             "actual": {"n": len(actual), "avg_R": (sum(actual) / len(actual)) if actual else None,
                        "total_R": sum(actual)},
             "rows": len(rows)}
