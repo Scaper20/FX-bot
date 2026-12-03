@@ -17,7 +17,7 @@
     <input id="bal" name="balance" inputmode="decimal" value="{{ st.balance }}">
     <label for="risk">Risk per trade (%)</label>
     <input id="risk" name="risk_pct" inputmode="decimal" value="{{ st.risk_pct }}">
-    <p class="muted small">My test plan: at most 0.25% until your live test passes, 0.5% after, never above 1%. See <a href="{{ url_for('plan_page') }}">My test</a>.</p>
+    <p class="muted small">Plan: at most 0.25% until your live Takes beat chance over a fair number of trades, 0.5% after, never above 1%.</p>
     {% for pr in pairs %}
     <label for="c{{ pr }}">{{ pair_name(pr) }} contract size ({{ 'ounces' if is_metal(pr) else 'units' }} per lot)</label>
     <input id="c{{ pr }}" name="contract_{{ pr }}" inputmode="numeric" value="{{ st.contract[pr] | int }}">{% endfor %}
@@ -50,7 +50,7 @@
       <label class="row" style="color:inherit;margin:4px 0"><input type="checkbox" name="rem_community" value="1" style="width:auto" {{ 'checked' if rm.get('community', true) }}> Email practice reminders to traders who opted in to emails</label>
       <label for="re">Remind each trader at most every (days)</label>
       <input id="re" name="rem_every" inputmode="numeric" value="{{ rm.get('every_days', 3) }}" style="max-width:120px">
-      <label class="row" style="color:inherit;margin:4px 0"><input type="checkbox" name="rem_owner" value="1" style="width:auto" {{ 'checked' if rm.get('owner', true) }}> Nudge me to practise, with my My test progress</label>
+      <label class="row" style="color:inherit;margin:4px 0"><input type="checkbox" name="rem_owner" value="1" style="width:auto" {{ 'checked' if rm.get('owner', true) }}> Nudge me to practise, with my live Takes so far</label>
       <label for="ro">Nudge me at most every (days)</label>
       <input id="ro" name="rem_owner_every" inputmode="numeric" value="{{ rm.get('owner_every_days', 2) }}" style="max-width:120px">
       <p class="muted small">Sent once a day around 09:00 Lagos, every day of the week. Nobody who practised in the last 24 hours or has finished every setup is reminded. Traders can unsubscribe from any email.</p>

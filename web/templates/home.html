@@ -1,170 +1,215 @@
 {% extends "base.html" %}
-{% from "_macros.html" import summary_card, dir_pill, watch_pill with context %}
+{% from "_macros.html" import summary_card, dir_pill, watch_pill, pbadge, icon with context %}
 {% block content %}
-{% if pinfo %}
-<section class="note" style="margin-bottom:12px" aria-label="Prop account">
-  <b>Prop mode</b> · {{ prop_plan.firm }}{% if prop_plan.risk_plan != 'custom' %} · {{ prop_risk_label }}{% endif %} · balance ${{ '%.2f' % prop_plan.balance }}, ${{ '%.2f' % (pinfo.s.to_target if pinfo.s.to_target > 0 else 0) }} to the target ·
-  next trade risk at most <b>${{ '%.2f' % pinfo.s.next_risk }}</b>{% if pinfo.s.warn %} (a limit is close){% endif %} ·
-  only {% for sid in prop_plan.strategies %}{{ strategies[sid].name if sid in strategies else sid }}{{ ', ' if not loop.last }}{% endfor %}.
-  {% for e in pinfo.news %}<br><span class="pill warn">News</span> {{ e.currency }} {{ e.title }} at {{ loc(e.time, '%H:%M') }} GMT+0 (in {{ e.in_min }} min): no fills or exits {{ prop_plan.news_min }} min either side.{% endfor %}
-  <a href="{{ url_for('prop_page') }}">Prop page</a>
-</section>
-{% endif %}
-<section class="card hero">
-  <h1>Find me a setup</h1>
-  <p class="muted">Scans {% for pr in pairs %}{{ pair_name(pr) }}{{ ", " if loop.revindex > 2 else (" and " if loop.revindex == 2 else "") }}{% endfor %} with {{ strategies | length }} strategies: {% for sid, s in strategies.items() %}<b>{{ s.name }}</b> ({{ s.long }}){{ ' and ' if loop.revindex == 2 else ', ' if not loop.last }}{% endfor %}. Each setup shows its levels, chart and the strategy's history. You make the call.</p>
-  <form method="post" action="{{ url_for('scan_now') }}" class="row">
-    <input type="hidden" name="csrf" value="{{ csrf_token() }}">
-    <button class="btn big" type="submit">Find me a setup</button>
-    <span class="muted small">
-      {% if d.last %}Last scan {{ loc(d.last.started_at) }} ({{ d.last.trigger }}){% else %}No scan yet{% endif %}
-      · data credits today {{ credits }}/{{ settings.daily_credit_limit }} ({{ calls }} per scan)
-    </span>
-  </form>
-  {% set wl = pairs | select('in', watch_pairs) | list %}
-  {% if wl %}<details class="small" style="margin-top:8px"><summary><span class="pill warn">⚠ watch closely</span> {% for pr in wl %}{{ pair_name(pr) }}{{ ', ' if not loop.last }}{% endfor %}: added on your decision, did not pass their prop-plan test</summary>
-    <ul>{% for pr in wl %}<li><b>{{ pair_name(pr) }}</b>: {{ watch_pairs[pr] }}</li>{% endfor %}</ul>
-    <p class="muted">The flag records a test result, not a prediction. The live record on Performance is what counts.</p></details>{% endif %}
-  {% if last_any and not last_any.ok %}<p class="flash error small">Last scan attempt failed: {{ last_any.message }}</p>{% endif %}
-  {% if d.last and d.last.result and d.last.result.errors %}<p class="flash error small">{{ d.last.result.errors | join('; ') }}</p>{% endif %}
+{% set n_ready = d.cards | length %}
+<section class="hero2">
+  <div class="rv" style="--i:0">
+    <div class="eyebrow"><span class="pulse{{ ' off' if not d.last }}"></span>
+      {% if d.last %}Last scan <b>{{ loc(d.last.started_at, '%a %H:%M') }}</b> ({{ d.last.trigger }}){% else %}No scan yet{% endif %}
+      · credits today <b>{{ credits }}/{{ settings.daily_credit_limit }}</b></div>
+    <h1>{% if n_ready %}{{ n_ready }} setup{{ 's' if n_ready != 1 }} <em>ready.</em>{% else %}Nothing <em>ready</em> yet.{% endif %}</h1>
+    <p class="lede">{% if n_ready %}Each one matches its strategy's rules and can still be taken. Open a card for the chart, the history and your call.{% else %}No setup that meets its rules has an entry you can still take. That's an honest answer: the market doesn't owe us a setup.{% endif %}
+      {{ pairs | length }} pairs, {{ strategies | length }} strategies. You make the call.</p>
+    {% set wl = pairs | select('in', watch_pairs) | list %}
+    {% if wl %}<details class="small" style="margin-top:12px"><summary><span class="pill warn">watch closely</span> {{ wl | length }} pairs added on your decision</summary>
+      <ul>{% for pr in wl %}<li><b>{{ pair_name(pr) }}</b>: {{ watch_pairs[pr] }}</li>{% endfor %}</ul>
+      <p class="muted">The flag records a test result, not a prediction. The live record on Trades is what counts.</p></details>{% endif %}
+    {% if last_any and not last_any.ok %}<p class="flash error small">Last scan attempt failed: {{ last_any.message }}</p>{% endif %}
+    {% if d.last and d.last.result and d.last.result.errors %}<p class="flash error small">{{ d.last.result.errors | join('; ') }}</p>{% endif %}
+  </div>
+  {% if pinfo %}{% set s = pinfo.s %}{% set C = 364.4 %}
+  <a class="prop2 g spot lens rv" style="--i:1" href="{{ url_for('prop_page') }}" aria-label="Prop account: open the Prop page">
+    <div class="ring" role="img" aria-label="{{ '%.0f' % (s.progress * 100) }}% of the way to the target">
+      <svg viewBox="0 0 136 136" aria-hidden="true"><defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--good)"/><stop offset="1" stop-color="var(--accent)"/></linearGradient></defs>
+        <circle cx="68" cy="68" r="58" fill="none" stroke="var(--track)" stroke-width="9"/>
+        <circle class="rp" cx="68" cy="68" r="58" fill="none" stroke="url(#rg)" stroke-width="9" stroke-linecap="round" transform="rotate(-90 68 68)"
+          stroke-dasharray="{{ C }}" stroke-dashoffset="{{ '%.1f' % (C * (1 - s.progress)) }}" style="--from:{{ C }}"/></svg>
+      <div class="c"><small>Balance</small><b>${{ '{:,.0f}'.format(prop_plan.balance) }}</b>
+        <span>{{ '%.0f' % (s.progress * 100) }}% to target</span></div>
+    </div>
+    <div class="pl">
+      <div class="lab"><span>Prop mode</span><span>{{ prop_plan.firm }}</span></div>
+      {% if prop_plan.risk_plan != 'custom' %}<div class="rw small"><span>{{ prop_risk_label }}</span></div>{% endif %}
+      <div class="rw"><span>To target</span><b>${{ '%.2f' % (s.to_target if s.to_target > 0 else 0) }}</b></div>
+      <div class="rw"><span>Room before a limit</span><b>${{ '%.2f' % s.room }}</b></div>
+      <div class="meter" aria-hidden="true"><i style="width:{{ '%.0f' % ([100, 100 * s.room / (prop_plan.size * 0.05)] | min if prop_plan.size else 0) }}%"></i></div>
+      <div class="rw"><span>next trade risk at most</span><b>${{ '%.2f' % s.next_risk }}</b></div>
+      {% if s.warn %}<span class="news">A limit is close</span>{% endif %}
+      <div class="rw small"><span>only {% for sid in prop_plan.strategies %}{{ strategies[sid].name if sid in strategies else sid }}{{ ', ' if not loop.last }}{% endfor %}</span></div>
+      {% for e in pinfo.news %}<span class="news">{{ e.currency }} {{ e.title }} {{ loc(e.time, '%H:%M') }} GMT+0 · in {{ e.in_min }} min · no fills ±{{ prop_plan.news_min }} min</span>{% endfor %}
+    </div>
+  </a>
+  {% endif %}
 </section>
 
 {% if todo %}
-<div class="note">You have <b>{{ todo | length }}</b> logged setup(s) without your review.
+<div class="note rv" style="--i:2">You have <b>{{ todo | length }}</b> logged setup{{ 's' if todo | length != 1 }} without your review.
   <a href="{{ url_for('setup', sid=todo[0].id) }}">Review the latest</a> · <a href="{{ url_for('journal', decision='none') }}">see all</a></div>
 {% endif %}
 
-<nav class="row" aria-label="Strategy filter" style="margin-top:18px;gap:6px">
-  <a class="btn small {{ '' if not strat else 'ghost' }}" href="{{ url_for('home') }}">All strategies</a>
-  {% for sid, s in strategies.items() %}<a class="btn small {{ '' if strat == sid else 'ghost' }}" href="{{ url_for('home', strategy=sid) }}">{{ s.name }}</a>{% endfor %}
-</nav>
+<section class="sec rv" style="--i:2" aria-labelledby="h-ready">
+  <div class="sh"><h2 id="h-ready">Matches the rules</h2><span class="ct">{{ n_ready }}</span>
+    <nav class="filters" aria-label="Strategy filter">
+      <a class="fchip" href="{{ url_for('home') }}"{% if not strat %} aria-current="true"{% endif %}>All</a>
+      {% for sid, s in strategies.items() %}<a class="fchip" href="{{ url_for('home', strategy=sid) }}"{% if strat == sid %} aria-current="true"{% endif %}>{{ s.name }}</a>{% endfor %}
+    </nav></div>
+  {% if d.cards %}<div class="cards2">{% for item in d.cards %}{{ summary_card(item) }}{% endfor %}</div>
+  {% else %}
+  <div class="card empty">
+    <h2>Nothing qualifies right now</h2>
+    <p>No {{ strategies[strat].name if strat else 'setup from any strategy' }} that meets its rules has an entry you can still take. Check what the strategies are waiting for below, or come back after the next scan.</p>
+  </div>
+  {% endif %}
+</section>
 
-<h2 style="margin-top:14px">Matches the rules, still actionable{{ ' · ' ~ strategies[strat].name if strat }}</h2>
-{% for item in d.cards %}{{ summary_card(item) }}{% else %}
-<div class="card empty">
-  <h2>Nothing qualifies right now</h2>
-  <p class="muted">No {{ strategies[strat].name if strat else 'setup from any strategy' }} that meets its rules has an entry you can still take. That's a normal, honest answer: the market doesn't owe us a setup. Check the armed list below, or come back after the next scan.</p>
-</div>
-{% endfor %}
-
-{% if d.other %}
-<h2 style="margin-top:22px">Watch only: skipped by the rules ({{ d.other | length }})</h2>
-<p class="muted small">Setups that are still actionable but fail a rule (session, daily direction, weekly structure, monthly CRT, FVG, spread, pair, paused strategy). Not recommended and not emailed: in the 2021-26 test the setups each rule skips lost on average (spec v68). Each card says which rule skipped it. Shown so you can follow them and use your judgment; My test measures your Takes either way, and Performance shows how they do.</p>
-{% for item in d.other %}{{ summary_card(item) }}{% endfor %}
+{% if strat != 'crt' %}
+{% set ws = d.smc_watch | selectattr('strategy', 'defined') | list %}
+{% set ws = ws | selectattr('strategy', 'equalto', strat) | list if strat else ws %}
+<section class="sec rv" style="--i:3" aria-labelledby="h-smc">
+  <div class="sh"><h2 id="h-smc">Smart-money strategies: what they're waiting for</h2><span class="ct">{{ ws | length }}</span></div>
+  {% if ws %}
+  <div class="wl g">
+  {% for w in ws %}
+    <div class="wr">
+      {{ pbadge(w.pair, true) }}
+      <div class="wn"><b>{{ pair_name(w.pair) }}{{ watch_pill(w.pair) }}</b><small>{{ strategies[w.strategy].name }}{% if w.direction %} · {{ 'long' if w.direction == 'long' else 'short' }}{% endif %} · {{ w.bias }}</small></div>
+      <div class="stp" aria-label="Step {{ w.step }} of {{ w.steps }}">
+        <div class="bars" aria-hidden="true">{% for i in range(1, w.steps + 1) %}<i class="{{ 'on' if i < w.step else ('now' if i == w.step else '') }}"></i>{% endfor %}</div>
+        <small>Step {{ w.step }} of {{ w.steps }}</small></div>
+      <p class="txt"><b>{{ w.title }}.</b> {{ w.text }}{% if w.irl_erl %} <span class="muted">IRL/ERL: {{ w.irl_erl }}.</span>{% endif %}</p>
+      {% if w.level is not none and w.distance is not none %}
+        {% if w.beyond_now %}<span class="dist hot" title="Counts only if the candle closes there ({{ loc(w.closes_at, '%H:%M') }})">past it · closes {{ loc(w.closes_at, '%H:%M') }}</span>
+        {% else %}<span class="dist" title="Price now {{ price(w.pair, w.price) }}">{{ dist(w.pair, w.distance) }}</span>{% endif %}
+      {% else %}<span></span>{% endif %}
+      {% if w.story %}
+      <details class="watch-more more2">
+        <summary>Chart and step-by-step</summary>
+        <div class="watch-grid">
+          <ol class="chat" aria-label="{{ strategies[w.strategy].name }} on {{ w.pair }}, step by step">
+            {% for m in w.story %}
+            <li class="msg {{ m.state }}"><span class="who">{{ {'done': 'Done', 'now': 'Now', 'next': 'Next'}[m.state] }}</span>
+              {% if m.state == 'now' %}<b>{{ m.title }}</b><br>{{ m.text }}{% if w.level is not none and w.distance is not none %} Price now <span class="mono">{{ price(w.pair, w.price) }}</span>, {{ dist(w.pair, w.distance) }} from <span class="mono">{{ price(w.pair, w.level) }}</span>.{% endif %}{% else %}{{ m.text }}{% endif %}</li>
+            {% endfor %}
+          </ol>
+          <div class="ichart" data-lazy="1" data-src="{{ url_for('chart_watch', pair=w.pair, strategy=w.strategy) }}"></div>
+        </div>
+      </details>
+      {% endif %}
+    </div>
+  {% endfor %}
+  </div>
+  <p class="muted small">Final step: when every rule is met, the limit order appears above as a setup card. These lines are heads-ups only; nothing here is logged.</p>
+  {% else %}<p class="muted">No status yet: it appears after the next scan.</p>{% endif %}
+</section>
 {% endif %}
 
 {% if not strat or strat == 'crt' %}
-<h2 style="margin-top:22px">CRT armed: waiting for the entry trigger</h2>
-{% if d.armed %}
-<ul class="card list">
-{% for a in d.armed %}
-  <li><b>{{ a.pair }}</b>{{ watch_pill(a.pair) }} {{ dir_pill(a.direction) }} <span class="pill">{{ a.range_tf }} range {{ loc(a.range_open, '%a %H:%M') }}, sweep on candle +{{ a.k }}</span><br>
-    Range <span class="mono">{{ price(a.pair, a.range_low) }} – {{ price(a.pair, a.range_high) }}</span>, swept to <span class="mono">{{ price(a.pair, a.sweep_extreme) }}</span>.
-    <span class="muted">Waiting for a CISD or MSS until {{ loc(a.window_end) }}.</span></li>
-{% endfor %}
-</ul>
-{% else %}<p class="muted">None right now.</p>{% endif %}
+<section class="sec rv" style="--i:4" aria-labelledby="h-armed">
+  <div class="sh"><h2 id="h-armed">CRT armed: waiting for the entry trigger</h2><span class="ct">{{ d.armed | length }}</span></div>
+  {% if d.armed %}
+  <div class="wl g">
+  {% for a in d.armed %}
+    <div class="wr">
+      {{ pbadge(a.pair, true) }}
+      <div class="wn"><b>{{ pair_name(a.pair) }}{{ watch_pill(a.pair) }}</b><small>{{ 'long' if a.direction == 'long' else 'short' }} · {{ a.range_tf }} range {{ loc(a.range_open, '%a %H:%M') }}</small></div>
+      <div class="stp"><div class="bars" aria-hidden="true"><i class="on"></i><i class="now"></i><i></i></div><small>Sweep on candle +{{ a.k }}</small></div>
+      <p class="txt">Range <span class="mono">{{ price(a.pair, a.range_low) }} – {{ price(a.pair, a.range_high) }}</span>, swept to <span class="mono">{{ price(a.pair, a.sweep_extreme) }}</span>. Waiting for a CISD or MSS.</p>
+      <span class="dist">until {{ loc(a.window_end, '%a %H:%M') }}</span>
+    </div>
+  {% endfor %}
+  </div>
+  {% else %}<p class="muted">None right now.</p>{% endif %}
+</section>
 
-<h2 style="margin-top:22px">CRT watch: sweeping right now</h2>
-{% if d.watch %}
-<ul class="card list">
-{% for w in d.watch %}
-  {% set lvl = w.range_high if w.direction == 'short' else w.range_low %}
-  <li><b>{{ w.pair }}</b>{{ watch_pill(w.pair) }} {{ dir_pill(w.direction) }} <span class="pill">{{ w.range_tf }}{% if w.k == 2 %}, second candle{% endif %}</span><br>
-    The forming {{ w.range_tf }} candle went {{ 'above' if w.direction == 'short' else 'below' }} the previous {{ 'high' if w.direction == 'short' else 'low' }}
-    <span class="mono">{{ price(w.pair, lvl) }}</span> (to <span class="mono">{{ price(w.pair, w.extreme) }}</span>).
-    Price now <span class="mono">{{ price(w.pair, w.price) }}</span>, {{ '<b>back inside its body</b>' | safe if w.back_inside else 'not back inside its body yet' }}.
-    <span class="muted">Candle closes {{ loc(w.closes_at) }}.</span></li>
-{% endfor %}
-</ul>
-<p class="muted small">A CRT only forms if the candle closes back inside the range candle's <b>body</b> (between its open and close). Nothing to do yet; this is a heads-up.</p>
-{% else %}<p class="muted">Nothing sweeping a previous candle right now.</p>{% endif %}
+<section class="sec rv" style="--i:5" aria-labelledby="h-sweep">
+  <div class="sh"><h2 id="h-sweep">CRT watch: sweeping right now</h2><span class="ct">{{ d.watch | length }}</span></div>
+  {% if d.watch %}
+  <div class="wl g">
+  {% for w in d.watch %}
+    {% set lvl = w.range_high if w.direction == 'short' else w.range_low %}
+    <div class="wr">
+      {{ pbadge(w.pair, true) }}
+      <div class="wn"><b>{{ pair_name(w.pair) }}{{ watch_pill(w.pair) }}</b><small>{{ 'long' if w.direction == 'long' else 'short' }} · {{ w.range_tf }}{% if w.k == 2 %}, second candle{% endif %}</small></div>
+      <div class="stp"><div class="bars" aria-hidden="true"><i class="now"></i><i></i><i></i></div><small>{{ 'back inside' if w.back_inside else 'outside' }}</small></div>
+      <p class="txt">Went {{ 'above' if w.direction == 'short' else 'below' }} the previous {{ 'high' if w.direction == 'short' else 'low' }} <span class="mono">{{ price(w.pair, lvl) }}</span> (to <span class="mono">{{ price(w.pair, w.extreme) }}</span>). Price now <span class="mono">{{ price(w.pair, w.price) }}</span>, {{ '<b>back inside its body</b>' | safe if w.back_inside else 'not back inside its body yet' }}.</p>
+      <span class="dist{{ ' hot' if w.back_inside }}">closes {{ loc(w.closes_at, '%H:%M') }}</span>
+    </div>
+  {% endfor %}
+  </div>
+  <p class="muted small">A CRT only forms if the candle closes back inside the range candle's <b>body</b> (between its open and close). This is a heads-up.</p>
+  {% else %}<p class="muted">Nothing sweeping a previous candle right now.</p>{% endif %}
+</section>
+{% endif %}
+
+<div class="folds rv" style="--i:6">
+{% if d.other %}
+<details class="fold g">
+  <summary><span class="fi">{{ icon('eye') }}</span><span><b>Watch only: skipped by the rules ({{ d.other | length }})</b><small>Still actionable but a rule is not met. Not recommended, not emailed.</small></span><span class="chev">{{ icon('chev') }}</span></summary>
+  <div class="in">
+    <p class="muted small">Rules that skip setups: session, daily direction, weekly structure, monthly CRT, FVG, spread, pair, paused strategy. In the 2021-26 test the setups each rule skips lost on average (spec v68). Each card says which rule skipped it; Trades shows how they do.</p>
+    <div class="cards2">{% for item in d.other %}{{ summary_card(item) }}{% endfor %}</div>
+  </div>
+</details>
+{% endif %}
+
+{% if d.in_play %}
+<details class="fold g">
+  <summary><span class="fi">{{ icon('play') }}</span><span><b>Already in play ({{ d.in_play | length }})</b><small>Entry passed; tracked for the record.</small></span><span class="chev">{{ icon('chev') }}</span></summary>
+  <div class="in"><div class="cards2">{% for item in d.in_play %}{{ summary_card(item) }}{% endfor %}</div></div>
+</details>
 {% endif %}
 
 {% if d.htf %}
 {% set dw = {1: ('up', 'ok'), -1: ('down', 'bad'), 0: ('none', '')} %}
 {% set lw = {1: 'closed above the previous high', -1: 'closed below the previous low', 0: 'closed inside the previous range'} %}
-<h2 style="margin-top:22px">Weekly and monthly direction</h2>
-<p class="small muted">Tested in spec v53: it does not predict next week's or next month's close (about 50%) and does not improve the smart-money strategies (shown for them as information only). <b>CRT rule since 30 Nov 2026:</b> CRT setups against the weekly structure no longer match your rules (2022-26 replay: those trades averaged -0.09R, the rest +0.17R), and since the same day not against an active monthly CRT (last month swept the month before and closed back inside its body; on top of the weekly rule those trades averaged -0.13R). Structure = the same trend rule as the D1 trend, on weekly / monthly candles; only finished weeks and months count.</p>
-<div class="card tablewrap"><table class="rtable">
-  <thead><tr><th>Pair</th><th>Weekly structure</th><th>Last week</th><th>Monthly structure</th><th>Last month</th><th>Monthly CRT</th></tr></thead>
-  <tbody>
-  {% for pair, h in d.htf.items() %}
-  <tr><td data-label="Pair"><b>{{ pair }}</b>{{ watch_pill(pair) }}</td>
-    {% for k in ('W', 'M') %}
-    {% if h[k] %}<td data-label="{{ 'Weekly' if k == 'W' else 'Monthly' }} structure"><span class="pill {{ dw[h[k].structure][1] }}">{{ dw[h[k].structure][0] }}</span></td>
-    <td data-label="Last {{ 'week' if k == 'W' else 'month' }}" class="small">{{ lw[h[k]['last']] }}</td>
-    {% else %}<td data-label="{{ k }}" class="muted small">not enough history</td><td></td>{% endif %}
+<details class="fold g">
+  <summary><span class="fi">{{ icon('compass') }}</span><span><b>Weekly and monthly direction</b><small>CRT rules use them; information for the others.</small></span><span class="chev">{{ icon('chev') }}</span></summary>
+  <div class="in">
+  <p class="small muted">Tested in spec v53: it does not predict next week's or next month's close (about 50%) and does not improve the smart-money strategies (information only for them). <b>CRT rule since 30 Nov 2026:</b> CRT setups against the weekly structure no longer match your rules (2022-26 replay: those trades averaged -0.09R, the rest +0.17R), and since the same day not against an active monthly CRT (last month swept the month before and closed back inside its body; on top of the weekly rule those trades averaged -0.13R). Only finished weeks and months count.</p>
+  <div class="tablewrap"><table class="rtable">
+    <thead><tr><th>Pair</th><th>Weekly structure</th><th>Last week</th><th>Monthly structure</th><th>Last month</th><th>Monthly CRT</th></tr></thead>
+    <tbody>
+    {% for pair, h in d.htf.items() %}
+    <tr><td data-label="Pair"><b>{{ pair }}</b>{{ watch_pill(pair) }}</td>
+      {% for k in ('W', 'M') %}
+      {% if h[k] %}<td data-label="{{ 'Weekly' if k == 'W' else 'Monthly' }} structure"><span class="pill {{ dw[h[k].structure][1] }}">{{ dw[h[k].structure][0] }}</span></td>
+      <td data-label="Last {{ 'week' if k == 'W' else 'month' }}" class="small">{{ lw[h[k]['last']] }}</td>
+      {% else %}<td data-label="{{ k }}" class="muted small">not enough history</td><td></td>{% endif %}
+      {% endfor %}
+      <td data-label="Monthly CRT">{% if h.M and h.M.crt %}<span class="pill {{ dw[h.M.crt][1] }}">{{ dw[h.M.crt][0] }}</span>{% else %}<span class="muted small">none this month</span>{% endif %}</td>
+    </tr>
     {% endfor %}
-    <td data-label="Monthly CRT">{% if h.M and h.M.crt %}<span class="pill {{ dw[h.M.crt][1] }}">{{ dw[h.M.crt][0] }}</span>{% else %}<span class="muted small">none this month</span>{% endif %}</td>
-  </tr>
-  {% endfor %}
-  </tbody>
-</table></div>
+    </tbody>
+  </table></div>
+  </div>
+</details>
 {% endif %}
 
 {% if d.dol %}
 {% set gname = {'W1': 'Weekly', 'D1': 'Daily', 'H4': '4 hour', 'H1': '1 hour', 'M15': '15 min', 'Timed': 'Timed (day, week, sessions, news)', 'Gaps': 'Opening gaps'} %}
 {% set kname = {'FVG': 'unfilled FVG', 'EQ': 'equal highs/lows', 'PD': 'previous day', 'PW': 'previous week', 'Asia': 'Asia session', 'London': 'London session', 'NY': 'New York session', 'Data': 'news candle', 'NWOG': 'new week opening gap', 'NDOG': 'new day opening gap'} %}
-<h2 style="margin-top:22px">Draws on liquidity</h2>
-<p class="small muted">Information only (spec v76). The nearest price above and below each pair that price has not reached yet: unfilled fair value gaps (near edge), relatively equal highs/lows (within 0.1 ATR), previous day / week high and low, Asia / London / New York session highs and lows of the last 24 hours, and opening gaps. Tested as a strategy and as a target for the live strategies in spec v76 (see the Backtest page); no rule on the site uses it.</p>
-{% for pair, m in d.dol.items() %}{% if m and m.rows %}
-<details class="card"><summary><b>{{ pair }}</b>{{ watch_pill(pair) }} <span class="small muted">price <span class="mono">{{ price(pair, m.price) }}</span></span></summary>
-<div class="tablewrap"><table class="rtable">
-  <thead><tr><th>From</th><th>Above</th><th>Below</th></tr></thead>
-  <tbody>
-  {% for r in m.rows %}
-  <tr><td data-label="From">{{ gname.get(r.group, r.group) }}</td>
-    {% for key in ('above', 'below') %}{% set p = r[key] %}
-    <td data-label="{{ key | capitalize }}">{% if p %}<span class="mono">{{ price(pair, p.level) }}</span> <span class="small muted">{{ kname.get(p.kind, p.kind) }}{% if p.tf and r.group in ('Timed', 'Gaps') %} {{ p.tf }}{% endif %} · {{ dist(pair, p.distance) }} away</span>{% else %}<span class="muted small">none</span>{% endif %}</td>
+<details class="fold g">
+  <summary><span class="fi">{{ icon('target') }}</span><span><b>Draws on liquidity</b><small>Nearest untaken prices above and below each pair.</small></span><span class="chev">{{ icon('chev') }}</span></summary>
+  <div class="in">
+  <p class="small muted">Information only (spec v76): unfilled fair value gaps (near edge), relatively equal highs/lows (within 0.1 ATR), previous day / week high and low, Asia / London / New York session highs and lows of the last 24 hours, and opening gaps. Tested as a strategy and as a target in spec v76 (see Test history); no rule on the site uses it.</p>
+  {% for pair, m in d.dol.items() %}{% if m and m.rows %}
+  <details class="card"><summary><b>{{ pair }}</b>{{ watch_pill(pair) }} <span class="small muted">price <span class="mono">{{ price(pair, m.price) }}</span></span></summary>
+  <div class="tablewrap"><table class="rtable">
+    <thead><tr><th>From</th><th>Above</th><th>Below</th></tr></thead>
+    <tbody>
+    {% for r in m.rows %}
+    <tr><td data-label="From">{{ gname.get(r.group, r.group) }}</td>
+      {% for key in ('above', 'below') %}{% set p = r[key] %}
+      <td data-label="{{ key | capitalize }}">{% if p %}<span class="mono">{{ price(pair, p.level) }}</span> <span class="small muted">{{ kname.get(p.kind, p.kind) }}{% if p.tf and r.group in ('Timed', 'Gaps') %} {{ p.tf }}{% endif %} · {{ dist(pair, p.distance) }} away</span>{% else %}<span class="muted small">none</span>{% endif %}</td>
+      {% endfor %}
+    </tr>
     {% endfor %}
-  </tr>
-  {% endfor %}
-  </tbody>
-</table></div>
-</details>
-{% endif %}{% endfor %}
-{% endif %}
-
-{% if strat != 'crt' %}
-{% set ws = d.smc_watch | selectattr('strategy', 'defined') | list %}
-{% set ws = ws | selectattr('strategy', 'equalto', strat) | list if strat else ws %}
-<h2 style="margin-top:22px">Smart-money strategies: what they're waiting for</h2>
-{% if ws %}
-<ul class="card list">
-{% for w in ws %}
-  <li><b>{{ w.pair }}</b>{{ watch_pill(w.pair) }} <span class="pill strat">{{ strategies[w.strategy].name }}</span> {% if w.direction %}{{ dir_pill(w.direction) }}{% endif %}
-    <span class="pill">{{ w.bias }}</span><br>
-    <span class="pill {{ 'warn' if w.beyond_now else '' }}">Step {{ w.step }} of {{ w.steps }}: {{ w.title }}</span>
-    {{ w.text }}
-    {% if w.level is not none and w.distance is not none %} Price now <span class="mono">{{ price(w.pair, w.price) }}</span>,
-      {% if w.beyond_now %}<b>past the level right now</b>: it counts only if the candle closes there ({{ loc(w.closes_at, '%H:%M') }}).{% else %}{{ dist(w.pair, w.distance) }} away.{% endif %}
-    {% endif %}
-    {% if w.irl_erl %}<br><span class="small muted">IRL/ERL: {{ w.irl_erl }}.</span>{% endif %}
-    {% if w.story %}
-    <details class="watch-more">
-      <summary>Chart and step-by-step</summary>
-      <div class="watch-grid">
-        <ol class="chat" aria-label="{{ strategies[w.strategy].name }} on {{ w.pair }}, step by step">
-          {% for m in w.story %}
-          <li class="msg {{ m.state }}"><span class="who">{{ {'done': 'Done', 'now': 'Now', 'next': 'Next'}[m.state] }}</span>
-            {% if m.state == 'now' %}<b>{{ m.title }}</b><br>{{ m.text }}{% if w.level is not none and w.distance is not none %} Price now <span class="mono">{{ price(w.pair, w.price) }}</span>, {{ dist(w.pair, w.distance) }} from <span class="mono">{{ price(w.pair, w.level) }}</span>.{% endif %}{% else %}{{ m.text }}{% endif %}</li>
-          {% endfor %}
-        </ol>
-        <div class="ichart" data-lazy="1" data-src="{{ url_for('chart_watch', pair=w.pair, strategy=w.strategy) }}"></div>
-      </div>
-    </details>
-    {% endif %}</li>
-{% endfor %}
-</ul>
-<p class="muted small">Final step: when every rule is met, the limit order appears above as a setup card. These lines are heads-ups only; nothing here is logged.</p>
-{% else %}<p class="muted">No status yet: it appears after the next scan.</p>{% endif %}
-{% endif %}
-
-{% if d.in_play %}
-<details class="card flat">
-  <summary>{{ d.in_play | length }} setup(s) already in play (entry passed; tracked for the record)</summary>
-  {% for item in d.in_play %}{{ summary_card(item) }}{% endfor %}
+    </tbody>
+  </table></div>
+  </details>
+  {% endif %}{% endfor %}
+  </div>
 </details>
 {% endif %}
+</div>
 {% endblock %}

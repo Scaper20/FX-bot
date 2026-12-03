@@ -23,7 +23,7 @@ from engine.live import ENGINE_VERSION, TRIGGER_LABEL, load_stats
 from engine.sessions import LONDON, NEW_YORK
 from engine.strategies import STRATEGIES, strategy_of
 
-from . import chartdata, charts, community, insights, losses, mailer, plan, prop, reminders, service, zones
+from . import chartdata, charts, community, insights, losses, mailer, prop, reminders, service, zones
 from .store import StoreError, from_env, merged_settings
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -757,9 +757,8 @@ def create_app(store=None, feed=None, now_fn=None) -> Flask:
                                user=store().community_user(session["pu"]))
 
     @app.route("/plan")
-    @login_required
-    def plan_page():
-        return render_template("plan.html", d=plan.build(store(), settings()))
+    def plan_page():                       # "My test" was removed on 3 Dec 2026; old links land on Trades
+        return redirect(url_for("performance"), code=301)
 
     @app.route("/insights")
     @login_required

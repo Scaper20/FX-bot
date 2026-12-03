@@ -324,7 +324,7 @@ def test_smc_strategies_logged_and_shown_separately(env):
     assert "Smart-money strategies" not in c.get("/?strategy=crt").get_data(as_text=True)
     toni_home = c.get("/?strategy=toni").get_data(as_text=True)
     assert "Toni Iyke" in toni_home and "CRT armed" not in toni_home
-    assert "By strategy" in c.get("/plan").get_data(as_text=True)
+    assert c.get("/plan").status_code == 301                         # My test removed: old link redirects
 
 
 def test_zone_trainer_hides_outcome_until_labelled(env):

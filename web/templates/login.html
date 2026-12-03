@@ -1,14 +1,18 @@
 {% extends "base.html" %}
 {% block title %}Log in · Setup Scanner{% endblock %}
 {% block content %}
-<div class="card" style="max-width:420px;margin:40px auto">
-  <h1>Log in</h1>
-  {% if not configured %}<p class="note">The site password (SITE_PASSWORD) is not set on the server yet. See docs/website-setup.md.</p>{% endif %}
-  <form method="post">
-    <input type="hidden" name="csrf" value="{{ csrf_token() }}">
-    <label for="password">Password</label>
-    <input id="password" name="password" type="password" autocomplete="current-password" required autofocus>
-    <p><button type="submit">Log in</button></p>
-  </form>
+<div class="login rv" style="--i:0">
+  <div class="brand"><span class="mark" aria-hidden="true"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4v16M16 3v15"/><rect x="5.5" y="8" width="5" height="7" rx="1.2" fill="currentColor"/><rect x="13.5" y="6" width="5" height="7" rx="1.2"/></svg></span><b>Setup Scanner</b></div>
+  <h1>Your setups, <em>honestly</em> scored.</h1>
+  <p class="lede">Setups that match your written rules, with their historical results. You make the call; the site never places orders.</p>
+  <div class="card g spot">
+    {% if not configured %}<p class="note">The site password (SITE_PASSWORD) is not set on the server yet. See docs/website-setup.md.</p>{% endif %}
+    <form method="post">
+      <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" required autofocus>
+      <p style="margin-bottom:0"><button class="cta" type="submit" style="width:100%;justify-content:center">Log in</button></p>
+    </form>
+  </div>
 </div>
 {% endblock %}

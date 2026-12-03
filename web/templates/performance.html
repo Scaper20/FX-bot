@@ -42,7 +42,7 @@
 {% for sid, s in strategies.items() %}
 {{ table(live[sid], "Live · " ~ s.name ~ " (" ~ s.long ~ ")", sid, "Backtest: " ~ s.evidence) }}
 {% endfor %}
-{{ table(live_all, "Live · all strategies together", "all", "Your My test counts these together.") }}
+{{ table(live_all, "Live · all strategies together", "all", "All strategies counted together.") }}
 {{ table(practice, "Practice (past CRT setups reviewed blind)") }}
 <section class="card">
   <h2>Community practice</h2>

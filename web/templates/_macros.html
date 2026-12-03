@@ -1,5 +1,25 @@
+{% set ICONS = {
+  'logo': '<path d="M8 4v16M16 3v15"/><rect x="5.5" y="8" width="5" height="7" rx="1.2" fill="currentColor"/><rect x="13.5" y="6" width="5" height="7" rx="1.2"/>',
+  'scan': '<path d="M20.5 12a8.5 8.5 0 1 1-2.5-6"/><path d="M20.5 3.5V8H16"/>',
+  'radar': '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 12l5.5-5.5"/>',
+  'trades': '<path d="M3 17l5.5-5.5 4 4L21 7"/><path d="M15 7h6v6"/>',
+  'prop': '<path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.3-7.5 9.5-4.3-1.2-7.5-4.9-7.5-9.5V6z"/><path d="M9 12l2.2 2.2L15.5 10"/>',
+  'practice': '<path d="M12 4l9.5 5-9.5 5-9.5-5z"/><path d="M6.5 11.5v4.3c0 1.4 2.5 3.2 5.5 3.2s5.5-1.8 5.5-3.2v-4.3"/>',
+  'book': '<path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z"/><path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19"/><path d="M9 7.5h6"/>',
+  'search': '<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/>',
+  'sun': '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/>',
+  'moon': '<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',
+  'chev': '<path d="M7 10l5 5 5-5"/>',
+  'cog': '<circle cx="12" cy="12" r="3"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/>',
+  'bulb': '<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>',
+  'eye': '<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/>',
+  'play': '<circle cx="12" cy="12" r="9"/><path d="M10 8.5l5 3.5-5 3.5z"/>',
+  'compass': '<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
+  'target': '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/>',
+  'out': '<path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 17l-5-5 5-5"/><path d="M5 12h11"/>'} -%}
+{%- macro icon(k, cls='') -%}<svg class="i {{ cls }}" viewBox="0 0 24 24" aria-hidden="true">{{ ICONS[k] | safe }}</svg>{%- endmacro -%}
 {% macro watch_pill(pair) -%}
-{%- if watch_pairs and watch_pairs.get(pair) %} <span class="pill warn" title="{{ watch_pairs[pair] }}">⚠ watch closely</span>{% endif -%}
+{%- if watch_pairs and watch_pairs.get(pair) %} <span class="pill warn" title="{{ watch_pairs[pair] }}">watch closely</span>{% endif -%}
 {%- endmacro %}
 
 {% macro dir_pill(d) -%}
@@ -32,40 +52,53 @@
 {{ op.entry_tf }} · {{ labels.entry[op.entry_type] }} · stop {{ labels.stop[op.stop_type] | lower }} · {{ labels.mgmt[op.mgmt] | lower }}
 {%- endmacro %}
 
+{% set CUR = {'XAU': ('Au', 'oklch(0.78 0.14 85)'), 'XAG': ('Ag', 'oklch(0.75 0.02 250)'), 'USD': ('$', 'oklch(0.66 0.13 155)'),
+  'GBP': ('£', 'oklch(0.56 0.17 265)'), 'EUR': ('€', 'oklch(0.6 0.14 240)'), 'CHF': ('₣', 'oklch(0.6 0.19 25)'), 'NZD': ('N$', 'oklch(0.58 0.11 200)'),
+  'CAD': ('C$', 'oklch(0.6 0.2 30)'), 'JPY': ('¥', 'oklch(0.64 0.17 10)'), 'AUD': ('A$', 'oklch(0.7 0.13 60)')} %}
+{% macro pbadge(pair, sm=false) -%}
+<span class="pb{{ ' sm' if sm }}" aria-hidden="true">{% for c in [pair[:3], pair[3:6]] %}{% set x = CUR.get(c, (c[:1], 'oklch(0.6 0.05 250)')) %}<i style="--c:{{ x[1] }}">{{ x[0] }}</i>{% endfor %}</span>
+{%- endmacro %}
+
+{% macro ladder(pair, op) -%}
+{%- set rr = op.rr if op.rr and op.rr > 0 else 1 -%}
+<div class="ladder" role="img" aria-label="Stop {{ price(pair, op.stop) }}, entry {{ price(pair, op.entry) }}, target {{ price(pair, op.target) }}: the target is {{ '%.1f' % rr }} times as far as the stop.">
+  <div class="bar2"><span class="risk" style="width:{{ '%.1f' % (100 / (1 + rr)) }}%"></span><span class="rew" style="width:{{ '%.1f' % (100 * rr / (1 + rr)) }}%"></span></div>
+  <div class="lv3"><span class="s"><small>Stop</small>{{ price(pair, op.stop) }}</span><span class="e"><small>Entry</small>{{ price(pair, op.entry) }}</span><span class="t"><small>Target</small>{{ price(pair, op.target) }}</span></div>
+</div>
+{%- endmacro %}
+
 {% macro summary_card(item, show_review=true) %}
 {% set card = item.card %}{% set row = item.row %}
 {% set op = card.options[0] %}
 {% set lot = lot_size(card.pair, op.entry, op.stop) %}
-<article class="card">
-  <div class="setup-head">
-    <div class="setup-title">{{ card.pair }}{{ watch_pill(card.pair) }} {{ dir_pill(card.direction) }}
-      {% set sid = strategy_of(card) %}<span class="pill strat">{{ strategies[sid].name }}</span>
-      {% if sid == 'crt' %}<span class="pill">{{ card.range_tf }} range</span>{% else %}<span class="pill">{{ strategies[sid].long }}</span>{% endif %}
-      {% if card.recommended %}<span class="pill rec">matches {{ strategies[sid].rules_word }}</span>{% else %}<span class="pill warn">watch only{% if op.rules_failed %} · skipped: {{ op.rules_failed | join(', ') }}{% endif %}</span>{% endif %}
-      {% if prop_plan.on %}{% if sid in prop_plan.strategies %}<span class="pill ok">in your prop plan</span>{% else %}<span class="pill">not in your prop plan</span>{% endif %}{% endif %}</div>
-    <div class="muted small">first seen {{ loc(row.first_seen) }} · trigger {{ loc(op.decision_time) }}</div>
-  </div>
-  <p class="small" style="margin:6px 0 0">Best-ranked option: {{ option_line(card, op) }}</p>
-  <div class="kv">
-    <div><span>Entry</span><b>{{ price(card.pair, op.entry) }}</b></div>
-    <div><span>Stop</span><b>{{ price(card.pair, op.stop) }}</b></div>
-    <div><span>Target</span><b>{{ price(card.pair, op.target) }}</b></div>
-    <div><span>Reward : risk</span><b>1 : {{ '%.1f' % op.rr }}</b></div>
-    <div><span>Chance win rate</span><b>{{ pct(op.chance) }}</b></div>
-    <div><span>Break-even win rate</span><b>{{ pct(op.breakeven) if op.breakeven else '—' }}</b></div>
-    <div><span>Lot size ({{ settings.risk_pct }}% risk)</span><b>{{ '%.2f' % lot.lots if not lot.too_small else 'below 0.01' }}</b></div>
-    {% if prop_plan.on %}{% set pl = prop_lot(card.pair, op.entry, op.stop) %}
-    <div><span>Prop lots (risk ${{ '%.0f' % pl.target_risk if pl.target_risk is defined else prop_plan.risk_pct }}{% if pl.target_risk is defined and pl.target_risk < prop_plan.size * prop_plan.risk_pct / 100 - 0.01 %}, reduced by your plan{% endif %})</span><b>{{ '%.2f' % pl.lots if not pl.too_small else 'below 0.01' }}{% if pl.capped %} <span class="pill warn" title="Leverage limit: max {{ pl.max_lots }} lots">capped</span>{% endif %}</b></div>{% endif %}
-    <div><span>Spread / risk</span><b>{{ pct(op.cost_share, 1) }}</b></div>
-  </div>
-  {% if strategy_of(card) == 'crt' %}<p class="small" style="margin:4px 0">History of this option (2021–2024): {{ history(op.stats) }}</p>
-  {% else %}<p class="small" style="margin:4px 0">Backtest of this strategy on {{ card.pair }}: {{ history(op.stats) }}. {{ strategies[strategy_of(card)].evidence }}</p>{% endif %}
-  {% if item.actionable %}<p class="small" style="margin:4px 0"><span class="pill ok">{{ item.actionable | length }} option(s) you can still act on</span></p>{% endif %}
-  <div class="row" style="margin-top:8px">
-    <a class="btn" href="{{ url_for('setup', sid=card.id) }}">Open, chart and review</a>
-    <span class="muted small">{{ card.options | length }} options</span>
+{% set sid = strategy_of(card) %}
+<article class="scard g spot">
+  <header>{{ pbadge(card.pair) }}
+    <div class="ttl"><b>{{ pair_name(card.pair) }}{{ watch_pill(card.pair) }}</b>
+      <small>{{ strategies[sid].name }} · {% if sid == 'crt' %}{{ card.range_tf }} range{% else %}{{ strategies[sid].long }}{% endif %}</small></div>
+    <span class="dirc {{ card.direction }}">{{ '↗ Long' if card.direction == 'long' else '↘ Short' }}</span></header>
+  <div class="ctags">
+    {% if card.recommended %}<span class="pill rec">✓ matches {{ strategies[sid].rules_word }}</span>{% else %}<span class="pill warn">watch only{% if op.rules_failed %} · skipped: {{ op.rules_failed | join(', ') }}{% endif %}</span>{% endif %}
+    {% if prop_plan.on %}{% if sid in prop_plan.strategies %}<span class="pill ok">in your prop plan</span>{% else %}<span class="pill">not in your prop plan</span>{% endif %}{% endif %}
+    {% if item.actionable %}<span class="pill info">{{ item.actionable | length }} option{{ 's' if item.actionable | length != 1 }} still open</span>{% endif %}
     {% if item.reviews %}<span class="pill ok">reviewed: {{ item.reviews[-1].decision }}</span>{% endif %}
   </div>
+  {{ ladder(card.pair, op) }}
+  <div class="facts">
+    <div class="rr"><small>Reward : risk</small><b>1 : {{ '%.1f' % op.rr }}</b></div>
+    <div><small>Chance win rate</small><b>{{ pct(op.chance) }}</b></div>
+    <div><small>Lots · {{ settings.risk_pct }}%</small><b>{{ '%.2f' % lot.lots if not lot.too_small else '< 0.01' }}</b></div>
+    {% if prop_plan.on %}{% set pl = prop_lot(card.pair, op.entry, op.stop) %}
+    <div title="Prop lots{% if pl.target_risk is defined %}, risk ${{ '%.0f' % pl.target_risk }}{% endif %}{% if pl.capped %}, capped by leverage (max {{ pl.max_lots }}){% endif %}"><small>Prop lots{% if pl.target_risk is defined %} · ${{ '%.0f' % pl.target_risk }}{% endif %}</small><b>{{ '%.2f' % pl.lots if not pl.too_small else '< 0.01' }}{% if pl.capped %}*{% endif %}</b></div>
+    {% else %}<div><small>Spread / risk</small><b>{{ pct(op.cost_share, 1) }}</b></div>{% endif %}
+  </div>
+  <details class="hist"><summary>{{ option_line(card, op) }} · {{ history(op.stats) }}</summary>
+    <p class="small" style="margin:6px 0 0">Break-even win rate {{ pct(op.breakeven) if op.breakeven else '—' }} · spread / risk {{ pct(op.cost_share, 1) }}{% if prop_plan.on and pl is defined and pl.target_risk is defined and pl.target_risk < prop_plan.size * prop_plan.risk_pct / 100 - 0.01 %} · prop risk reduced by your plan{% endif %}.
+    {% if sid == 'crt' %}History of this option (2021–2024).{% else %}Backtest of this strategy on {{ pair_name(card.pair) }}. {{ strategies[sid].evidence }}{% endif %}</p></details>
+  <footer>
+    <a class="btn ghost" href="{{ url_for('setup', sid=card.id) }}">Open, chart and review <svg class="i arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a>
+    <span class="when">first seen {{ loc(row.first_seen) }}<br>trigger {{ loc(op.decision_time) }} · {{ card.options | length }} option{{ 's' if card.options | length != 1 }}</span>
+  </footer>
 </article>
 {% endmacro %}
 

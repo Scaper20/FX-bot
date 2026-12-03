@@ -3,7 +3,7 @@
 - Traders on the public practice site: only those who verified their email AND opted in to emails
   (the same people who get update emails), each with an unsubscribe link. At most one reminder every
   `every_days` days; nobody who practised in the last 24 hours, and nobody who has finished every setup.
-- Ore: a practice nudge with his My test progress, at most every `owner_every_days` days, skipped if
+- Ore: a practice nudge with his practice and live Takes so far, at most every `owner_every_days` days, skipped if
   he practised in the last 24 hours.
 
 Run once a day by the scheduled job (/api/cron/reminders); "send now" ignores the interval but still
@@ -14,7 +14,7 @@ from __future__ import annotations
 import datetime as dt
 from html import escape
 
-from . import community, mailer, plan, service
+from . import community, mailer, service
 
 DEFAULTS = {"community": True, "every_days": 3, "owner": True, "owner_every_days": 2}
 RECENT_PRACTICE = dt.timedelta(hours=24)
@@ -87,15 +87,15 @@ def trader_email(user: dict, prog: dict, take: dict, base: str) -> tuple[str, st
 
 def owner_email(store, settings: dict, base: str) -> tuple[str, str, str]:
     prog = service.practice_progress(store)
-    test = plan.build(store, settings)
-    live, prac = test["live"], test["practice"]
+    live = service.performance(store, "live")["groups"]["take"]
+    prac = service.performance(store, "practice")["groups"]["take"]
     subject = f"Practice nudge: {prog['done']} of {prog['total']} done"
     lines = [f"Practice: {prog['done']} of {prog['total']} setups answered. A few now keeps your read of the charts sharp.",
-             f"My test: {live['n']} of {plan.DECISION} finished live Takes. {live['verdict_text']}",
-             f"Practice Takes: {prac['n']} finished, average {_r(prac['avg_R'])} against {_r(prac['chance_R'])} for chance."]
-    text = "Hi Ore,\n\n" + "\n\n".join(lines) + f"\n\nPractice: {base}/practice\nMy test: {base}/plan"
+             f"Live Takes: {live['trades']} finished, average {_r(live['avg_R'])} against {_r(live['chance_avg_R'])} for chance.",
+             f"Practice Takes: {prac['trades']} finished, average {_r(prac['avg_R'])} against {_r(prac['chance_avg_R'])} for chance."]
+    text = "Hi Ore,\n\n" + "\n\n".join(lines) + f"\n\nPractice: {base}/practice\nResults: {base}/performance"
     html = _wrap("Ore", [escape(x) for x in lines], ("Open practice", f"{base}/practice"),
-                 f'<a href="{base}/plan">My test</a> · Turn these off in <a href="{base}/settings">Settings</a>.')
+                 f'<a href="{base}/performance">Results</a> · Turn these off in <a href="{base}/settings">Settings</a>.')
     return subject, html, text
 
 

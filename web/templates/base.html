@@ -1,62 +1,279 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>{% block title %}Setup Scanner{% endblock %}</title>
+<script>(function(){var t="dark";try{t=localStorage.getItem("ss-theme")||"dark"}catch(e){}document.documentElement.setAttribute("data-theme",t)})()</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-<script src="{{ url_for('static', filename='chart.js') }}" defer></script>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230F1B2D'/%3E%3Crect x='9' y='10' width='4' height='12' fill='%230B7A5A'/%3E%3Crect x='19' y='7' width='4' height='14' fill='%23C8473B'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=glass2">
+<script src="{{ url_for('static', filename='chart.js') }}?v=glass2" defer></script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%232BF08A'/%3E%3Cstop offset='.6' stop-color='%2338C6F4'/%3E%3Cstop offset='1' stop-color='%237C6CFF'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='9' fill='url(%23g)'/%3E%3Crect x='9' y='10' width='5' height='10' rx='1.3' fill='%2302130A'/%3E%3Crect x='18' y='8' width='5' height='10' rx='1.3' fill='none' stroke='%2302130A' stroke-width='2'/%3E%3C/svg%3E">
 </head>
+{%- set ep = nav or '' -%}
+{%- if ep in ('journal', 'performance') -%}{%- set sec = 'trades' -%}
+{%- elif ep.startswith('prop') -%}{%- set sec = 'prop' -%}
+{%- elif ep.startswith('practice') or ep.startswith('train') or ep.startswith('loss') or ep == 'community_admin' -%}{%- set sec = 'practice' -%}
+{%- elif ep in ('strategy', 'backtest', 'help_page') -%}{%- set sec = 'strategies' -%}
+{%- elif ep in ('settings_page', 'insights_page', 'feed_check') -%}{%- set sec = 'profile' -%}
+{%- else -%}{%- set sec = 'scanner' -%}{%- endif -%}
+{%- if ep.startswith('practice') -%}{%- set sub = 'practice' -%}
+{%- elif ep.startswith('train') -%}{%- set sub = 'train' -%}
+{%- elif ep.startswith('loss') -%}{%- set sub = 'losses_page' -%}
+{%- else -%}{%- set sub = ep -%}{%- endif -%}
+{%- set MAIN = [('scanner', 'home', 'Scanner', 'radar'), ('trades', 'performance', 'Trades', 'trades'), ('prop', 'prop_page', 'Prop', 'prop'),
+                ('practice', 'practice', 'Practice', 'practice'), ('strategies', 'strategy', 'Strategies', 'book')] -%}
+{%- set SUBS = {'trades': [('performance', 'Results'), ('journal', 'Journal')],
+                'practice': [('practice', 'Practice'), ('losses_page', 'Losses'), ('train', 'Train zones'), ('community_admin', 'Community')],
+                'strategies': [('strategy', 'Rules'), ('backtest', 'Test history'), ('help_page', 'Help')],
+                'profile': [('settings_page', 'Settings'), ('insights_page', 'Insights')]} -%}
+{%- from "_macros.html" import icon, ICONS -%}
+{%- set authed = session.get('ok') -%}
 <body>
-<header class="top">
-  <div class="wrap">
-    <a class="brand" href="{{ url_for('home') }}">Setup Scanner</a>
-    {% if session.get('ok') %}
-    <div class="clock" aria-label="Market sessions">
-      <span class="sess {{ 'on' if clock.london }}">London {{ 'open' if clock.london else 'closed' }}</span>
-      <span class="sess {{ 'on' if clock.newyork }}">New York {{ 'open' if clock.newyork else 'closed' }}</span>
-      {% if clock.overlap %}<span class="sess on">Overlap</span>{% endif %}
-      <span class="sess">Lagos {{ clock.local }} · {{ clock.utc }} UTC</span>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="refract" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.012 0.02" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="16" xChannelSelector="R" yChannelSelector="G"/></filter>
+</svg>
+<div class="sky" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i></div>
+
+<div class="app{{ '' if authed else ' bare' }}">
+  {% if authed %}
+  <aside class="side g" aria-label="Main menu">
+    <a class="brand" href="{{ url_for('home') }}"><span class="mark">{{ icon('logo') }}</span><span><b>Setup Scanner</b><small>engine {{ engine_version }}</small></span></a>
+    <button class="search" type="button" data-pal>{{ icon('search') }}Search<kbd data-kbd>⌘K</kbd></button>
+    <nav class="nav" aria-label="Sections">
+      {% for key, ep0, name, ic in MAIN %}
+      <a href="{{ url_for(ep0) }}"{% if sec == key %} aria-current="page"{% endif %}>{{ icon(ic) }}{{ name }}{% if key == 'prop' and prop_plan.on %}<span class="badge">on</span>{% endif %}</a>
+      {% endfor %}
+    </nav>
+    <div class="grow"></div>
+    <div class="seg lens" role="group" aria-label="Theme" id="seg"><span class="knob" aria-hidden="true"></span>
+      <button type="button" data-set="light">{{ icon('sun') }}Light</button><button type="button" data-set="dark">{{ icon('moon') }}Dark</button></div>
+    <button class="me" type="button" id="meBtn" aria-haspopup="menu" aria-expanded="false"><span class="av">O</span><span><b>Ore</b><small>Settings, Insights</small></span>{{ icon('chev') }}</button>
+    <div class="menu g" id="meMenu" role="menu" hidden>
+      <a href="{{ url_for('settings_page') }}" role="menuitem"{% if ep == 'settings_page' %} aria-current="page"{% endif %}>{{ icon('cog') }}Settings</a>
+      <a href="{{ url_for('insights_page') }}" role="menuitem"{% if ep == 'insights_page' %} aria-current="page"{% endif %}>{{ icon('bulb') }}Insights</a>
+      <hr>
+      <a href="{{ url_for('logout') }}" role="menuitem">{{ icon('out') }}Log out</a>
+    </div>
+  </aside>
+  {% endif %}
+
+  <div style="min-width:0">
+    {% if authed %}
+    <header class="mtop">
+      <a href="{{ url_for('home') }}" class="mark" aria-label="Scanner">{{ icon('logo') }}</a>
+      <b>{% for key, ep0, name, ic in MAIN %}{% if sec == key %}{{ name }}{% endif %}{% endfor %}{% if sec == 'profile' %}Profile{% endif %}</b>
+      <span class="sp"></span>
+      <button class="ib" type="button" data-pal aria-label="Search or jump">{{ icon('search') }}</button>
+      <button class="ib" type="button" id="mTheme" aria-label="Switch light or dark">{{ icon('sun') }}</button>
+      <button class="ib" type="button" id="mMe" aria-label="Profile: settings, insights, log out" aria-expanded="false" style="border:0;background:none"><span class="av" style="width:36px;height:36px">O</span></button>
+    </header>
+    <div class="mmenu g" id="mMenu" hidden>
+      <a href="{{ url_for('settings_page') }}">{{ icon('cog') }}Settings</a>
+      <a href="{{ url_for('insights_page') }}">{{ icon('bulb') }}Insights</a>
+      <a href="{{ url_for('logout') }}">{{ icon('out') }}Log out</a>
     </div>
     {% endif %}
+    <main class="content" id="main">
+      {% if authed %}
+      <div class="topbar">
+        <div class="clk g" role="group" aria-label="Market sessions" id="clk" data-tz="{{ settings.get('tz', 'Africa/Lagos') }}">
+          <div class="sn"><b><span class="ldot{{ '' if clock.london or clock.newyork else ' off' }}" id="sdot"></span><span id="sname">{% if clock.overlap %}London + New York overlap{% elif clock.london %}London open{% elif clock.newyork %}New York open{% elif clock.weekend %}Weekend{% else %}Quiet hours{% endif %}</span></b><small id="snext">{{ clock.utc }} UTC</small></div>
+          <div class="rwrap">
+            <div class="ribbon" id="ribbon" role="img" aria-label="24-hour session timeline"><div class="r r1"><i></i></div><div class="r r2"><i></i></div><div class="r r3"><i></i></div><span class="now"></span></div>
+            <div class="rlab"><span style="--c:oklch(0.7 0.12 300)">Asia</span><span style="--c:oklch(0.78 0.15 165)">London</span><span style="--c:oklch(0.74 0.12 230)">New York</span></div>
+          </div>
+          <div class="lagos"><small>{{ settings.get('tz', 'Africa/Lagos').split('/')[-1].replace('_', ' ') }}</small><b id="lagos">{{ clock.local[-5:] }}</b></div>
+        </div>
+        <span class="grow"></span>
+        <form method="post" action="{{ url_for('scan_now') }}" id="scanForm">
+          <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+          <button class="cta" type="submit" id="scanBtn">{{ icon('scan', 'ico') }}<span class="lbl"><span id="scanLbl">Scan now</span><span>Check all {{ pairs | length }} pairs</span></span></button>
+        </form>
+      </div>
+      {% if SUBS.get(sec) %}
+      <nav class="subnav" aria-label="{{ sec | capitalize }} pages">
+        {% for e, label in SUBS[sec] %}<a href="{{ url_for(e) }}"{% if sub == e %} aria-current="page"{% endif %}>{{ label }}</a>{% endfor %}
+      </nav>
+      {% endif %}
+      {% endif %}
+      {% with msgs = get_flashed_messages(with_categories=true) %}
+        {% for cat, m in msgs %}<div class="flash {{ cat }} rv" role="status">{{ m }}</div>{% endfor %}
+      {% endwith %}
+      {% if dev %}<div class="flash info small">Local test mode: replayed historical data, not live prices.</div>{% endif %}
+      {% block content %}{% endblock %}
+      <footer class="foot">
+        Setups that match your written rules, with their historical results. Not advice, not a signal service; the site never places orders.
+        Engine {{ engine_version }}.
+      </footer>
+    </main>
   </div>
-</header>
-{% if session.get('ok') %}
-<nav class="tabs" aria-label="Main">
-  <div class="wrap">
-    <a href="{{ url_for('home') }}" class="{{ 'active' if nav == 'home' }}">Find a setup</a>
-    <a href="{{ url_for('practice') }}" class="{{ 'active' if nav and nav.startswith('practice') }}">Practice</a>
-    <a href="{{ url_for('train') }}" class="{{ 'active' if nav and nav.startswith('train') }}">Train zones</a>
-    <a href="{{ url_for('losses_page') }}" class="{{ 'active' if nav == 'losses' }}">Losses</a>
-    <a href="{{ url_for('prop_page') }}" class="{{ 'active' if nav == 'prop' }}">Prop{% if prop_plan.on %} <span class="pill ok" style="font-size:10px">on</span>{% endif %}</a>
-    <a href="{{ url_for('journal') }}" class="{{ 'active' if nav == 'journal' }}">Journal</a>
-    <a href="{{ url_for('plan_page') }}" class="{{ 'active' if nav == 'plan_page' }}">My test</a>
-    <a href="{{ url_for('performance') }}" class="{{ 'active' if nav == 'performance' }}">Performance</a>
-    <a href="{{ url_for('community_admin') }}" class="{{ 'active' if nav == 'community_admin' }}">Community</a>
-    <a href="{{ url_for('insights_page') }}" class="{{ 'active' if nav == 'insights_page' }}">Insights</a>
-    <a href="{{ url_for('strategy') }}" class="{{ 'active' if nav == 'strategy' }}">Strategy</a>
-    <a href="{{ url_for('backtest') }}" class="{{ 'active' if nav == 'backtest' }}">Backtest</a>
-    <a href="{{ url_for('settings_page') }}" class="{{ 'active' if nav == 'settings_page' }}">Settings</a>
-    <a href="{{ url_for('help_page') }}" class="{{ 'active' if nav == 'help_page' }}">Help</a>
-    <a href="{{ url_for('logout') }}">Log out</a>
-  </div>
+</div>
+
+{% if authed %}
+<nav class="tabbar g lens" aria-label="Sections">
+  {% for key, ep0, name, ic in MAIN %}<a href="{{ url_for(ep0) }}"{% if sec == key %} aria-current="page"{% endif %}>{{ icon(ic) }}{{ name }}</a>{% endfor %}
 </nav>
+
+<div class="pal" id="pal" hidden>
+  <div class="pbox g" role="dialog" aria-modal="true" aria-label="Search or jump">
+    <div class="pin">{{ icon('search') }}<input id="pq" placeholder="Type a page, action, pair or strategy…" aria-label="Search" autocomplete="off"><kbd>esc</kbd></div>
+    <div class="plist" id="plist" role="listbox"></div>
+    <div class="pfoot"><span><kbd>↑</kbd><kbd>↓</kbd>move</span><span><kbd>↵</kbd>open</span><span><kbd>esc</kbd>close</span></div>
+  </div>
+</div>
+{% set cmds = [
+  ['Actions', 'Scan now', 'scan', '#scan'],
+  ['Actions', 'Switch light / dark', 'moon', '#theme'],
+  ['Actions', 'Download the journal (CSV)', 'trades', url_for('journal_csv')],
+  ['Actions', 'Review setups waiting for you', 'trades', url_for('journal', decision='none')],
+  ['Go to', 'Scanner', 'radar', url_for('home')],
+  ['Go to', 'Trades · Results', 'trades', url_for('performance')],
+  ['Go to', 'Trades · Journal', 'trades', url_for('journal')],
+  ['Go to', 'Prop', 'prop', url_for('prop_page')],
+  ['Go to', 'Practice', 'practice', url_for('practice')],
+  ['Go to', 'Practice · Losses', 'practice', url_for('losses_page')],
+  ['Go to', 'Practice · Train zones', 'practice', url_for('train')],
+  ['Go to', 'Practice · Community', 'practice', url_for('community_admin')],
+  ['Go to', 'Strategies · Rules', 'book', url_for('strategy')],
+  ['Go to', 'Strategies · Test history', 'book', url_for('backtest')],
+  ['Go to', 'Strategies · Help', 'book', url_for('help_page')],
+  ['Go to', 'Settings', 'cog', url_for('settings_page')],
+  ['Go to', 'Insights', 'bulb', url_for('insights_page')],
+  ['Go to', 'Log out', 'out', url_for('logout')]] %}
+{% for sid, s in strategies.items() %}{% set _ = cmds.append(['Strategies', 'Scanner · ' ~ s.name ~ ' only', 'radar', url_for('home', strategy=sid)]) %}{% endfor %}
+{% for pr in pairs %}{% set _ = cmds.append(['Pairs', pair_name(pr) ~ ' in the journal', 'trades', url_for('journal', pair=pr)]) %}{% endfor %}
+<script id="cmds" type="application/json">{{ cmds | tojson }}</script>
+<script>
+(function () {
+  var $ = function (s, r) { return (r || document).querySelector(s); }, $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
+  var ICON = {{ ICONS | tojson }};
+  function ic(k) { return '<svg class="i" viewBox="0 0 24 24" aria-hidden="true">' + (ICON[k] || '') + '</svg>'; }
+
+  /* theme: circular reveal from where you clicked */
+  function theme() { return document.documentElement.getAttribute("data-theme"); }
+  function syncTheme() {
+    var t = theme(), seg = $("#seg");
+    if (seg) { seg.dataset.on = t; $$("#seg button").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.set === t); }); }
+    var m = $("#mTheme"); if (m) m.innerHTML = t === "dark" ? ic("sun") : ic("moon");
+  }
+  function setTheme(t, x, y) {
+    if (t === theme()) return;
+    var apply = function () {
+      document.documentElement.setAttribute("data-theme", t);
+      try { localStorage.setItem("ss-theme", t); } catch (e) {}
+      syncTheme(); document.dispatchEvent(new CustomEvent("themechange"));
+    };
+    if (!document.startViewTransition || matchMedia("(prefers-reduced-motion: reduce)").matches) { apply(); return; }
+    var rad = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    document.startViewTransition(apply).ready.then(function () {
+      document.documentElement.animate({ clipPath: ["circle(0px at " + x + "px " + y + "px)", "circle(" + rad + "px at " + x + "px " + y + "px)"] },
+        { duration: 620, easing: "cubic-bezier(.2,.7,.2,1)", pseudoElement: "::view-transition-new(root)" });
+    }).catch(function () {});
+  }
+  $$("#seg button").forEach(function (b) { b.addEventListener("click", function (e) { setTheme(b.dataset.set, e.clientX, e.clientY); }); });
+  var mt = $("#mTheme"); if (mt) mt.addEventListener("click", function (e) { setTheme(theme() === "dark" ? "light" : "dark", e.clientX, e.clientY); });
+  syncTheme();
+
+  /* profile menus */
+  function toggler(btn, menu) {
+    if (!btn || !menu) return;
+    btn.addEventListener("click", function (e) { e.stopPropagation(); menu.hidden = !menu.hidden; btn.setAttribute("aria-expanded", !menu.hidden); });
+    document.addEventListener("click", function (e) { if (!menu.contains(e.target)) { menu.hidden = true; btn.setAttribute("aria-expanded", "false"); } });
+  }
+  toggler($("#meBtn"), $("#meMenu")); toggler($("#mMe"), $("#mMenu"));
+
+  /* cursor spotlight on glass cards */
+  document.addEventListener("pointermove", function (e) {
+    var c = e.target.closest && e.target.closest(".spot"); if (!c) return;
+    var r = c.getBoundingClientRect(); c.style.setProperty("--mx", e.clientX - r.left + "px"); c.style.setProperty("--my", e.clientY - r.top + "px");
+  }, { passive: true });
+
+  /* scan button: immediate feedback while the server works */
+  var sf = $("#scanForm");
+  if (sf) sf.addEventListener("submit", function () {
+    var b = $("#scanBtn"); b.classList.add("busy"); $("#scanLbl").textContent = "Scanning {{ pairs | length }} pairs…";
+    $$(".scard").forEach(function (c) { c.classList.add("shimmer"); });
+  });
+
+  /* live session clock: London 08-17 and New York 08-17 local time, shown in UTC on a 24-hour ribbon */
+  var clk = $("#clk");
+  if (clk) {
+    var tz = clk.dataset.tz || "Africa/Lagos";
+    var hourIn = function (z, d) {
+      var p = new Intl.DateTimeFormat("en-GB", { timeZone: z, hour: "numeric", minute: "numeric", hourCycle: "h23" }).formatToParts(d);
+      var h = 0, m = 0; p.forEach(function (x) { if (x.type === "hour") h = +x.value; if (x.type === "minute") m = +x.value; }); return h + m / 60;
+    };
+    var localF; try { localF = new Intl.DateTimeFormat("en-GB", { timeZone: tz, hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23" }); } catch (e) { localF = null; }
+    var dur = function (h) { var m = Math.round(h * 60); return m >= 60 ? Math.floor(m / 60) + "h " + (m % 60) + "m" : m + "m"; };
+    var tick = function () {
+      var d = new Date(), utc = d.getUTCHours() + d.getUTCMinutes() / 60 + d.getUTCSeconds() / 3600;
+      var off = function (z) { var o = hourIn(z, d) - utc; if (o > 12) o -= 24; if (o < -12) o += 24; return Math.round(o); };
+      var lo = 8 - off("Europe/London"), lc = 17 - off("Europe/London"), no = 8 - off("America/New_York"), nc = 17 - off("America/New_York");
+      var bands = [[0, 9], [lo, lc], [no, nc]];
+      $$("#ribbon .r i").forEach(function (el, i) { el.style.left = bands[i][0] / 24 * 100 + "%"; el.style.width = (bands[i][1] - bands[i][0]) / 24 * 100 + "%"; });
+      $("#ribbon .now").style.left = utc / 24 * 100 + "%";
+      var day = d.getUTCDay(), nyH = hourIn("America/New_York", d), nyDay = new Date(d.toLocaleString("en-US", { timeZone: "America/New_York" })).getDay();
+      var weekend = nyDay === 6 || (nyDay === 0 && nyH < 17) || (nyDay === 5 && nyH >= 17);
+      var inL = utc >= lo && utc < lc, inN = utc >= no && utc < nc, name, next;
+      if (weekend) { name = "Weekend"; next = "Market reopens Sunday 17:00 New York"; }
+      else if (inL && inN) { name = "London + New York overlap"; next = "London closes in " + dur(lc - utc); }
+      else if (inL) { name = "London open"; next = utc < no ? "New York opens in " + dur(no - utc) : "London closes in " + dur(lc - utc); }
+      else if (inN) { name = "New York open"; next = "New York closes in " + dur(nc - utc); }
+      else { name = utc < 9 ? "Asia session" : "Quiet hours"; next = "London opens in " + dur(utc < lo ? lo - utc : 24 - utc + lo); }
+      $("#sname").textContent = name; $("#snext").textContent = next;
+      $("#sdot").classList.toggle("off", weekend || !(inL || inN));
+      if (localF) $("#lagos").textContent = localF.format(d);
+      $("#ribbon").setAttribute("aria-label", "24-hour session timeline. " + name + ". " + next + ".");
+    };
+    tick(); setInterval(tick, 1000);
+  }
+
+  /* ⌘K / Ctrl K command bar */
+  var CMDS = JSON.parse($("#cmds").textContent), pal = $("#pal"), pq = $("#pq"), plist = $("#plist"), sel = 0, items = [];
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function render() {
+    var q = pq.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    items = CMDS.filter(function (c) { var h = (c[0] + " " + c[1]).toLowerCase(); return q.every(function (w) { return h.indexOf(w) >= 0; }); });
+    if (!q.length) items = items.filter(function (c) { return c[0] !== "Pairs" && c[0] !== "Strategies"; });
+    if (sel >= items.length) sel = 0;
+    var g = "", h = "";
+    items.forEach(function (c, i) { if (c[0] !== g) { g = c[0]; h += '<div class="pg">' + esc(g) + "</div>"; }
+      h += '<div class="pi" role="option" data-i="' + i + '" aria-selected="' + (i === sel) + '">' + ic(c[2]) + esc(c[1]) + "</div>"; });
+    plist.innerHTML = h || '<div class="pnone">No match. Try a page, a pair like "gold" or a strategy.</div>';
+    var s = $('#plist [aria-selected="true"]'); if (s) s.scrollIntoView({ block: "nearest" });
+  }
+  function open() { pal.hidden = false; pq.value = ""; sel = 0; render(); pq.focus(); }
+  function close() { pal.hidden = true; }
+  function run(i) {
+    var c = items[i]; if (!c) return; close();
+    if (c[3] === "#scan") { if (sf) { sf.dispatchEvent(new Event("submit")); sf.submit(); } }
+    else if (c[3] === "#theme") setTheme(theme() === "dark" ? "light" : "dark", innerWidth / 2, innerHeight / 3);
+    else location.href = c[3];
+  }
+  $$("[data-pal]").forEach(function (b) { b.addEventListener("click", open); });
+  pq.addEventListener("input", function () { sel = 0; render(); });
+  plist.addEventListener("click", function (e) { var it = e.target.closest(".pi"); if (it) run(+it.dataset.i); });
+  plist.addEventListener("pointermove", function (e) { var it = e.target.closest(".pi"); if (it && +it.dataset.i !== sel) { sel = +it.dataset.i; $$("#plist .pi").forEach(function (x) { x.setAttribute("aria-selected", +x.dataset.i === sel); }); } });
+  pal.addEventListener("click", function (e) { if (e.target === pal) close(); });
+  addEventListener("keydown", function (e) {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") { e.preventDefault(); pal.hidden ? open() : close(); return; }
+    if (pal.hidden) return;
+    if (e.key === "Escape") close();
+    else if (e.key === "ArrowDown") { e.preventDefault(); sel = (sel + 1) % Math.max(1, items.length); render(); }
+    else if (e.key === "ArrowUp") { e.preventDefault(); sel = (sel - 1 + items.length) % Math.max(1, items.length); render(); }
+    else if (e.key === "Enter") { e.preventDefault(); run(sel); }
+  });
+  if (!/Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent)) $$("[data-kbd]").forEach(function (k) { k.textContent = "Ctrl K"; });
+})();
+</script>
+{% else %}
+<script>
+(function(){document.addEventListener("pointermove",function(e){var c=e.target.closest&&e.target.closest(".spot");if(!c)return;var r=c.getBoundingClientRect();c.style.setProperty("--mx",e.clientX-r.left+"px");c.style.setProperty("--my",e.clientY-r.top+"px")},{passive:true})})();
+</script>
 {% endif %}
-<main class="wrap">
-  {% with msgs = get_flashed_messages(with_categories=true) %}
-    {% for cat, m in msgs %}<div class="flash {{ cat }}" role="status">{{ m }}</div>{% endfor %}
-  {% endwith %}
-  {% if dev %}<div class="flash info small">Local test mode: replayed historical data, not live prices.</div>{% endif %}
-  {% block content %}{% endblock %}
-</main>
-<footer>
-  Setups that match your written rules, with their historical results. Not advice, not a signal service; the site never places orders.
-  Engine {{ engine_version }}.
-</footer>
 </body>
 </html>

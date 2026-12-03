@@ -71,23 +71,41 @@
 
     var p = data.precision || 5;
     var fmt = { type: "price", precision: p, minMove: Math.pow(10, -p) };
+    function cv(n, d) { var v = getComputedStyle(document.documentElement).getPropertyValue(n).trim(); return v || d; }
+    function rgba(hex, a) { var h = hex.replace("#", ""); if (h.length !== 6) return hex;
+      return "rgba(" + parseInt(h.slice(0, 2), 16) + "," + parseInt(h.slice(2, 4), 16) + "," + parseInt(h.slice(4, 6), 16) + "," + a + ")"; }
+    function theme() {
+      var t = { bg: cv("--chart-bg", "#FFFFFF"), ink: cv("--chart-ink", "#0F1B2D"), grid: cv("--chart-grid", "#F0F2F6"),
+                up: cv("--chart-up", "#0B7A5A"), down: cv("--chart-down", "#C8473B") };
+      return {
+        chart: { layout: { background: { type: "solid", color: t.bg }, textColor: t.ink },
+                 grid: { vertLines: { color: t.grid }, horzLines: { color: t.grid } },
+                 rightPriceScale: { borderColor: t.grid }, timeScale: { borderColor: t.grid } },
+        main: { upColor: t.up, downColor: t.down, wickUpColor: t.up, wickDownColor: t.down },
+        later: { upColor: rgba(t.up, 0.35), downColor: rgba(t.down, 0.35), wickUpColor: rgba(t.up, 0.35), wickDownColor: rgba(t.down, 0.35) }
+      };
+    }
+    var th = theme();
     var chart = LWC.createChart(box, {
       autoSize: true,
-      layout: { background: { type: "solid", color: "#FFFFFF" }, textColor: "#0F1B2D",
-                fontFamily: "'JetBrains Mono', ui-monospace, monospace", fontSize: 11 },
-      grid: { vertLines: { color: "#F0F2F6" }, horzLines: { color: "#F0F2F6" } },
-      rightPriceScale: { borderColor: "#E3E7ED", scaleMargins: { top: 0.08, bottom: 0.08 } },
-      timeScale: { borderColor: "#E3E7ED", timeVisible: true, secondsVisible: false, rightOffset: 6 },
+      layout: { background: th.chart.layout.background, textColor: th.chart.layout.textColor,
+                fontFamily: "'Geist Mono', ui-monospace, monospace", fontSize: 11 },
+      grid: th.chart.grid,
+      rightPriceScale: { borderColor: th.chart.rightPriceScale.borderColor, scaleMargins: { top: 0.08, bottom: 0.08 } },
+      timeScale: { borderColor: th.chart.timeScale.borderColor, timeVisible: true, secondsVisible: false, rightOffset: 6 },
       crosshair: { mode: LWC.CrosshairMode.Normal },
       handleScale: { axisPressedMouseMove: { time: true, price: true }, mouseWheel: true, pinch: true },
       handleScroll: { mouseWheel: true, pressedMouseMove: true, horzTouchDrag: true, vertTouchDrag: false }
     });
-    var main = chart.addCandlestickSeries({ upColor: "#0B7A5A", downColor: "#C8473B", borderVisible: false,
-      wickUpColor: "#0B7A5A", wickDownColor: "#C8473B", priceFormat: fmt,
+    var main = chart.addCandlestickSeries({ upColor: th.main.upColor, downColor: th.main.downColor, borderVisible: false,
+      wickUpColor: th.main.wickUpColor, wickDownColor: th.main.wickDownColor, priceFormat: fmt,
       priceLineVisible: false });            // the dotted last-price line looked like a CRT level
-    var later = chart.addCandlestickSeries({ upColor: "rgba(11,122,90,0.35)", downColor: "rgba(200,71,59,0.35)",
-      borderVisible: false, wickUpColor: "rgba(11,122,90,0.35)", wickDownColor: "rgba(200,71,59,0.35)",
+    var later = chart.addCandlestickSeries({ upColor: th.later.upColor, downColor: th.later.downColor,
+      borderVisible: false, wickUpColor: th.later.wickUpColor, wickDownColor: th.later.wickDownColor,
       priceFormat: fmt, lastValueVisible: false, priceLineVisible: false });
+    document.addEventListener("themechange", function () {   // light/dark switch: recolour in place
+      var t = theme(); chart.applyOptions(t.chart); main.applyOptions(t.main); later.applyOptions(t.later);
+    });
     var narrow = box.clientWidth < 600;           // phones: names in a key below, not on the chart
     var long = data.direction === "long";
     // Each level is a line that starts when the level exists (range lines at the range candle,
