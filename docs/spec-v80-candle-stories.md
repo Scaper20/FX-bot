@@ -43,3 +43,15 @@ The same tables on H4 candles (GMT+0 4-hour candles), to see whether shorter can
 
 ## What would change live
 Nothing automatically. A pass is offered to Ore as a bias or display. Separately, and whatever the result, the classifier can write each pair's last daily candle as a plain-words story on the Scanner page (display, Ore's choice).
+
+## Results (3 Dec 2026, run after the spec above was fixed)
+Report: `backtest/reports/candle_stories_v80.md`. Tables: `backtest/out/v80_table.csv`, `v80h4_table.csv`.
+Disclosure: the spec text says "39 stories x 2 outcomes"; the classifier as written has 43 stories (34 directional + 9 neutral). The pass bar (t >= 3 with the four-set and two-half consistency) was kept as written; with 34 x 2 directional tests it stays strict enough (a t >= 3 by luck is about 1 in 370 per test).
+- Data: 30,689 valid D1 candles, 24 markets, 30 Nov 2021 - 27 Nov 2026. All days: the next day takes a given extreme 48.2% of the time; its low comes first 50.7%.
+- **Direction (O1): 0 of 34 stories predict the next close.** Largest |t| 2.7 (three outside up, -0.072 ATR, the wrong way). After spread 4 of 34 positive, best +0.021 ATR. Bullish marubozu -0.080 (t -2.4), close above yesterday's high -0.034 (t -2.0): strong up days slightly give back, not continue.
+- **O2: only the hammer passes** (next day takes its high +6.3 pts above the expected rate, t 3.4, 79% of the time). Post-hoc net check (claimed side minus opposite side) weakens it: +7.4 pts, t 2.2, fresh set -0.07 -> not robust.
+- **Size (O4) is the one clear story**: big day +0.277 ATR next range (t 9.6), WR7 +0.158 (t 5.9), small day -0.164 (t -12.5), NR4 -0.072, NR7 -0.096, all consistent. A quiet day is followed by a quieter-than-average day (NR7 next range 0.93 ATR vs 1.03 for all days, though a median 1.49x its own range); a big day by a bigger one. Volatility clusters; the Crabel "coil then release" is only true relative to the coil itself.
+- Next-day order (O5, report only, none pass): after a bullish marubozu the high comes first 55% (t 2.4), three white soldiers 57.5%; after a dragonfly the low comes first 60% (n 131).
+- **Part B**: hammer 6 trades -> fails (skipped trades +3.5R). Post-hoc top 5 by |t| (three outside up, bullish marubozu, breakout up, hanging man, strong bearish body): all fail; trades against them did as well or better (breakout up against: 92 trades +0.65R).
+- **Part C (H4)**: 0 O1 passes, O1 after spread negative for all 34; 15 O2 passes and the post-hoc net check holds for several (outside days, engulfing, CRT, harami, morning/evening star, tweezer top, strong bodies), about +3 to +5 pts: the next H4 candle runs the claimed extreme slightly more often but does not close further. Too small to trade after spread.
+- Verdict: **a daily candle's shape or formation does not tell the next day's direction on these 24 markets; its size tells the next day's size.** No live change. Display of each pair's last daily-candle story (plain words, `engine/candle_story.narrate`) offered to Ore.
