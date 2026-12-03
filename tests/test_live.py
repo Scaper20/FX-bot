@@ -162,6 +162,9 @@ def test_smc_live_cards_follow_spec_v22(feed):
         if c["strategy"] == "lingard":
             assert abs(op["target"] - op["entry"]) == pytest.approx(5 * risk, rel=1e-9)
             assert op["session"] != ""
+            dt = c["smc"]["dol_target"]                                  # spec v76: shown, not used
+            assert dt is None or sgn * (dt["level"] - op["entry"]) >= 3 * risk - 1e-12
+            assert any(k["label"].startswith("Nearest draw on liquidity") for k in c["checks"])
         o = op["order"]
         assert o["hold_tf"] == "D1" and o["hold_n"] == MODELS[c["strategy"]]["hold"] and not o["market"]
         assert o["entry"] == pytest.approx(-sgn * op["entry"]) and o["stop"] == pytest.approx(-sgn * op["stop"])

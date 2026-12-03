@@ -143,7 +143,7 @@ def _setups(key: str, o, h, l, c, mkt: Market | None = None, t_open=None):
 def scan_smc_pair(mkt: Market, pair: str, spread: float, only: tuple | None = None) -> list[dict]:
     from .live import ENGINE_VERSION, _candles, all_tf_candles   # live imports this module
 
-    out = []
+    out, pools = [], False                     # DOL pools: built once, only when a Lingard card appears
     for key, m in MODELS.items():
         if only and key not in only:
             continue
@@ -260,8 +260,42 @@ def scan_smc_pair(mkt: Market, pair: str, spread: float, only: tuple | None = No
                           "entry": _candles(F.iloc[max(0, zf - 40):], None, 160),
                           "entry_tf": m["tf"], "tfs": all_tf_candles(mkt)},
             }
+            if key == "lingard":                         # spec v76 (Ore 3 Dec 2026): DOL target shown, not used
+                pools = _dol_pools(mkt, spread) if pools is False else pools
+                info = _dol_target(pools, t_dec, e, risk, d, spread)
+                card["smc"]["dol_target"] = info
+                card["checks"].append({"group": "Info", "label": "Nearest draw on liquidity at least 1:3 (not used yet)",
+                                       "ok": info is not None, "note": info["text"] if info else "none found"})
             out.append(card)
     return out
+
+
+def _dol_pools(mkt, spread):
+    from .dol import build, composite
+    F = mkt.frames
+    try:
+        return build({k: F[k] for k in ("M15", "H1", "H4", "D1")}, composite(F["M5"], F["H1"]),
+                     composite(F["M5"], F["H1"], F["D1"]), spread)
+    except Exception as e:                                   # noqa: BLE001  information only: never break a scan
+        print(f"dol pools: {e}")
+        return None
+
+
+DOL_KIND = {"FVG": "unfilled FVG", "EQ": "equal highs/lows", "PD": "previous day", "PW": "previous week",
+            "Asia": "Asia session", "London": "London session", "NY": "New York session", "Data": "news candle",
+            "NWOG": "new week opening gap", "NDOG": "new day opening gap"}
+
+
+def _dol_target(pools, t, e, risk, d, spread):
+    """Nearest DOL at least 3R from the entry, known at the decision (spec v76 Part B: Lingard's only pass)."""
+    p = pools.nearest(t, e, d, 3.0 * risk) if pools is not None else None
+    if p is None:
+        return None
+    rr = (abs(p["level"] - e) - spread) / (risk + spread)
+    name = f"{p['tf'] + ' ' if p['tf'] else ''}{DOL_KIND.get(p['kind'], p['kind'])}"
+    return {"level": p["level"], "kind": p["kind"], "tf": p["tf"], "rr": round(float(rr), 2),
+            "text": f"{name} at {p['level']:.5g} (1:{rr:.1f} after spread); spec v76: on 56 replay trades this "
+                    "target averaged +0.58R vs +0.41R for Lingard's own, a small, uncertain gain (t 0.9)"}
 
 
 def _poi_info(s: dict) -> dict:

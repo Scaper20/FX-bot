@@ -165,3 +165,16 @@ def test_sunday_candle_does_not_finish_a_week():
     assert len(W) == 1 and W["high"].iloc[0] == 1.02
     assert len(dol.finished_weeks(D)) == 1                      # ends on Friday: finished
     assert len(dol.finished_weeks(D.iloc[:3])) == 0             # ends on Wednesday: not finished
+
+
+def test_lingard_card_dol_target_info():
+    from engine.smc_live import _dol_target
+    rows = [(1.0300, 1, 0, dol.NEVER, "EQ", "H1", True), (1.0500, 1, 0, dol.NEVER, "FVG", "H4", False),
+            (1.0200, 1, 0, dol.NEVER, "London", "", True)]
+    F = frame([(1.0, 1.001, 0.999, 1.0)] * 3)
+    P = dol.Pools(rows, F)
+    t = int(F["close_time_utc"].iloc[-1].value)
+    x = _dol_target(P, t, 1.0, 0.01, 1, 0.0)                     # needs >= 1.03: the H1 equal highs
+    assert x["level"] == 1.03 and x["rr"] == 3.0 and "H1 equal highs/lows" in x["text"]
+    assert _dol_target(P, t, 1.0, 0.02, 1, 0.0) is None          # needs >= 1.06: none
+    assert _dol_target(None, t, 1.0, 0.01, 1, 0.0) is None
