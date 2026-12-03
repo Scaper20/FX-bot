@@ -36,3 +36,12 @@ The same tests on paused Toni and order block are reported, not used for decisio
 
 ## What would change live
 Nothing automatically. A passing filter is offered to Ore as a rule; a passing confidence test is offered as a "candle context" line on every card (score + each timeframe's story). Whatever the result, the per-timeframe candle story can be shown on cards as information if Ore wants it.
+
+## Results (3 Dec 2026)
+Report: `backtest/reports/candle_context_v81.md`, votes `backtest/out/v81_votes.csv`, code `backtest/candle_context_v81.py`, tests `tests/test_candle_context_v81.py`. 647 active + 1,141 paused trades; S median 5, S < 0 on 26% of active trades.
+- **Primary 1 (skip S < 0) fails for all four active strategies.** The skipped trades made money for CRT (+0.53R, 92 trades, +48.4R), Lingard (+0.48R), Ore's model (+0.40R); IRL/ERL is the closest (kept +0.54 vs all +0.45, skipped +0.18R but still +5.3R in total, p 0.21).
+- **Primary 2 (higher score = better trade) fails.** Thirds: low +0.43R, middle +0.61R, high +0.27R; slope -0.006R per vote, t -0.38. The trades with the most agreeing candles were the worst third.
+- Report only: no timeframe's sub-score matters (t -1.4 to +1.0); none of the 38 single readings reaches |t| 3. The largest: M15 close location *against* the trade did better (+0.94R vs +0.23R, t -2.3), which fits limit entries filling on a pullback.
+- Post-hoc size line (unusual D1 before the trade +0.84 to +1.03R vs ordinary +0.25R) does not hold without the 5 biggest winners and reverses for IRL/ERL and the paused strategies. Not a lead.
+- Audit 0 problems on 100 trades after fixing a time-unit bug the first audit caught; 16 of 16 deliberately corrupted votes flagged.
+- **Verdict: on these trades, candle stories on M15 to W1 at the decision add no measurable confluence to any live strategy. No live change.** The plain-words story per timeframe can still be shown on cards as information (Ore's choice).
