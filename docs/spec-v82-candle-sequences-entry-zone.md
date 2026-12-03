@@ -24,3 +24,17 @@ Pass (per strategy, each of B1 and B2): avg R above the live trades on the same 
 
 ## What would change live
 Nothing automatically. A Part A pass is offered as a direction rule or display; a B1 pass as a management option on cards; a B2 pass as an alternative entry. Whatever the results, cards will carry the plain-words candle story (Ore's choice, display only).
+
+## Results (run 3 Dec 2026, after this spec was committed)
+Full tables: `backtest/reports/candle_sequences_v82.md`, `backtest/out/v82a_table.csv`, `backtest/out/v82b_trades.csv`.
+
+**Part A: 0 of 140 pass.** 42 readings "work in reverse" (t <= -3, same sign everywhere): 24 of 28 M15 readings, 17 of 28 H1 readings and D1 close location over 3 candles (t -3.0). The largest is M15 close location of the last candle, t -39.4: the next candle leans against the recent candle story. Hit rates 45-48%; after the spread every reading loses (M15 about -0.30 ATR per candle, H1 about -0.15). Nothing passes on H4, D1 or W1, so the follow-up direction rule on the replay is not run.
+
+**Part B: B1 and B2 fail for all four active strategies.** 1,694 limit fills (562 active).
+- B1 (cut at the reaction close if it closed against the entry): total R falls for every strategy (CRT +109.5 -> +32.0, IRL/ERL +49.2 -> +2.8, Lingard +23.7 -> -0.9, Ore's model +21.0 -> -15.1), lower in every half and set.
+- B2 (wait for an M15 rejection candle, enter at its close): 232 of 562 active setups confirm; average R lower than live for all four (CRT +0.31 vs +0.34, IRL/ERL +0.21 vs +0.46, Lingard +0.28 vs +0.42, Ore's model +0.16 vs +0.28) and total R about a third of live.
+- Report only: trades whose reaction candle rejected did better than those closing against the entry (CRT +0.80 vs +0.01), but that split is partly the trade's own result (it is already in profit), which is why B1/B2 are the tested forms.
+
+Checks: Part A audit 60 candles 0 problems, corrupted copy 26 flagged; Part B audit 60 trades 0 problems, corrupted copy 16/16 flagged; B2 rebuilt from scratch on 80 setups, 0 mismatches.
+
+Live change: none. Cards get the plain-words candle story (display only), as Ore chose.
