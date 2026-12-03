@@ -42,14 +42,14 @@
       </form></td>
     <td class="small" data-label="Option scored">{{ it.op.id if it.op else '—' }}</td>
     <td class="num" data-label="Reward : risk">{{ '1:%.1f' % it.op.rr if it.op else '—' }}</td>
-    <td data-label="Outcome">{{ status_pill(it.st) }}</td>
+    <td data-label="Outcome">{% if it.review %}{{ status_pill(it.st) }}{% else %}<span class="muted small qhide">answer first</span><span class="qout" hidden>{{ status_pill(it.st) }}</span>{% endif %}</td>
     <td class="num" data-label="Your R">{{ rfmt(it.review.actual_r) if it.review and it.review.actual_r is not none else "" }}</td>
   </tr>
   {% else %}<tr><td colspan="8" class="empty muted">Nothing logged yet{{ ' for this filter' if decision or pair or strat }}.</td></tr>{% endfor %}
   </tbody>
 </table>
 </div>
-<p class="muted small">Your call: one click saves it (Take uses the top-ranked option). For a different option, reasons or notes, open <b>more</b>. A call made after the outcome is showing is marked as such in its note, so hindsight calls can be told apart. "Option scored": your chosen option for Take, otherwise the system's top-ranked option.</p>
+<p class="muted small">Your call: one click saves it (Take uses the top-ranked option). For a different option, reasons or notes, open <b>more</b>. The outcome stays hidden until you make your call, so the result can&#39;t sway it. "Option scored": your chosen option for Take, otherwise the system's top-ranked option.</p>
 <script>
 document.querySelectorAll("form.qcall").forEach(function (f) {
   f.addEventListener("submit", function (e) {
@@ -61,6 +61,7 @@ document.querySelectorAll("form.qcall").forEach(function (f) {
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function () {
         f.querySelectorAll("button.q").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+        var row = f.closest("tr"); if (row) { var h = row.querySelector(".qhide"), o = row.querySelector(".qout"); if (h) h.remove(); if (o) o.hidden = false; }
         f.classList.remove("busy"); f.classList.add("saved"); setTimeout(function () { f.classList.remove("saved"); }, 900);
       })
       .catch(function () { f.classList.remove("busy"); f.submit(); });  // fall back to a normal post

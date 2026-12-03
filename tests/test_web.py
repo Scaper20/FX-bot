@@ -510,6 +510,9 @@ def test_quick_call_from_journal(env):
     live = store.list_setups(source="live")
     assert live
     sid = live[0]["id"]
+    # before any call the outcome is hidden behind "answer first"
+    page = c.get("/journal").get_data(as_text=True)
+    assert "answer first" in page and 'class="qout" hidden' in page
     # one click from the Journal, sent by the page script
     r = c.post(f"/setup/{sid}/quick", data={"csrf": tok, "decision": "take"},
                headers={"X-Requested-With": "fetch"})
