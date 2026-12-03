@@ -479,3 +479,23 @@ def test_reversal_card_is_watch_only_and_rendered(env):
     assert r["id"] in c.get("/journal?strategy=reversal").get_data(as_text=True)
     for path in ("/?strategy=reversal", "/performance", "/settings"):
         assert c.get(path).status_code == 200
+
+
+def test_draws_on_liquidity_table_on_home(env):
+    """Spec v76 Part C: every scanned pair gets the nearest untaken pool above / below price, shown on Find a setup."""
+    app, store, clock = env
+    c = app.test_client()
+    login(c)
+    feed = app.extensions["feed_factory"]()
+    res = service.run_scan(store, feed, pd.Timestamp("2023-03-09 00:05", tz="UTC"), trigger="test", counts_credits=False)
+    dol = store.last_scan()["result"]["dol"]
+    assert dol, res
+    for pair, m in dol.items():
+        assert m["rows"] and {r["group"] for r in m["rows"]} <= {"W1", "D1", "H4", "H1", "M15", "Timed", "Gaps"}
+        for r in m["rows"]:
+            if r["above"]:
+                assert r["above"]["level"] > m["price"]
+            if r["below"]:
+                assert r["below"]["level"] < m["price"]
+    page = c.get("/").get_data(as_text=True)
+    assert "Draws on liquidity" in page and "unfilled FVG" in page

@@ -103,6 +103,29 @@
 </table></div>
 {% endif %}
 
+{% if d.dol %}
+{% set gname = {'W1': 'Weekly', 'D1': 'Daily', 'H4': '4 hour', 'H1': '1 hour', 'M15': '15 min', 'Timed': 'Timed (day, week, sessions, news)', 'Gaps': 'Opening gaps'} %}
+{% set kname = {'FVG': 'unfilled FVG', 'EQ': 'equal highs/lows', 'PD': 'previous day', 'PW': 'previous week', 'Asia': 'Asia session', 'London': 'London session', 'NY': 'New York session', 'Data': 'news candle', 'NWOG': 'new week opening gap', 'NDOG': 'new day opening gap'} %}
+<h2 style="margin-top:22px">Draws on liquidity</h2>
+<p class="small muted">Information only (spec v76). The nearest price above and below each pair that price has not reached yet: unfilled fair value gaps (near edge), relatively equal highs/lows (within 0.1 ATR), previous day / week high and low, Asia / London / New York session highs and lows of the last 24 hours, and opening gaps. Tested as a strategy and as a target for the live strategies in spec v76 (see the Backtest page); no rule on the site uses it.</p>
+{% for pair, m in d.dol.items() %}{% if m and m.rows %}
+<details class="card"><summary><b>{{ pair }}</b>{{ watch_pill(pair) }} <span class="small muted">price <span class="mono">{{ price(pair, m.price) }}</span></span></summary>
+<div class="tablewrap"><table class="rtable">
+  <thead><tr><th>From</th><th>Above</th><th>Below</th></tr></thead>
+  <tbody>
+  {% for r in m.rows %}
+  <tr><td data-label="From">{{ gname.get(r.group, r.group) }}</td>
+    {% for key in ('above', 'below') %}{% set p = r[key] %}
+    <td data-label="{{ key | capitalize }}">{% if p %}<span class="mono">{{ price(pair, p.level) }}</span> <span class="small muted">{{ kname.get(p.kind, p.kind) }}{% if p.tf and r.group in ('Timed', 'Gaps') %} {{ p.tf }}{% endif %} · {{ dist(pair, p.distance) }} away</span>{% else %}<span class="muted small">none</span>{% endif %}</td>
+    {% endfor %}
+  </tr>
+  {% endfor %}
+  </tbody>
+</table></div>
+</details>
+{% endif %}{% endfor %}
+{% endif %}
+
 {% if strat != 'crt' %}
 {% set ws = d.smc_watch | selectattr('strategy', 'defined') | list %}
 {% set ws = ws | selectattr('strategy', 'equalto', strat) | list if strat else ws %}

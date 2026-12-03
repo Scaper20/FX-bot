@@ -20,7 +20,7 @@ from .calendar import next_closes
 from .htf_bias import market_now, sentiment, sentiment_checks, sentiment_text
 from .setups import Market, find_orders, track_order
 
-ENGINE_VERSION = "v2.14"  # v2.14: Reversal strategy added as watch only (spec v75, Ore 2 Dec 2026); v2.13: CRT needs an FVG in the entry move and spread <= 30% of the risk, CRT off on GBP/AUD, Toni and order block paused (spec v60, Ore 30 Nov 2026); v2.12: CRT shows each order once (spec v60); v2.11: CRT setups against an active monthly CRT no longer match the rules (Ore 30 Nov 2026, spec v56); v2.10: CRT setups against the weekly structure no longer match the rules (Ore 30 Nov 2026, spec v53 Part C); v2.9: weekly / monthly direction shown on cards and home as information only (spec v53); v2.8: live tracker reports a CRT order cancelled as soon as price reaches 50% unfilled, and flags smart-money orders whose target was reached before the fill (live audit 30 Nov 2026, spec v48); v2.7: no setups in a ranging market for Lingard (D1), order block (H4), Ore's model (D1) (spec v46, Ore's decision); v2.6: order block + Lingard back to Ore's block (spec v43), Ore's model H4 POI must hold (spec v44); v2.5: breakers need a body close through the block (Ore's model M15, spec v40); v2.4: per-strategy order block (Smart Risk + Q1/Q2 for the order-block strategy and CRT, Smart Risk for Lingard, Ore's block for IRL/ERL, Toni, Ore's model; specs v38/v39); v2.3: EUR/NZD + EUR/CAD live, pairs to watch closely flagged; v2.2: GBP/AUD + AUD/JPY live, cross lots in USD from live rates; v2.1: USD/CHF live; v2.0: EUR/USD live; scans fetch M5 only and rebuild M15/H1 on kept candles (28 Nov 2026); v1.9: weekend quotes dropped from the live feed; v1.8: long stored D1 history (D1 trend matched the backtests only ~62% of days on GBP/USD); v1.7: Ore's model (HTF POI, spec v26); v1.4: C2 closes inside C1's body; v1.5: order-block strategy is a full strategy (25 Nov 2026)
+ENGINE_VERSION = "v2.15"  # v2.15: draws on liquidity table per pair, information only (spec v76 Part C, 3 Dec 2026); v2.14: Reversal strategy added as watch only (spec v75, Ore 2 Dec 2026); v2.13: CRT needs an FVG in the entry move and spread <= 30% of the risk, CRT off on GBP/AUD, Toni and order block paused (spec v60, Ore 30 Nov 2026); v2.12: CRT shows each order once (spec v60); v2.11: CRT setups against an active monthly CRT no longer match the rules (Ore 30 Nov 2026, spec v56); v2.10: CRT setups against the weekly structure no longer match the rules (Ore 30 Nov 2026, spec v53 Part C); v2.9: weekly / monthly direction shown on cards and home as information only (spec v53); v2.8: live tracker reports a CRT order cancelled as soon as price reaches 50% unfilled, and flags smart-money orders whose target was reached before the fill (live audit 30 Nov 2026, spec v48); v2.7: no setups in a ranging market for Lingard (D1), order block (H4), Ore's model (D1) (spec v46, Ore's decision); v2.6: order block + Lingard back to Ore's block (spec v43), Ore's model H4 POI must hold (spec v44); v2.5: breakers need a body close through the block (Ore's model M15, spec v40); v2.4: per-strategy order block (Smart Risk + Q1/Q2 for the order-block strategy and CRT, Smart Risk for Lingard, Ore's block for IRL/ERL, Toni, Ore's model; specs v38/v39); v2.3: EUR/NZD + EUR/CAD live, pairs to watch closely flagged; v2.2: GBP/AUD + AUD/JPY live, cross lots in USD from live rates; v2.1: USD/CHF live; v2.0: EUR/USD live; scans fetch M5 only and rebuild M15/H1 on kept candles (28 Nov 2026); v1.9: weekend quotes dropped from the live feed; v1.8: long stored D1 history (D1 trend matched the backtests only ~62% of days on GBP/USD); v1.7: Ore's model (HTF POI, spec v26); v1.4: C2 closes inside C1's body; v1.5: order-block strategy is a full strategy (25 Nov 2026)
 STATS_FILE = Path(__file__).resolve().parent / "data" / "pattern_stats.json"
 MGMTS = ("M1_T1", "M1_T2", "M1_T3", "M2_T2", "M2_T3")
 LIVE_STOPS = ("S1p", "S1a", "S2")
@@ -399,7 +399,9 @@ def scan(markets: dict[str, Market], spreads: dict[str, float]) -> dict:
     from .reversal_live import scan_reversal_pair
     from .smc_live import scan_smc_pair, watch_smc_pair
 
-    ready, armed, watch, smc_watch, htf = [], [], [], [], {}
+    from .dol import live_map
+
+    ready, armed, watch, smc_watch, htf, dols = [], [], [], [], {}, {}
     for pair, mkt in markets.items():
         s = sentiment(mkt.frames["D1"], market_now(mkt))     # spec v53: weekly / monthly direction, information only
         htf[pair] = {**s, "text": sentiment_text(s)}
@@ -412,6 +414,10 @@ def scan(markets: dict[str, Market], spreads: dict[str, float]) -> dict:
         except Exception as e:                                # noqa: BLE001
             print(f"reversal scan {pair}: {e}")
         smc_watch += watch_smc_pair(mkt, pair)          # one heads-up per SMC strategy
+        try:                                                  # spec v76: draws on liquidity, information only
+            dols[pair] = live_map(mkt, spreads[pair])
+        except Exception as e:                                # noqa: BLE001
+            print(f"dol map {pair}: {e}")
 
     def card_key(c):
         b = c["options"][0] if c["options"] else None
@@ -419,7 +425,7 @@ def scan(markets: dict[str, Market], spreads: dict[str, float]) -> dict:
         return (c["recommended"], sc)
     ready.sort(key=card_key, reverse=True)
     armed.sort(key=lambda c: c["window_end"] or "")
-    return {"ready": ready, "armed": armed, "watch": watch, "smc_watch": smc_watch, "htf": htf}
+    return {"ready": ready, "armed": armed, "watch": watch, "smc_watch": smc_watch, "htf": htf, "dol": dols}
 
 
 # Smart-money options exit all at their one target (order["targets"]["T2"]): the tracker reports that as "M1_T2".
