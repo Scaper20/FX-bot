@@ -34,3 +34,19 @@ do as well (10,000 draws).
 ## Report
 `backtest/reports/winrate_v77.md`, script `backtest/winrate_v77.py`, unit test of the exit simulator on hand-built
 candles.
+
+## Results (3 Dec 2026; report `backtest/reports/winrate_v77.md`)
+Exit simulator unit-tested (3 tests; my first breakeven test expected the wrong bar, the simulator was right). A bug in
+the Part B agreement filter (setup times in microseconds vs fills in nanoseconds: 0 trades matched) was fixed before
+reading that filter's results.
+
+**Nothing passes.** 647 trades, current exits +0.31R a trade, 26% wins (re-scored with one simulator; the replay's own
+management gives +0.44R).
+- **Exits:** every exit that raises the win rate lowers the money: 1R target 53% wins -0.05R; 1.5R 44% -0.02R; 2R 38%
+  +0.02R; half at 1R + breakeven 53% -0.02R; half at 2R + breakeven 38% +0.05R. Breakeven at 1R lowers the win rate
+  (15%) and makes +0.01R. CRT loses with every alternative exit; IRL/ERL holds up best (1R: 59% wins, +0.11R).
+- **Prop:** no exit beats the current one on the current plan (34 / 40 / 52 / 83% pass on the four presets); 1R
+  targets pass 0-16%, half at 1R 18-19%. Breakeven at 1R is closest (33 / 44 / 51 / 67%) but worse in a half.
+- **Picking trades:** another strategy agreeing (209 trades) wins more often (30% vs 24%) but makes less (+0.23R vs
+  +0.36R); no liquidity between entry and target (31 trades) +0.35R vs +0.31R, luck 42%; both 18 trades -0.01R. None pass.
+No live change.

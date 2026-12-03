@@ -125,7 +125,7 @@ def filters(cur: pd.DataFrame) -> pd.DataFrame:
     from backtest.inducement_v74 import load
     from backtest.perf_v61 import load_replay
     rp = load_replay()
-    rp["t"] = pd.to_datetime(rp["first_seen"], utc=True, format="mixed").astype("int64")
+    rp["t"] = pd.DatetimeIndex(pd.to_datetime(rp["first_seen"], utc=True, format="mixed")).as_unit("ns").asi8
     day = pd.Timedelta("24h").value
     agree, dol_ok = [], []
     for pair, g in cur.groupby("pair", sort=False):
