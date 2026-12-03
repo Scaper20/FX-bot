@@ -63,3 +63,20 @@ corrupted-row check (16 rows changed must be flagged).
 Hidden blocks, SMT, "3-break rule", 5th-rule breakouts, Quasimodo, engineered liquidity, his subjective targets, the
 weekly "catch every sell in the leg" process (it repeats steps 2-6 after each BOS, which this test already does by
 taking every qualifying zone).
+
+## Results (3 Dec 2026; report `backtest/reports/techriz_v78.md`)
+Code checks first: 7 unit tests (`tests/test_techriz_v78.py`; two of my hand-written expectations were wrong, the
+code was right) and the audit of 100 random primary trades from raw candles with a cut-at-the-decision rebuild:
+**0 of 100 problems, 16 of 16 corrupted rows flagged.** GBP/USD's file was produced first to check the script ran
+(row counts only, results not read).
+
+**The primary FAILS.** 289 trades -0.36R after spread (-104.8R), 12% wins: main +0.70R (12 trades), fresh +0.13R (13),
+other 5 live -0.54R (63), new 15 -0.40R (201); before 2024 -0.43R, from 2024 -0.30R; every year negative; t -3.31;
+target reached 13.2% vs 18.2% by chance (z -2.6, worse than random); -0.51R without the top 5 winners.
+- **Controls:** without the session sweep -0.23R (630 trades), without premium/discount -0.28R, without the bias
+  -0.13R (806): his sweep and the bias make it worse, not better.
+- **His other pairings:** D1 -> H1 18 trades -0.18R; H1 -> M5 943 trades -0.14R (main +0.06R, every other set negative).
+- **Entries / targets:** market at the CISD close -0.12R (168); fixed 3R -0.16R; 5R -0.15R (z +2.3 but negative);
+  nearest H1 high >= 3R -0.15R; nearest DOL >= 3R -0.17R.
+- **Filters:** London only -0.61R (75); + D1 not ranging -0.30R; FVG zones -0.49R; order-block zones -0.11R (98).
+No variant meets every test. Not live.
