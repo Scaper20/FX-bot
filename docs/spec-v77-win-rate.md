@@ -46,7 +46,7 @@ management gives +0.44R).
   +0.02R; half at 1R + breakeven 53% -0.02R; half at 2R + breakeven 38% +0.05R. Breakeven at 1R lowers the win rate
   (15%) and makes +0.01R. CRT loses with every alternative exit; IRL/ERL holds up best (1R: 59% wins, +0.11R).
 - **Prop:** no exit beats the current one on the current plan (34 / 40 / 52 / 83% pass on the four presets); 1R
-  targets pass 0-16%, half at 1R 18-19%. Breakeven at 1R is closest (33 / 44 / 51 / 67%) but worse in a half.
+  targets pass 0-16%, half at 1R 18-19%. Breakeven at 1R is closest (33 / 44 / 51 / 67%): better from 2024 on three presets (e.g. 1-Step 1.5% 38% vs 35%) but worse before 2024 on all four, and much worse on 2-Step (67% vs 83%).
 - **Picking trades:** another strategy agreeing (209 trades) wins more often (30% vs 24%) but makes less (+0.23R vs
   +0.36R); no liquidity between entry and target (31 trades) +0.35R vs +0.31R, luck 42%; both 18 trades -0.01R. None pass.
 No live change.
