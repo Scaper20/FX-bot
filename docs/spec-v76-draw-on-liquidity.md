@@ -58,3 +58,28 @@ H1, M15, plus timed liquidity and opening gaps, each with its kind and distance.
 Unit tests on hand-built candles: FVG mitigation, equal highs, PDH and session highs, NWOG/NDOG, nothing from candles
 after the decision; the killzone trigger; mirrored sell. Independent audit of 100 random Part A trades from the raw
 candles with a cut-after-the-decision look-ahead check; corrupted-row check.
+
+## Results (3 Dec 2026; report `backtest/reports/dol_v76.md`)
+Code checks first: 10 unit tests (`tests/test_dol.py`) and the audit of 100 random Part A trades. The first audit run
+flagged 2 trades: on a Monday before the day closed, the short Sunday candle was counted as a finished week, so the
+"previous week" high/low became Sunday's range on cut (live-style) data. Fixed (`finished_weeks`), test added; the full
+backtest was not affected (its last week is always unfinished). Re-run: **0 of 100 problems, 16 of 16 corrupted rows
+flagged.** GBP/USD's Part A file was looked at once while checking that the script ran (before the other 23 markets).
+
+**Part A FAILS.** Primary (market at the M5 close, nearest DOL >= 3R, D1 + H4 bias): 2,014 trades, -0.06R after
+spread (-127R); main +0.15R (172), fresh -0.01R (147), other 5 live -0.12R (459), new 15 -0.08R (1,236); before 2024
+-0.01R, from 2024 -0.10R (2026 -0.31R); t -1.59; target reached 21.4% vs 21.6% by chance. London killzone -0.09R, New
+York -0.03R. No variant meets every test: E2 FVG limit -0.05R (576), fixed 3R -0.05R, DOL >= 1R -0.09R, W1/D1/H4 +
+timed + gaps only -0.04R (z +2.7, t -0.96), bias D1 only -0.07R (9,767), no bias -0.12R (76,783): the bias makes it
+less bad, not positive. Targets that did best (leads only, small): equal highs on D1 (+0.82R, 25) and W1 (+0.85R, 8);
+equal highs on M15 the worst (-0.26R, 518).
+
+**Part B: one strategy passes the rule - Lingard** (56 fills): own target +0.29R 2022-23 / +0.48R 2024-26 (+22.7R) vs
+nearest DOL >= 3R +0.50R / +0.62R (+32.3R). Weak: 55 of 56 targets changed (median reward:risk 5.0 -> 3.3), the gain is
++0.17R a trade with t 0.87, 2026 worse (-0.13R vs +0.07R, 8 trades), and it is 1 of 6 strategies tried. Others fail:
+CRT +119.6R -> +52.5R (worse in both halves), IRL/ERL +41.4R -> +42.6R (2024-26 equal, so fails), Ore's model +18.4R ->
++25.4R (2022-23 worse), order block and Toni negative either way. Own-target R here is re-scored with the backtest
+simulator (single target, no 50% management), so it differs from the replay's R; both columns use the same simulator.
+
+**Part C live** (engine v2.15): "Draws on liquidity" table per pair on Find a setup, information only.
+Nothing else on the live site changed. Lingard's target: Ore decides.
