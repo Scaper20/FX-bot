@@ -22,15 +22,74 @@ import os
 import numpy as np
 
 CONFIRM = 2          # lower highs after the leg high that fix it as the external high
+# Spec v83 (Ore, 9 Dec 2026): "2 up or down candles in a row does not mean a swing ... 3 is the minimum, and size
+# and TF matters". SWING_RULE (env, default off = the live rule above):
+#   "shape" = a leg high counts only with 3 lower highs before AND after it; a BOS's new protected low only with
+#             3 higher lows before and after it (up to the break candle), else the previous protected low stays;
+#   "size"  = shape, and the move into OR out of the swing is at least 1x ATR(14) of that timeframe.
+SWING_RULE = os.environ.get("SWING_RULE") or None
+SWING_SIDE = 3
+SWING_ATR = 14
 
 
-def external_structure(o, h, l, c, mode: str = "close", warmup: int = 20, track: bool = False):
+def _atr_simple(h, l, c, n=SWING_ATR):
+    """ATR(n) known at the close of each candle: plain mean of the last n true ranges (NaN before n candles)."""
+    pc = np.concatenate([[c[0]], c[:-1]])
+    tr = np.maximum(h - l, np.maximum(np.abs(h - pc), np.abs(l - pc)))
+    cs = np.concatenate([[0.0], np.cumsum(tr)])
+    out = np.full(len(c), np.nan)
+    if len(c) >= n:
+        out[n - 1:] = (cs[n:] - cs[:-n]) / n
+    return out
+
+
+def _swing_high_ok(h, l, k, j, origin, rule, atr):
+    """Spec v83: may the leg high at k (seen at the close of candle j) count as a swing high?
+    origin = start of the leg (the protected low). Lows mirror by passing (-l, -h)."""
+    if k < SWING_SIDE or j - k < SWING_SIDE:
+        return False
+    if not (h[k - SWING_SIDE:k].max() < h[k] and h[k + 1:j + 1].max() < h[k]):
+        return False
+    if rule != "size":
+        return True
+    a = atr[k]
+    if not np.isfinite(a):
+        return False
+    into = h[k] - l[min(origin, k):k + 1].min()
+    out = h[k] - l[k + 1:j + 1].min()
+    return bool(into >= a or out >= a)
+
+
+def _protected_low_ok(h, l, p, broken, j, rule, atr):
+    """Spec v83: may the new protected low p (lowest low between the broken high and the break candle j) count?
+    3 higher lows before it and 3 after it up to the break; with "size" the move into it (broken high - low) or
+    out of it (highest high after it up to the break - low) is at least 1x ATR."""
+    if p < SWING_SIDE or j - p < SWING_SIDE:
+        return False
+    if not (l[p - SWING_SIDE:p].min() > l[p] and l[p + 1:p + 1 + SWING_SIDE].min() > l[p]):
+        return False
+    if rule != "size":
+        return True
+    a = atr[p]
+    if not np.isfinite(a):
+        return False
+    return bool(h[broken] - l[p] >= a or h[p + 1:j + 1].max() - l[p] >= a)
+
+
+def external_structure(o, h, l, c, mode: str = "close", warmup: int = 20, track: bool = False,
+                       rule: str | None = "env"):
     """Events in time order. Each: kind ('BOS'/'MSS'), dir (+1 bull / -1 bear), j (break candle),
     broken (index of the swing that was broken), protected (index of the new protected swing = origin of the
     move that broke), level (broken price)."""
     n = len(c)
     if n <= warmup + 2:
         return ([], np.full(n, np.nan), np.full(n, np.nan)) if track else []
+    rule = SWING_RULE if rule == "env" else rule
+    if rule not in (None, "", "shape", "size"):
+        raise ValueError(f"unknown SWING_RULE {rule!r}")
+    if rule:
+        atr = _atr_simple(h, l, c)
+        nh, nl = -l, -h                                        # mirrored series for the low side
     rng_hi, rng_lo = np.full(n, np.nan), np.full(n, np.nan)
     up_px = c if mode == "close" else h
     dn_px = c if mode == "close" else l
@@ -44,12 +103,18 @@ def external_structure(o, h, l, c, mode: str = "close", warmup: int = 20, track:
         if trend >= 0 and not hi_fixed:
             if h[j] >= h[hi]:
                 hi = j
-            elif j - hi >= CONFIRM and h[hi + 1:j + 1].max() < h[hi]:
+            elif not rule:
+                if j - hi >= CONFIRM and h[hi + 1:j + 1].max() < h[hi]:
+                    hi_fixed = True
+            elif _swing_high_ok(h, l, hi, j, lo, rule, atr):
                 hi_fixed = True
         if trend <= 0 and not lo_fixed:
             if l[j] <= l[lo]:
                 lo = j
-            elif j - lo >= CONFIRM and l[lo + 1:j + 1].min() > l[lo]:
+            elif not rule:
+                if j - lo >= CONFIRM and l[lo + 1:j + 1].min() > l[lo]:
+                    lo_fixed = True
+            elif _swing_high_ok(nh, nl, lo, j, hi, rule, atr):
                 lo_fixed = True
         bull_break = hi_fixed and up_px[j] > h[hi] and hi != j
         bear_break = lo_fixed and dn_px[j] < l[lo] and lo != j
@@ -58,6 +123,8 @@ def external_structure(o, h, l, c, mode: str = "close", warmup: int = 20, track:
             prot = int(hi + np.argmin(l[hi:j + 1]))          # higher low that launched the break
             if trend == -1:
                 prot = lo if l[lo] <= l[prot] else prot       # after an MSS the low of the move is the origin
+            elif rule and not _protected_low_ok(h, l, prot, hi, j, rule, atr):
+                prot = lo                                     # spec v83: not a real swing, the old protected low stays
             events.append({"kind": kind, "dir": 1, "j": j, "broken": hi, "protected": prot, "level": float(h[hi])})
             trend, lo, lo_fixed, hi, hi_fixed = 1, prot, True, j, False
         elif bear_break and not bull_break:
@@ -65,6 +132,8 @@ def external_structure(o, h, l, c, mode: str = "close", warmup: int = 20, track:
             prot = int(lo + np.argmax(h[lo:j + 1]))
             if trend == 1:
                 prot = hi if h[hi] >= h[prot] else prot
+            elif rule and not _protected_low_ok(nh, nl, prot, lo, j, rule, atr):
+                prot = hi
             events.append({"kind": kind, "dir": -1, "j": j, "broken": lo, "protected": prot, "level": float(l[lo])})
             trend, hi, hi_fixed, lo, lo_fixed = -1, prot, True, j, False
         rng_hi[j], rng_lo[j] = h[hi], l[lo]

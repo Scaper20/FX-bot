@@ -134,10 +134,13 @@ def main() -> int:
                          "entry": op["entry"], "stop": op["stop"], "target": op["target"], "rr": op["rr"],
                          "status": o["status"], "state": o["state"], "R": o["R"], "fill_time": o["fill_time"],
                          "exit_time": o["exit_time"], "id": c["id"]})
-    d = pd.DataFrame(rows).sort_values("first_seen")
+    d = pd.DataFrame(rows).sort_values("first_seen") if rows else pd.DataFrame(columns=["first_seen", "pair", "strategy"])
     out_path = Path(a.out)
     out_path.parent.mkdir(parents=True, exist_ok=True)
     d.to_csv(out_path, index=False)
+    if d.empty:
+        print("no setups in this period")
+        return 0
     o = d[d["order_placed"]].copy()
     o["filled"] = o["status"] == "filled"
     t = pd.to_datetime(o["first_seen"], utc=True)

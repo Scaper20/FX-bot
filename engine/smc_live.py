@@ -6,6 +6,7 @@ backtest (backtest/smc_v22.py). The old tiny-swing order-block detection (v16) i
 from __future__ import annotations
 
 import json
+import os
 from functools import lru_cache
 from pathlib import Path
 
@@ -38,6 +39,34 @@ POI_TYPES = ("OB", "FVG")     # Ore: HTF breakers (failed order blocks) are igno
 POI_WORD = {"OB": "order block", "FVG": "fair value gap"}
 MODEL = "smc_ob"            # kept for older imports
 WORD = {1: "bullish", -1: "bearish", 0: "no clear trend"}
+# Spec v83 rule C (Ore, 9 Dec 2026: "since we haven't confirmed a MSS on the daily we know it's just a pullback"):
+# PULLBACK_POI=1 (env, default off) -> while the D1 trend is with the trade and the H4 trend against it, a setup counts
+# only if its entry zone overlaps a fresh H4 order block / FVG of the trade's direction.
+PULLBACK_POI = os.environ.get("PULLBACK_POI") == "1"
+PULLBACK_KEYS = ("smc_ob", "toni", "irl_erl", "lingard", "ore_poi")
+
+
+def pullback_poi(mkt: Market, d: int, t_ns: int, zlo: float, zhi: float, zones: pd.DataFrame | None = None):
+    """None = not an H4 pullback against the D1 (rule C does not apply); else the H4 zone row the entry zone
+    overlaps (dict), or False when there is none. Zones: created by t_ns, pointing d, OB or FVG, overlapping
+    [zlo, zhi], and no H4 candle closed through them between their creation and t_ns."""
+    if trend(mkt, "D1", t_ns) != d or trend(mkt, "H4", t_ns) != -d:
+        return None
+    H4 = mkt.frames["H4"]
+    if zones is None:
+        zones = htf_zones(H4, "H4") if len(H4) >= 25 else pd.DataFrame(columns=["created", "lo", "hi", "dir", "type"])
+    z = zones[(zones["dir"] == d) & zones["type"].isin(POI_TYPES) & (zones["created"] <= t_ns)
+              & (zones["lo"] <= zhi) & (zones["hi"] >= zlo)]
+    if z.empty:
+        return False
+    cl = pd.DatetimeIndex(H4["close_time_utc"]).as_unit("ns").asi8
+    hc = H4["close"].to_numpy(float)
+    for _, r in z.iloc[::-1].iterrows():                   # newest first
+        m = (cl > r["created"]) & (cl <= t_ns)
+        broken = (hc[m] > r["hi"]).any() if d == -1 else (hc[m] < r["lo"]).any()
+        if not broken:
+            return {"type": r["type"], "lo": float(r["lo"]), "hi": float(r["hi"]), "created": int(r["created"])}
+    return False
 
 
 @lru_cache(maxsize=1)
@@ -145,6 +174,7 @@ def scan_smc_pair(mkt: Market, pair: str, spread: float, only: tuple | None = No
     from .live import ENGINE_VERSION, _candles, all_tf_candles   # live imports this module
 
     out, pools = [], False                     # DOL pools: built once, only when a Lingard card appears
+    h4z = None                                 # spec v83 H4 zones, built once when needed
     for key, m in MODELS.items():
         if only and key not in only:
             continue
@@ -165,6 +195,14 @@ def scan_smc_pair(mkt: Market, pair: str, spread: float, only: tuple | None = No
             biases = {tf: bias_value(mkt, tf, t_dec) for tf in m["bias"]}
             if any(v != d for v in biases.values()):
                 continue
+            pb = None
+            if PULLBACK_POI and key in PULLBACK_KEYS:
+                if h4z is None:
+                    h4z = htf_zones(mkt.frames["H4"], "H4") if len(mkt.frames["H4"]) >= 25 else \
+                        pd.DataFrame(columns=["created", "lo", "hi", "dir", "type"])
+                pb = pullback_poi(mkt, d, t_dec, float(s["zone"][2]), float(s["zone"][3]), h4z)
+                if pb is False:
+                    continue
             rng = strategy_ranging(mkt, key, t_dec)             # spec v46: no setups in a ranging market
             if rng and rng["ranging"]:
                 continue
@@ -249,6 +287,8 @@ def scan_smc_pair(mkt: Market, pair: str, spread: float, only: tuple | None = No
                      "note": f"ranging = {RANGE_NOTE[rng['kind']]}" if rng["ranging"] is not None
                      else "not enough history to check"}] if rng else [])
                 + _poi_checks(s, m)
+                + ([{"group": "Bias", "label": "H4 pullback against the D1: entry at an H4 zone (spec v83)", "ok": True,
+                     "note": f"H4 {POI_WORD[pb['type']]} {pb['lo']:.5g}-{pb['hi']:.5g}"}] if pb else [])
                 + [{"group": "Structure", "label": f"{m['tf']} {trig}", "ok": True, "note": s["variant"]},
                    {"group": "Entry", "label": f"{zone_label} at the zone edge", "ok": True, "note": ""},
                    {"group": "Info", "label": "London / New York session",
