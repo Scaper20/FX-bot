@@ -98,6 +98,7 @@ def _ie_summary(mkt: Market, t_ns: int, d: int | None = None) -> dict:
     for tf in ("H4", "D1"):
         st = irl_erl(mkt, tf, t_ns)
         st["word"] = WORD[st["bias"]]
+        st["trend"] = WORD[trend(mkt, tf, t_ns)]       # the structure trend, shown apart from the draw (Ore, 9 Dec 2026)
         if d is not None:
             st["agrees"] = st["bias"] == d
         out[tf] = st
