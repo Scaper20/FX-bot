@@ -46,3 +46,16 @@ Nothing automatically. A pass is offered to Ore as a live change for that strate
 
 ## Checks
 Unit tests on hand-made candles for A, B and C (including a 2-candle dip that must not become a protected low), the 9 Dec GU H1 candles, an independent re-check of the swings on random candles, and a corrupted-copy check.
+
+## Results (9 Dec 2026, run once per variant)
+Report: `backtest/reports/swings_v83.md`; trades `backtest/out/v83_{A,B,C,C0}.csv`, `v83_crt_weekly.csv`; audit `backtest/out/v83_audit.md`.
+
+| Strategy | Live | A = B | C | C0 |
+|---|---|---|---|---|
+| Ore's model | 75, +0.28R, +21.0R | 4, +2.00R, +8.0R | 4, +2.00R, +8.0R | 68, +0.24R, +16.0R |
+| IRL/ERL | 108, +0.45R, +48.2R | 23, +0.22R, +5.0R | 16, +0.75R, +12.0R | 94, +0.53R, +50.2R |
+| Lingard | 56, +0.42R, +23.7R | 10, +0.11R, +1.1R | 10, +0.11R, +1.1R | 54, +0.48R, +25.7R |
+| CRT (weekly rule re-check) | 408, +0.46R | keeps 357 +0.48R (+172.2R), drops 51 that made +0.33R (+16.6R) | - | - |
+
+**No strategy passes in any version.** A and B are identical (the size rule never removed a swing the shape rule kept). C0 is closest (IRL/ERL and Lingard up on average and total) but both miss on pair set A (IRL/ERL +0.41 -> +0.38R, Lingard tie +0.50R); Ore's model is worse. Audit: 2,326 swings, 0 problems; all 2,326 corrupted copies flagged. Live unchanged.
+GU 9 Dec: under A the H4 stays bearish (the 4 Dec 12:00 high has only 2 lower candles before it), so the short is with D1 and H4; C0 would drop it (no H4 sell zone at the entry).
