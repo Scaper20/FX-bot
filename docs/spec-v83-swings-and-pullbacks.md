@@ -59,3 +59,4 @@ Report: `backtest/reports/swings_v83.md`; trades `backtest/out/v83_{A,B,C,C0}.cs
 
 **No strategy passes in any version.** A and B are identical (the size rule never removed a swing the shape rule kept). C0 is closest (IRL/ERL and Lingard up on average and total) but both miss on pair set A (IRL/ERL +0.41 -> +0.38R, Lingard tie +0.50R); Ore's model is worse. Audit: 2,326 swings, 0 problems; all 2,326 corrupted copies flagged. Live unchanged.
 GU 9 Dec: under A the H4 stays bearish (the 4 Dec 12:00 high has only 2 lower candles before it), so the short is with D1 and H4; C0 would drop it (no H4 sell zone at the entry).
+Ore's answer (9 Dec): a high needs 3 smaller candles before it to be a swing, so by his reading the 4 Dec move was not an H4 MSS.
