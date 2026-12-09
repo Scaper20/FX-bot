@@ -58,6 +58,57 @@ def crt_check():
     print(f"{len(x)} CRT trades; live weekly against the trade: {(x['w_live'] == -x['dir']).sum()} (should be 0)")
 
 
+def _check(h, l, c, e, rule, atr):
+    """Independent re-check of one event's swings (not the engine's helpers). Returns a list of problems."""
+    k, j, p = e["broken"], e["j"], e["protected"]
+    hh, ll = (h, l) if e["dir"] == 1 else (-l, -h)
+    bad = []
+    if k >= 20:
+        if not (k >= 3 and hh[k - 3:k].max() < hh[k] and j - k >= 4 and hh[k + 1:k + 4].max() < hh[k]):
+            bad.append("leg swing without 3 lower candles each side")
+        elif rule == "size" and not (hh[k] - ll[k + 1:j].min() >= atr[k] or hh[k] - ll[max(0, k - 200):k + 1].min() >= atr[k]):
+            bad.append("leg swing smaller than 1x ATR")
+    if e["kind"] == "BOS" and k < p < j:
+        if not (ll[p - 3:p].min() > ll[p] and j - p >= 3 and ll[p + 1:p + 4].min() > ll[p]):
+            bad.append("protected swing without 3 higher candles each side")
+    return bad
+
+
+def audit():
+    """Re-check every swing the engine used (GBP/USD + gold, H1 and H4, 2024-26) with an independent checker,
+    then corrupt one candle beside each checked swing and confirm the checker flags it."""
+    from backtest.replay_live import load
+    import engine.smc_structure as S
+    out = []
+    for pair in ("GBPUSD", "XAUUSD"):
+        fr = load(pair, pd.Timestamp("2024-01-01", tz="UTC"), False)["frames"]
+        for tf in ("H1", "H4"):
+            df = fr["H1"] if tf == "H1" else fr["H1"].resample("4h").agg(
+                {"open": "first", "high": "max", "low": "min", "close": "last"}).dropna()
+            o, h, l, c = (df[x].to_numpy() for x in ("open", "high", "low", "close"))
+            tr = np.maximum(h[1:], c[:-1]) - np.minimum(l[1:], c[:-1])
+            atr = np.concatenate([[np.nan], pd.Series(tr).rolling(14).mean().to_numpy()])
+            for rule in ("shape", "size"):
+                ev = S.external_structure(o, h, l, c, "close", rule=rule)
+                n = probs = flagged = tried = 0
+                for e in ev:
+                    if e["broken"] < 20:
+                        continue
+                    n += 1
+                    probs += bool(_check(h, l, c, e, rule, atr))
+                    k = e["broken"]                             # corrupt: candle before the swing pokes above it
+                    h2, l2 = h.copy(), l.copy()
+                    if e["dir"] == 1:
+                        h2[k - 1] = h[k] + 1e-6
+                    else:
+                        l2[k - 1] = l[k] - 1e-6
+                    tried += 1
+                    flagged += bool(_check(h2, l2, c, e, rule, atr))
+                out.append(f"| {pair} | {tf} | {rule} | {len(ev)} | {n} | {probs} | {flagged}/{tried} |")
+                print(out[-1], flush=True)
+    return out
+
+
 def verdict(base, new):
     """Spec pass: avg R up in both halves and both pair sets, total R not lower."""
     def parts(t):
@@ -124,5 +175,9 @@ def report():
 if __name__ == "__main__":
     if sys.argv[1:] == ["crt"]:
         crt_check()
+    elif sys.argv[1:] == ["audit"]:
+        rows = audit()
+        (OUT / "v83_audit.md").write_text("| Pair | TF | Rule | Events | Swings checked | Problems | Corrupted flagged |\n"
+                                          "|---|---|---|---|---|---|---|\n" + "\n".join(rows) + "\n")
     else:
         report()
